@@ -1,0 +1,30 @@
+name: Publish Developer Toolkit v0.1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v0.1.0.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'SignalIntelligenceSystems/sis-developer-toolkit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Publish reviewed release once
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; no modification."
+            exit 0
+          fi
+          git clone --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" toolkit
+          git -C toolkit checkout --detach "$GITHUB_SHA"
+          cd toolkit
+          (cd release-assets && sha256sum --check SHA256SUMS)
+          test "$(sha256sum release-assets/SIS-Developer-Toolkit-v0.1.0.zip | cut -d' ' -f1)" = "1cd390a102390921058e22a8806e70e7d8d650ce3f6d259c18ece735a6811cd4"
+          git cat-file -e ccefe90520836ea44754bcaae84ecaf5a5109b7e^{commit}
+          gh release create v0.1.0 release-assets/SIS-Developer-Toolkit-v0.1.0.zip release-assets/SHA256SUMS --target ccefe90520836ea44754bcaae84ecaf5a5109b7e --repo "$GITHUB_REPOSITORY" --title "SIS Developer Toolkit v0.1.0" --notes-file RELEASE-NOTES.md
