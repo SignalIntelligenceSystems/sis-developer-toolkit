@@ -1,0 +1,398 @@
+{
+  "as_of": "2026-12-25",
+  "website_observation": "All eight public finding pages were opened and read in cloud browser. DOI resolved to Zenodo record 25536836, open software at pinned revision. Public repository visibility from GitHub metadata. Blob references retrieved via connector; vendored=true bytes verified against Git blob SHA-1, all others link-only. Website pages are V1 observations, not immutable Git revisions.",
+  "sources": [
+    {
+      "repo": "agent-trace-examples",
+      "revision": "0b3a45b2c8813c3018691100db8969bdca4e7c40",
+      "path": "examples/evaluator-exercises/README.md",
+      "git_blob_sha1": "895b2b1205ed533c03f335b928beeebbc1e8d615",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/0b3a45b2c8813c3018691100db8969bdca4e7c40/examples/evaluator-exercises/README.md",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "0b3a45b2c8813c3018691100db8969bdca4e7c40",
+      "path": "examples/structural-and-semantic/README.md",
+      "git_blob_sha1": "deaf7a3f2a224aef98b427393c40c0a3a2979db6",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/0b3a45b2c8813c3018691100db8969bdca4e7c40/examples/structural-and-semantic/README.md",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "0b3a45b2c8813c3018691100db8969bdca4e7c40",
+      "path": "examples/otel-link-loss/README.md",
+      "git_blob_sha1": "1fa0648e9d34c1c6fa53dc7189f5f5067027139d",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/0b3a45b2c8813c3018691100db8969bdca4e7c40/examples/otel-link-loss/README.md",
+      "vendored": false
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "README.md",
+      "git_blob_sha1": "65462c93ae194f1453a0753976cdff10fa1d688c",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/README.md",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "integrations/langgraph-otel/README.md",
+      "git_blob_sha1": "f6cd8108581efb4374e9ce78f951c80b097eaa74",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/integrations/langgraph-otel/README.md",
+      "vendored": false
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "integrations/effect-probe/README.md",
+      "git_blob_sha1": "5eb3a645247659bb3e354477bff540c4901cbef1",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/integrations/effect-probe/README.md",
+      "vendored": false
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "integrations/otel-trace-adapter/README.md",
+      "git_blob_sha1": "6f7583f12c5fcee5cd18f16d4dae1c4ca2e14bca",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/integrations/otel-trace-adapter/README.md",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "examples/tool-correlation/README.md",
+      "git_blob_sha1": "c8b08094f776952392a5f89d472a228e2a6581ba",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/examples/tool-correlation/README.md",
+      "vendored": true
+    },
+    {
+      "repo": "signed-edit-verifier",
+      "revision": "c3c1e26cc27af69186e7bca934241beba579c980",
+      "path": "README.md",
+      "git_blob_sha1": "cef4ff33a7d9f7a1bfc703c0a7378c87accc24e4",
+      "url": "https://github.com/SignalIntelligenceSystems/signed-edit-verifier/blob/c3c1e26cc27af69186e7bca934241beba579c980/README.md",
+      "vendored": false
+    },
+    {
+      "repo": "signed-edit-verifier",
+      "revision": "c3c1e26cc27af69186e7bca934241beba579c980",
+      "path": "DEMO.md",
+      "git_blob_sha1": "1acd1e2faa03eafce16c19fef3794d29d12132ed",
+      "url": "https://github.com/SignalIntelligenceSystems/signed-edit-verifier/blob/c3c1e26cc27af69186e7bca934241beba579c980/DEMO.md",
+      "vendored": false
+    },
+    {
+      "repo": "signed-edit-verifier",
+      "revision": "c3c1e26cc27af69186e7bca934241beba579c980",
+      "path": "examples/revision-comparison/recorded.json",
+      "git_blob_sha1": "a30256deae6838fed723ea41a6353660d440f19c",
+      "url": "https://github.com/SignalIntelligenceSystems/signed-edit-verifier/blob/c3c1e26cc27af69186e7bca934241beba579c980/examples/revision-comparison/recorded.json",
+      "vendored": false
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "c3d5d095369e5596c4255bdfbf529d57fdfd415c",
+      "path": "examples/driftproof-005/README.md",
+      "git_blob_sha1": "dbd3e960fb60672e39b56fcb53e8658126561eb4",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/c3d5d095369e5596c4255bdfbf529d57fdfd415c/examples/driftproof-005/README.md",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "c3d5d095369e5596c4255bdfbf529d57fdfd415c",
+      "path": "examples/driftproof-005/SENSITIVITY.md",
+      "git_blob_sha1": "adf95b735ff407e50d37cec8bce7e4b3a84a4098",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/c3d5d095369e5596c4255bdfbf529d57fdfd415c/examples/driftproof-005/SENSITIVITY.md",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "c3d5d095369e5596c4255bdfbf529d57fdfd415c",
+      "path": "examples/driftproof-005/sensitivity.csv",
+      "git_blob_sha1": "881bff7fd97899331940a2136cad73f2580fbb11",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/c3d5d095369e5596c4255bdfbf529d57fdfd415c/examples/driftproof-005/sensitivity.csv",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "c3d5d095369e5596c4255bdfbf529d57fdfd415c",
+      "path": "examples/driftproof-005/omissions.csv",
+      "git_blob_sha1": "3bbdda64a8ecf31afd31cc2ebe56846fc9bd71bc",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/c3d5d095369e5596c4255bdfbf529d57fdfd415c/examples/driftproof-005/omissions.csv",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "c3d5d095369e5596c4255bdfbf529d57fdfd415c",
+      "path": "examples/driftproof-005/paired-deltas.csv",
+      "git_blob_sha1": "ac91ecbddd6684e333e7d66c280ca5821f114cf8",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/c3d5d095369e5596c4255bdfbf529d57fdfd415c/examples/driftproof-005/paired-deltas.csv",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "c3d5d095369e5596c4255bdfbf529d57fdfd415c",
+      "path": "examples/driftproof-005/metrics.json",
+      "git_blob_sha1": "ecda79db59b273cdafa32107db92da6678352197",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/c3d5d095369e5596c4255bdfbf529d57fdfd415c/examples/driftproof-005/metrics.json",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "c3d5d095369e5596c4255bdfbf529d57fdfd415c",
+      "path": "examples/driftproof-005/SHA256SUMS",
+      "git_blob_sha1": "e9adca162ed3ec21f8a9c0c47b6a4882ddf5c9a2",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/c3d5d095369e5596c4255bdfbf529d57fdfd415c/examples/driftproof-005/SHA256SUMS",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "c3d5d095369e5596c4255bdfbf529d57fdfd415c",
+      "path": "examples/driftproof-005/verify.py",
+      "git_blob_sha1": "9732be976dd130bf0a2abf2a5a61b05c4e79afb6",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/c3d5d095369e5596c4255bdfbf529d57fdfd415c/examples/driftproof-005/verify.py",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "c3d5d095369e5596c4255bdfbf529d57fdfd415c",
+      "path": "examples/driftproof-005/reproduce.py",
+      "git_blob_sha1": "7e7d91f39e62d2570a83fa872b249030f6f69513",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/c3d5d095369e5596c4255bdfbf529d57fdfd415c/examples/driftproof-005/reproduce.py",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "c3d5d095369e5596c4255bdfbf529d57fdfd415c",
+      "path": "examples/driftproof-005/LICENSE",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/c3d5d095369e5596c4255bdfbf529d57fdfd415c/examples/driftproof-005/LICENSE",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "c3d5d095369e5596c4255bdfbf529d57fdfd415c",
+      "path": "examples/driftproof-005/check_statistics.py",
+      "git_blob_sha1": "9ccf4cb4636c99bc3e1ba3607c2fad617d5b7568",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/c3d5d095369e5596c4255bdfbf529d57fdfd415c/examples/driftproof-005/check_statistics.py",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "c3d5d095369e5596c4255bdfbf529d57fdfd415c",
+      "path": "examples/driftproof-005/rebuild.cjs",
+      "git_blob_sha1": "486b30bd4e031a40b00d941576ee00be9859b661",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/c3d5d095369e5596c4255bdfbf529d57fdfd415c/examples/driftproof-005/rebuild.cjs",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "0b3a45b2c8813c3018691100db8969bdca4e7c40",
+      "path": "LICENSE.md",
+      "git_blob_sha1": "60f94cc91e8ba6aead786ae052dbd50ac3891a54",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/0b3a45b2c8813c3018691100db8969bdca4e7c40/LICENSE.md",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "0b3a45b2c8813c3018691100db8969bdca4e7c40",
+      "path": "examples/evaluator-exercises/sis_research_examples.py",
+      "git_blob_sha1": "05c6ebeba9bd877b8c78d7479b156fcb7ce22d38",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/0b3a45b2c8813c3018691100db8969bdca4e7c40/examples/evaluator-exercises/sis_research_examples.py",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "0b3a45b2c8813c3018691100db8969bdca4e7c40",
+      "path": "examples/evaluator-exercises/expected.json",
+      "git_blob_sha1": "ccdbfd822f12ef51baa4ffad758a91e52e81cdba",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/0b3a45b2c8813c3018691100db8969bdca4e7c40/examples/evaluator-exercises/expected.json",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "0b3a45b2c8813c3018691100db8969bdca4e7c40",
+      "path": "examples/structural-and-semantic/check.py",
+      "git_blob_sha1": "b4425bb259c8b09231ab06697968863b6d13e871",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/0b3a45b2c8813c3018691100db8969bdca4e7c40/examples/structural-and-semantic/check.py",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "0b3a45b2c8813c3018691100db8969bdca4e7c40",
+      "path": "examples/structural-and-semantic/counts.json",
+      "git_blob_sha1": "a9cab79d0b0e051d1162789c0f1d71bd2d3059c4",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/0b3a45b2c8813c3018691100db8969bdca4e7c40/examples/structural-and-semantic/counts.json",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "0b3a45b2c8813c3018691100db8969bdca4e7c40",
+      "path": "examples/otel-link-loss/links.py",
+      "git_blob_sha1": "6850dd52a5430b22ba383919c6f499aab6332a98",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/0b3a45b2c8813c3018691100db8969bdca4e7c40/examples/otel-link-loss/links.py",
+      "vendored": false
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "integrations/langgraph-otel/logical_operation.py",
+      "git_blob_sha1": "5464b99ca41223f0dda6f3d6c5e15ebf8ba08d27",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/integrations/langgraph-otel/logical_operation.py",
+      "vendored": false
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "integrations/langgraph-otel/requirements.txt",
+      "git_blob_sha1": "253c64f26fc3956c04c7350f711776c5c0c3e5fd",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/integrations/langgraph-otel/requirements.txt",
+      "vendored": false
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "integrations/effect-probe/pyproject.toml",
+      "git_blob_sha1": "d7e4e6d1a10a55fe09445f89243049acc81fb765",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/integrations/effect-probe/pyproject.toml",
+      "vendored": false
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "integrations/otel-trace-adapter/causal-links.mjs",
+      "git_blob_sha1": "9c2233f71e74bd3e6cad282961755db5d884d61f",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/integrations/otel-trace-adapter/causal-links.mjs",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "examples/tool-correlation/check.mjs",
+      "git_blob_sha1": "e8fe40b37d07c5cb0381fa617f0666ba0e017447",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/examples/tool-correlation/check.mjs",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "examples/observations.json",
+      "git_blob_sha1": "a15599744301010cc4829d0935a4e4c97fb18703",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/examples/observations.json",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "examples/teaching-answers.json",
+      "git_blob_sha1": "50dbfe34693e66f4488cda9405770fbda3845039",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/examples/teaching-answers.json",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "check.mjs",
+      "git_blob_sha1": "53e0b05c0e54dba4f877e6967da4e27fa91c98fc",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/check.mjs",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "integrations/otel-trace-adapter/project-otlp.mjs",
+      "git_blob_sha1": "f252bccf095b48d72d8a46e3aca9785c6a3971ee",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/integrations/otel-trace-adapter/project-otlp.mjs",
+      "vendored": true
+    },
+    {
+      "repo": "signed-edit-verifier",
+      "revision": "c3c1e26cc27af69186e7bca934241beba579c980",
+      "path": "demo.py",
+      "git_blob_sha1": "3d2dfe4b838d5c19724e385838868d982073b6f1",
+      "url": "https://github.com/SignalIntelligenceSystems/signed-edit-verifier/blob/c3c1e26cc27af69186e7bca934241beba579c980/demo.py",
+      "vendored": false
+    },
+    {
+      "repo": "signed-edit-verifier",
+      "revision": "c3c1e26cc27af69186e7bca934241beba579c980",
+      "path": "examples/typo-fix/receipts.json",
+      "git_blob_sha1": "2ce0a2418ba5abc046bb95a3be1882b0f030a966",
+      "url": "https://github.com/SignalIntelligenceSystems/signed-edit-verifier/blob/c3c1e26cc27af69186e7bca934241beba579c980/examples/typo-fix/receipts.json",
+      "vendored": false
+    },
+    {
+      "repo": "signed-edit-verifier",
+      "revision": "c3c1e26cc27af69186e7bca934241beba579c980",
+      "path": "examples/revision-comparison/run.py",
+      "git_blob_sha1": "5a0edb1c03092191e64c41b292520694e1b18c8f",
+      "url": "https://github.com/SignalIntelligenceSystems/signed-edit-verifier/blob/c3c1e26cc27af69186e7bca934241beba579c980/examples/revision-comparison/run.py",
+      "vendored": false
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "examples/tool-correlation/matched.jsonl",
+      "git_blob_sha1": "ae990f10f973b1ee11e70b7c167e3bc44e3edf44",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/examples/tool-correlation/matched.jsonl",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "examples/tool-correlation/unmatched.jsonl",
+      "git_blob_sha1": "781dc0af750395e35be4f32637b1dfd29ff4b612",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/examples/tool-correlation/unmatched.jsonl",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "LICENSE.md",
+      "git_blob_sha1": "3b085ad951f740f5387c78d73a6d0e2ee4588030",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/LICENSE.md",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "LICENSES/Apache-2.0.txt",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/LICENSES/Apache-2.0.txt",
+      "vendored": true
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "integrations/langgraph-otel/capture.py",
+      "git_blob_sha1": "78b448cd1e320e4fe13816628b5ed2169ed8aaf3",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/integrations/langgraph-otel/capture.py",
+      "vendored": false
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "integrations/langgraph-otel/experiment.py",
+      "git_blob_sha1": "b8a18b4af9dacd442baba87ddf88a99ca731e7e3",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/integrations/langgraph-otel/experiment.py",
+      "vendored": false
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "4f4fff6a1d40475de2440c99db7c8caf7e525014",
+      "path": "integrations/langgraph-otel/verify.mjs",
+      "git_blob_sha1": "7864d62942054e8f6a61b94b536445536667b0f7",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/4f4fff6a1d40475de2440c99db7c8caf7e525014/integrations/langgraph-otel/verify.mjs",
+      "vendored": false
+    },
+    {
+      "repo": "agent-trace-examples",
+      "revision": "0b3a45b2c8813c3018691100db8969bdca4e7c40",
+      "path": "LICENSES/Apache-2.0.txt",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/SignalIntelligenceSystems/agent-trace-examples/blob/0b3a45b2c8813c3018691100db8969bdca4e7c40/LICENSES/Apache-2.0.txt",
+      "vendored": true
+    }
+  ]
+}

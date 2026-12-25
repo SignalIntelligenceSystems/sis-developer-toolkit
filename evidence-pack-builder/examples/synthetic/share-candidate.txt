@@ -1,0 +1,1 @@
+This invented arithmetic example multiplies seven by two. Result: 14. No actual agent session or private research data is represented.

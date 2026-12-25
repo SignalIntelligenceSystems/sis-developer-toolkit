@@ -1,2 +1,33 @@
-# sis-developer-toolkit
-Local tools for Python execution evidence, verifiable evidence packs and reproducible agent research.
+# SIS Developer Toolkit v0.1.0
+
+**Signal Intelligence Systems Ltd · Local development tools**
+
+Inspect scoped Python execution evidence, preserve your experiment results, and reproduce public SIS research examples without sending data to an external service. No account, API key, installation from a package manager or paid API required.
+
+## Download and start
+
+Unzip the release into a directory you control. Install Python 3.12 if needed. Node.js 22+ is required only for the JavaScript reproduction checks; Git is optional for evidence packs that describe a checkout. Double-click `START.cmd` on Windows with Python on PATH, or run:
+
+```sh
+python toolkit.py menu
+python toolkit.py demo
+python toolkit.py test
+```
+
+On Linux/macOS, substitute `python3` if required. The demo uses an invented local program, verifies its scoped entry evidence, creates and verifies a private evidence package, and shows the offline research catalogue location. It never uses your own files. All generated outputs are private by default and placed in a new run directory. The supplied release was tested on Linux; test on your own runtime before relying on it. No Windows acceptance is implied.
+
+## Choose a tool
+
+| Tool | Purpose | Quick start |
+| --- | --- | --- |
+| [Execution Witness](execution-witness/README.md) | Observe expected Python code-object entries and distinguish match, mismatch, missing evidence | `python execution-witness/witness.py --help` |
+| [Evidence Pack Builder](evidence-pack-builder/README.md) | Select and verify local research artifacts by hash with explicit sharing drafts | `python evidence-pack-builder/evidence_pack.py --help` |
+| [Research Reproduction Hub](reproduction-hub/index.html) | Browse 18 public findings/examples and replay six documented local checks | Open `reproduction-hub/index.html`; run `python reproduction-hub/replay.py all --out replay-01` |
+
+For actual trace analysis without the private SIS implementations, see [Free Agent Reliability Analysis](https://analysis.signalintelligencesystems.com/products/agent-reliability/) as a separate optional online service. It is not invoked by this toolkit. Review its privacy and data handling before choosing to upload anything.
+
+## Evidence boundaries
+
+Witness measures scoped cooperative CPython frame entries; it does not authenticate a hostile process, prove entire instructions ran, or establish an external effect. Targets run with your permissions; only run trusted code. Evidence Pack Builder verifies selected bytes and an optional separately retained digest, not scientific validity or authority. A sharing draft remains review-only; no automatic removal of secrets. Hub checks are local deterministic or aggregate replays, not new independent external replications or model evaluations. Review the component documentation and use independent task-specific outcome controls.
+
+No private SIS source, research datasets, internal Git history, or user logs are included. The toolkit is separate from the commercial products and private research workspace. License terms and source attributions: LICENSING.md. More information: https://signalintelligencesystems.com/

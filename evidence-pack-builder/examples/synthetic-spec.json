@@ -1,0 +1,12 @@
+{
+  "title": "Synthetic arithmetic demonstration (private working package)",
+  "note": "The example report is an intentional candidate for review-only export. No external authorization.",
+  "files": [
+    {"path":"model.py","role":"code"},
+    {"path":"config.json","role":"config"},
+    {"path":"raw-result.json","role":"raw_result"},
+    {"path":"verification.txt","role":"verification"},
+    {"path":"README.md","role":"instructions"},
+    {"path":"share-candidate.txt","role":"report","share_candidate":true}
+  ]
+}

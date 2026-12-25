@@ -1,0 +1,1 @@
+Controlled expected value: 14. The retained synthetic result is 14.
