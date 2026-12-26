@@ -1,0 +1,34 @@
+name: Publish SIS First Check v0.1.4 to PyPI
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-first-check-v0.1.4.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'SignalIntelligenceSystems/sis-developer-toolkit' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pypi-first-check
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Confirm first publication and retrieve exact public artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' https://pypi.org/pypi/sis-first-check/json)
+          test "$status" = 404
+          mkdir dist
+          base=https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/download/first-check-v0.1.4
+          curl --fail --show-error --silent --location "$base/sis_first_check-0.1.4-py3-none-any.whl" --output dist/sis_first_check-0.1.4-py3-none-any.whl
+          curl --fail --show-error --silent --location "$base/sis_first_check-0.1.4.tar.gz" --output dist/sis_first_check-0.1.4.tar.gz
+          printf '%s\n' \
+            'b0f0afc9fc7c1d98d0872a21289892d5094ef8fa447b04014ee60b31b59c7a25  dist/sis_first_check-0.1.4-py3-none-any.whl' \
+            '1d0791accc37b27b9a27c9f72075c7b4002dd2d92a3cc0d2dbe19dbcdd924158  dist/sis_first_check-0.1.4.tar.gz' | sha256sum --check
+      - name: Publish using the scoped PyPI Trusted Publisher
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/
