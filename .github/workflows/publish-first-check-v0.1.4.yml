@@ -1,8 +1,8 @@
-name: Publish SIS First Check v0.1.4 to PyPI
+name: Publish SIS First Check v0.1.5 to PyPI
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/publish-first-check-v0.1.4.yml']
+    paths: ['.github/workflows/publish-first-check-v0.1.4.yml'] # Existing scoped Trusted Publisher filename
 permissions:
   contents: read
 jobs:
@@ -15,19 +15,20 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - name: Confirm first publication and retrieve exact public artifacts
+      - name: Confirm new version and retrieve exact public artifacts
         shell: bash
         run: |
           set -euo pipefail
-          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' https://pypi.org/pypi/sis-first-check/json)
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' https://pypi.org/pypi/sis-first-check/0.1.5/json)
           test "$status" = 404
+          curl --fail --silent --show-error https://pypi.org/pypi/sis-first-check/json | python -c 'import json,sys; p=json.load(sys.stdin); assert p["info"]["name"] == "sis-first-check" and p["info"]["version"] == "0.1.4" and "0.1.5" not in p["releases"]'
           mkdir dist
-          base=https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/download/first-check-v0.1.4
-          curl --fail --show-error --silent --location "$base/sis_first_check-0.1.4-py3-none-any.whl" --output dist/sis_first_check-0.1.4-py3-none-any.whl
-          curl --fail --show-error --silent --location "$base/sis_first_check-0.1.4.tar.gz" --output dist/sis_first_check-0.1.4.tar.gz
+          base=https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/download/first-check-v0.1.5
+          curl --fail --show-error --silent --location "$base/sis_first_check-0.1.5-py3-none-any.whl" --output dist/sis_first_check-0.1.5-py3-none-any.whl
+          curl --fail --show-error --silent --location "$base/sis_first_check-0.1.5.tar.gz" --output dist/sis_first_check-0.1.5.tar.gz
           printf '%s\n' \
-            'b0f0afc9fc7c1d98d0872a21289892d5094ef8fa447b04014ee60b31b59c7a25  dist/sis_first_check-0.1.4-py3-none-any.whl' \
-            '1d0791accc37b27b9a27c9f72075c7b4002dd2d92a3cc0d2dbe19dbcdd924158  dist/sis_first_check-0.1.4.tar.gz' | sha256sum --check
+            '02f2f0df6aa41d16d437e78d1b765d1fc8f026c3c70924fd36fb7d4a2dd67ceb  dist/sis_first_check-0.1.5-py3-none-any.whl' \
+            '891f1d96aecf31493d4e599f111fe235efb8e6b66529502d4f760452d97dbe4f  dist/sis_first_check-0.1.5.tar.gz' | sha256sum --check
       - name: Publish using the scoped PyPI Trusted Publisher
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
