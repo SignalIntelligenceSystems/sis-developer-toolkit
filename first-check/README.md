@@ -1,17 +1,17 @@
-# SIS First Check v0.1.4
+# SIS First Check v0.1.5
 
 Local AI coding-session screening by Signal Intelligence Systems Ltd.
 Licensed under Apache-2.0; see LICENSE and NOTICE. Contact: hello@signalintelligencesystems.com.
 
-Download [the versioned release](https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/first-check-v0.1.4) and open the standalone HTML in a current desktop browser. To inspect or rebuild the source, extract the source ZIP from that release and open its `index.html`. No registration, network, upload, agent hook or installation is required. Try the synthetic example first. Select only your own authorized completed JSON/JSONL session files. Supported documented subsets include Codex, Claude Code, GitHub Copilot CLI, Gemini CLI, OpenCode, and Qwen Code. Counts are format-specific screening signals, not comparable failure rates or proof of execution. A missing candidate is not a clean bill of health.
+Download [the versioned release](https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/first-check-v0.1.5) and open the standalone HTML in a current desktop browser. To inspect or rebuild the source, extract the source ZIP from that release and open its `index.html`. No registration, network, upload, agent hook or installation is required. Try the synthetic example first. Select only your own authorized completed JSON/JSONL session files. Supported documented subsets include Codex, Claude Code, GitHub Copilot CLI, Gemini CLI, OpenCode, and Qwen Code. Counts are format-specific screening signals, not comparable failure rates or proof of execution. A missing candidate is not a clean bill of health. Codex forks with an explicit consecutive copied metadata chain are screened as partial stored history, not fresh child executions. A declared fork lacking copied history is a stored subset. Parent and fork counts are not added; unmatched, repeated, cyclic, late or overlong metadata chains are unreviewed. Fixed rejection reasons and physical line positions do not disclose identities.
 
 ## Install from release artifacts
 
 - HTML: open directly.
 - Portable ZIP: extract, open SIS-First-Check.html.
-- Windows x64 EXE: run to open the local HTML in your default browser. It is unsigned; if blocked, use the HTML rather than bypass security controls. The exact v0.1.4 binary was cross-compiled and inspected; its Windows launch has not been tested. The earlier v0.1.3 launcher was successfully opened by the owner.
-- Debian/Ubuntu: install the local .deb using `sudo dpkg -i ./sis-first-check_0.1.4_all.deb` (xdg-utils, coreutils and browser required), then `sis-first-check`. Remove with `sudo dpkg -r sis-first-check`. Extraction/launcher accepted on Linux; actual Debian system installation not tested.
-- Python 3.9+: install from [PyPI](https://pypi.org/project/sis-first-check/) using `python -m pip install sis-first-check`, or install local wheel using `python -m pip install --no-index --no-deps ./sis_first_check-0.1.4-py3-none-any.whl`, then `sis-first-check` or `python -m sis_first_check`. Remove with `python -m pip uninstall sis-first-check`. For a source build without fetching dependencies, setuptools and wheel must already be installed.
+- Windows x64 EXE: run to open the local HTML in your default browser. It is unsigned; if blocked, use the HTML rather than bypass security controls. The binary was cross-compiled and inspected; Windows execution has not yet been accepted.
+- Debian/Ubuntu: install the local .deb using `sudo dpkg -i ./sis-first-check_0.1.5_all.deb` (xdg-utils, coreutils and browser required), then `sis-first-check`. Remove with `sudo dpkg -r sis-first-check`. Extraction/launcher accepted on Linux; actual Debian system installation not tested.
+- Python 3.9+: install or upgrade from [PyPI](https://pypi.org/project/sis-first-check/) using `python -m pip install --upgrade sis-first-check`, or install local wheel using `python -m pip install --no-index --no-deps ./sis_first_check-0.1.5-py3-none-any.whl`, then `sis-first-check` or `python -m sis_first_check`. Remove with `python -m pip uninstall sis-first-check`. For a source build without fetching dependencies, setuptools and wheel must already be installed.
 
 Launchers support --version, --help and --self-check. Windows and Python additionally support --export PATH, refusing to overwrite an existing destination. The Windows and Python launchers create a local temporary HTML copy; delete its temporary folder after closing the browser if desired.
 
@@ -23,8 +23,10 @@ The application is ordinary JavaScript/CSS/HTML with no runtime dependencies. Th
 python build-html.py
 node tests/test_scanner.cjs
 node tests/test_stream.cjs
+node tests/test_fork.cjs
 # Optional real-browser acceptance, requires Playwright and a local Chromium binary:
 SIS_TEST_CHROMIUM=/path/to/chromium python tests/test_browser.py
+SIS_TEST_CHROMIUM=/path/to/chromium python tests/test_fork_browser.py
 # Rebuild distributables with official Go compiler, Python/setuptools/wheel, dpkg-deb:
 python packaging/build.py --go /path/to/go --out ./release-build
 python packaging/verify.py --go /path/to/go --dist ./release-build
