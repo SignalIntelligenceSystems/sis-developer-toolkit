@@ -1,0 +1,7 @@
+SIS First Check
+Copyright 2026 Signal Intelligence Systems Ltd.
+Licensed under the Apache License, Version 2.0.
+
+Contact: hello@signalintelligencesystems.com
+The Windows launcher is built with Go. The Go runtime is distributed under
+the terms in LICENSE-GO.txt (Copyright 2009 The Go Authors); see PATENTS-GO.txt.

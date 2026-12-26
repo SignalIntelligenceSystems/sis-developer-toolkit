@@ -4,6 +4,10 @@
 
 Inspect scoped Python execution evidence, preserve your experiment results, and reproduce public SIS research examples without sending data to an external service. No account, API key, installation from a package manager or paid API required.
 
+## New: SIS First Check
+
+Did your coding agent really test your code? First Check is a free local browser-based screening tool for supported Codex, Claude Code, GitHub Copilot CLI, Gemini CLI, OpenCode, and Qwen Code session files. No login, installation or upload required for the HTML edition. [Download First Check v0.1.4](https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/first-check-v0.1.4) or read the [First Check guide](first-check/README.md). Screening signals are not independent proof of execution.
+
 ## Download and start
 
 Unzip the release into a directory you control. Install Python 3.12 if needed. Node.js 22+ is required only for the JavaScript reproduction checks; Git is optional for evidence packs that describe a checkout. Double-click `START.cmd` on Windows with Python on PATH, or run:
