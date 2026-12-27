@@ -1,0 +1,10 @@
+SIS Live Check
+Copyright 2026 Signal Intelligence Systems Ltd
+
+This product includes Execution Witness, developed by Signal Intelligence Systems Ltd
+and published in the SIS Developer Toolkit under the Apache License, Version 2.0.
+The vendored Linux Witness source is byte-identical to public commit
+56101522284bddbf536ac2d7ab59f1c3c59f59c7.
+
+SIS Live Check is licensed under the Apache License, Version 2.0.
+No OpenAI Codex executable or proprietary code is redistributed.

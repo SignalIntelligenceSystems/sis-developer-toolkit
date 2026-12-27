@@ -1,0 +1,31 @@
+name: Publish SIS Live Check beta
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-live-check-beta-v0.2.0.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'SignalIntelligenceSystems/sis-developer-toolkit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Publish reviewed beta once
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view live-check-beta-v0.2.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release exists; no modification.'
+            exit 0
+          fi
+          git clone --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" toolkit
+          git -C toolkit checkout --detach "$GITHUB_SHA"
+          cd toolkit/live-check/beta
+          printf '%s\n' 'f438a3c2ca79a76275464797c614ebee5e7df87ef6a3c56c808f764da41fd31a  SIS-Live-Check-v0.2.0-Linux-WSL-Beta.zip' | sha256sum --check -
+          printf '%s\n' 'c52389b196ee2b25bf58929ea9e9525263afb16216f48e5bdcaa4565b37009b3  SIS-Live-Check-v0.2.2-Windows-Source-Only-Offline-Preview.zip' | sha256sum --check -
+          printf '%s\n' 'b683d6f31e5fc611d4e9faba88f8f37999bf3bbc8f28fd8c97417d8c2a1ccb75  DEMONSTRATION.html' | sha256sum --check -
+          sha256sum --check SHA256SUMS
+          gh release create live-check-beta-v0.2.0 SIS-Live-Check-v0.2.0-Linux-WSL-Beta.zip SIS-Live-Check-v0.2.2-Windows-Source-Only-Offline-Preview.zip DEMONSTRATION.html SHA256SUMS --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --title 'SIS Live Check beta (Linux/WSL v0.2.0; Windows offline preview v0.2.2)' --notes-file RELEASE-NOTES.md --latest=false --prerelease

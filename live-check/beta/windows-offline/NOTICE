@@ -1,0 +1,6 @@
+SIS Live Check
+Copyright 2026 Signal Intelligence Systems Ltd
+Distributed under the Apache License, Version 2.0. Includes modified
+Execution Witness based on the public SIS Developer Toolkit commit
+56101522284bddbf536ac2d7ab59f1c3c59f59c7.
+No Python/Microsoft vendor runtime binaries distributed in this source-only package.
