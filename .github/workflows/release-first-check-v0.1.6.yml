@@ -1,0 +1,29 @@
+name: Publish First Check v0.1.6
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-first-check-v0.1.6.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'SignalIntelligenceSystems/sis-developer-toolkit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Publish reviewed release once
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view first-check-v0.1.6 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release exists; no modification.'
+            exit 0
+          fi
+          git clone --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" toolkit
+          git -C toolkit checkout --detach "$GITHUB_SHA"
+          cd toolkit
+          (cd first-check/v0.1.6 && sha256sum --check SHA256SUMS)
+          test "$(sha256sum first-check/v0.1.6/SHA256SUMS | cut -d' ' -f1)" = '58127947251b5e02e1b55f375159d128a47953079e016a4be63e74eb16a12679'
+          gh release create first-check-v0.1.6 first-check/v0.1.6/LICENSE first-check/v0.1.6/LICENSE-GO.txt first-check/v0.1.6/NOTICE first-check/v0.1.6/PATENTS-GO.txt first-check/v0.1.6/SHA256SUMS first-check/v0.1.6/SIS-First-Check-v0.1.6-portable.zip first-check/v0.1.6/SIS-First-Check-v0.1.6-source.zip first-check/v0.1.6/SIS-First-Check-v0.1.6-windows-x64.exe first-check/v0.1.6/SIS-First-Check-v0.1.6.html first-check/v0.1.6/sis-first-check-0.1.6.tgz first-check/v0.1.6/sis-first-check_0.1.6_all.deb first-check/v0.1.6/sis_first_check-0.1.6-py3-none-any.whl first-check/v0.1.6/sis_first_check-0.1.6.tar.gz --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --title 'SIS First Check v0.1.6' --notes-file first-check/v0.1.6/RELEASE-NOTES.md --latest=false

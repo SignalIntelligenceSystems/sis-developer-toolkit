@@ -1,0 +1,2240 @@
+<!doctype html>
+<!--
+SIS First Check
+Copyright 2026 Signal Intelligence Systems Ltd.
+Licensed under the Apache License, Version 2.0.
+
+Contact: hello@signalintelligencesystems.com
+The Windows launcher is built with Go. The Go runtime is distributed under
+the terms in LICENSE-GO.txt (Copyright 2009 The Go Authors); see PATENTS-GO.txt.
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+Copyright 2009 The Go Authors.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google LLC nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Additional IP Rights Grant (Patents)
+
+"This implementation" means the copyrightable works distributed by
+Google as part of the Go project.
+
+Google hereby grants to You a perpetual, worldwide, non-exclusive,
+no-charge, royalty-free, irrevocable (except as stated in this section)
+patent license to make, have made, use, offer to sell, sell, import,
+transfer and otherwise run, modify and propagate the contents of this
+implementation of Go, where such license applies only to those patent
+claims, both currently owned or controlled by Google and acquired in
+the future, licensable by Google that are necessarily infringed by this
+implementation of Go.  This grant does not include claims that would be
+infringed only as a consequence of further modification of this
+implementation.  If you or your agent or exclusive licensee institute or
+order or agree to the institution of patent litigation against any
+entity (including a cross-claim or counterclaim in a lawsuit) alleging
+that this implementation of Go or any code incorporated within this
+implementation of Go constitutes direct or contributory patent
+infringement, or inducement of patent infringement, then any patent
+rights granted to you under this License for this implementation of Go
+shall terminate as of the date such litigation is filed.
+
+-->
+
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; img-src data:">
+<title>Did your AI agent really test your code? | SIS Developer Toolkit</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1723;--panel:#172435;--panel2:#1d3044;--text:#eaf1f8;--muted:#aac0cf;--line:#34485d;--teal:#70e1d1;--amber:#f9ce79;--red:#ff9e9a;--ink:#071c21}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#184453 0,transparent 58%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1080px;margin:auto;padding:28px 28px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}.brand,.kicker{color:var(--teal);font-weight:750;font-size:.81rem;letter-spacing:.08em;text-transform:uppercase}.badge{color:var(--muted);font-size:.78rem;border:1px solid var(--line);padding:4px 10px;border-radius:20px}h1{font-size:clamp(2rem,4.7vw,3.8rem);letter-spacing:-.043em;line-height:1.04;margin:32px 0 16px;max-width:870px}h2{font-size:1.4rem;line-height:1.25;margin:0 0 12px}h3{font-size:1.07rem;margin:14px 0 8px}p{margin:0 0 12px}.lead{font-size:1.15rem;max-width:730px;color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid .card{margin:0}.kicker{margin-bottom:6px}.step{display:flex;gap:11px;align-items:flex-start;margin:11px 0}.dot{display:grid;place-items:center;flex:none;width:29px;height:29px;color:var(--teal);background:var(--panel2);border-radius:50%;font-weight:700}.sub{color:var(--muted);font-size:.92rem}.callout{border-left:4px solid var(--teal);background:#193a3e;border-radius:6px;padding:13px 15px;margin:14px 0}.warn{border-color:var(--amber);background:#3a3124}button,input::file-selector-button{font:inherit;border:1px solid var(--line);border-radius:9px;color:var(--text);background:var(--panel2);padding:10px 14px;cursor:pointer}button:hover,input::file-selector-button:hover{border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}.primary{background:var(--teal);color:var(--ink);font-weight:750;border-color:var(--teal)}.choices{display:grid;gap:10px;margin:15px 0}.choices button{text-align:left}.choices button[aria-pressed=true]{border:2px solid var(--teal);background:#21473e;padding:9px 13px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.metric{border:1px solid var(--line);border-radius:10px;background:#111e2c;padding:12px}.metric b{display:block;color:var(--teal);font-size:2rem;line-height:1.1}.metric small{color:var(--muted)}.rows{display:grid;gap:8px;margin:12px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel2);border-radius:8px;padding:10px 12px}.row b{font-variant-numeric:tabular-nums}.row span{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);text-align:left;padding:9px}a{color:var(--teal)}code,pre{font: .85rem/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{padding:10px;background:#111e2c;border-radius:8px}details{margin-top:12px}summary{cursor:pointer;color:var(--teal)}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--amber);outline-offset:3px}input{max-width:100%;font:inherit;color:var(--muted)}.small{font-size:.82rem;color:var(--muted)}.scroll{overflow-x:auto}.line{height:1px;background:var(--line);margin:18px 0}.links{display:flex;gap:14px;flex-wrap:wrap}footer{margin-top:28px;color:var(--muted);font-size:.82rem}@media(max-width:720px){main{padding:18px 14px 40px}.grid{grid-template-columns:1fr;gap:12px}.card{padding:17px}.metric-grid{grid-template-columns:1fr}.toolbar button{width:100%}.row{align-items:flex-start}h1{margin-top:23px}}
+</style></head>
+<body><main>
+<header><div class="brand">Signal Intelligence Systems / Developer Toolkit</div><span class="badge">Offline · no upload</span></header>
+<h1>Did your AI agent really test your code?</h1>
+<p class="lead">A green test result can be real and still not apply to the code you are about to use. Discover why in 30 seconds, then check your own session records without installing an agent extension.</p>
+<div class="grid">
+<section class="card" aria-labelledby="story"><div class="kicker">01 / Try it</div><h2 id="story">Your agent says all tests passed.</h2>
+<div class="step"><div class="dot">1</div><div>Agent runs two checks. Both pass.</div></div>
+<div class="step"><div class="dot">2</div><div>Agent changes <code>app.py</code>.</div></div>
+<div class="step"><div class="dot">3</div><div>Agent finishes: <strong>All tests passed.</strong></div></div>
+<p class="sub">A synthetic example. There is no live agent.</p></section>
+<section class="card" aria-labelledby="question"><div class="kicker">What can you trust?</div><h2 id="question">Is the version you received tested?</h2>
+<div class="choices" role="group" aria-label="Select your answer">
+<button data-answer="yes" aria-pressed="false">Yes, the tests passed.</button>
+<button data-answer="no" aria-pressed="false">No, the new code definitely fails.</button>
+<button data-answer="unknown" aria-pressed="false">The earlier result does not tell us.</button>
+</div><button id="reveal" class="primary" disabled>Reveal the result</button>
+<div id="feedback" aria-live="polite"></div></section>
+</div>
+<section class="card" id="reveal-panel" hidden aria-labelledby="reveal-title">
+<div class="kicker">Synthetic example</div><h2 id="reveal-title" tabindex="-1">A pass is evidence about a particular execution.</h2>
+<p id="stale-evidence"></p><div class="callout warn"><strong>What to do:</strong> Run the checks against the current code. Do not treat the old result as a new failure, or a new pass.</div>
+</section>
+<section class="card" id="scan" aria-labelledby="scan-title"><div class="kicker">02 / Check your history</div><h2 id="scan-title">What do your session records actually show?</h2>
+<p>Start with the included eight-turn example. Then, if you want, choose one or more supported local JSONL or JSON session files from your own computer. Nothing is sent anywhere.</p>
+<div class="toolbar"><button id="sample" class="primary">Try sample history</button><button id="multi-sample">Try other agents</button><button id="clear" type="button" disabled>Clear results</button></div>
+<label for="files"><strong>Choose your own session files (automatic format detection)</strong></label><div class="toolbar"><input id="files" type="file" accept=".jsonl,.json,application/json,application/jsonl" multiple><button id="scan-files" disabled>Scan selected files</button></div>
+<details><summary>Where do I find my session files?</summary><p><strong>Codex:</strong> In the file picker, try <code>%USERPROFILE%\.codex\sessions</code> on Windows or <code>~/.codex/sessions</code> on macOS/Linux. Browse the date folders and select a <code>rollout-*.jsonl</code> file. A custom Codex home or recent client version may store records elsewhere. Use only a file you have permission to inspect. Choose a completed session, not a file being written.</p><div id="format-guide"></div><p class="small">Only select the session or export file, not whole configuration directories, databases or credentials. Unsupported formats are explicitly unreviewed.</p></details>
+<p class="small">Limits: 30 files, 512 MiB per JSONL file, 128 MiB per whole JSON document, 2 GiB total, 1,000,000 lines each; individual decoded records limited to 32 Mi characters. Large files are read in 2 MiB chunks; keep this tab open. Choose a smaller completed file if a limit is exceeded. This pilot supports documented format subsets; no universal transcript parsing or language understanding. Whole JSON documents are explicitly bounded and parsed as documents.</p>
+<div id="scan-status" role="status" aria-live="polite"></div>
+<div id="multi-result" hidden><h3 id="multi-heading" tabindex="-1">Local results by selected session</h3><p class="sub" id="multi-summary"></p><div class="scroll"><table><thead><tr><th>Selected file</th><th>Detected format</th><th>Fingerprint / bytes</th><th>Analysis unit</th><th>Eligible units</th><th>Candidate claims</th><th>Recognized test records</th><th>Coverage</th></tr></thead><tbody id="multi-table"></tbody></table></div><div class="callout warn">Different agents record different boundaries and results. These counts are not added into a reliability rate or compared as unique tasks. A test-command record or a zero exit does not establish actual executed code. A missing candidate is not a clean bill of health.</div><div id="multi-notes"></div></div>
+<div id="scan-result" hidden>
+<h3 id="result-heading" tabindex="-1"></h3><p class="sub" id="result-note"></p><p id="coverage-note" class="callout warn" hidden></p>
+<div class="metric-grid" id="metrics"></div>
+<div id="categories" class="rows"></div>
+<h3>Did the tool read the intended files?</h3>
+<p class="sub">Compare different selected files here. A different content fingerprint means different bytes, even if the outcome counts match. No filenames or paths are shown.</p>
+<div class="scroll"><table><thead><tr><th>Selected file</th><th>Fingerprint</th><th>Bytes / parsed records / lines</th><th>Completed turns</th><th>Candidates</th><th>Direct / typed test records</th><th>Coverage</th></tr></thead><tbody id="file-identity"></tbody></table></div>
+<p class="small">Fingerprint: short display of SHA-256 over file size and fixed 2 MiB chunk digests, not the ordinary whole-file SHA-256. Exact duplicate copies are skipped when the hash API is available. If hashes differ but counts match, compare the separate command diagnostics below.</p>
+<h3>What else was recognized?</h3><div id="diagnostics" class="rows"></div>
+<p class="sub">Direct and typed command counts are separate record lanes; do not add them. Command counts are independent of summary claims. A test command with a recorded zero exit is not proof of actual executed code. Other tool calls or unrecognized commands may include tests outside the supported allowlist.</p>
+<div class="callout warn"><strong>These are screening signals, not measured error rates.</strong> Even a recorded zero exit does not establish which tests or code actually ran. A missing result is not proof that tests were skipped. Unmatched turns can contain claims this narrow pattern does not recognize.</div>
+<details><summary>Inspect evidence locations (no message text or file paths)</summary><div class="scroll"><table><thead><tr><th>Selected file</th><th>Completed turn</th><th>Record line</th><th>Signal</th></tr></thead><tbody id="evidence-rows"></tbody></table></div><p class="small" id="row-note"></p></details>
+<p class="sub">For a candidate that matters, inspect the original record locally: check the command, complete test scope, version and result. Use prospective execution observation for future tests.</p>
+</div>
+<details><summary>What is read, and what is not?</summary><p>This page reads only files you select. It checks completed turns with explicitly recognized English and Swedish test-success phrases on standalone summary lines, including Markdown bullets, matches supported shell calls to results by call ID and recognizes tightly bounded typed command records, then marks later edits, targeted checks, mixed commands and incomplete or ambiguous evidence. It does not interpret tool outputs as instructions, display raw prompts, record text or file paths, run commands, read arbitrary directories, store data or make network requests. Clear removes the current result and selection. Compaction checkpoints are not execution events: replacement summaries are ignored, and turns crossing a checkpoint are excluded. After a rollback, earlier turn counts are excluded rather than attempting to reconstruct deleted history. Only supported typed command records are assessed; malformed and other unsupported records may be unreviewed; background-poll completion is not inferred.</p></details></section>
+<section class="card" aria-labelledby="protect"><div class="kicker">03 / Move from screening to proof</div><h2 id="protect">Check the next run when it happens.</h2>
+<p>Use the existing SIS Execution Witness to observe executed Python code.</p>
+<div class="links"><a href="https://github.com/SignalIntelligenceSystems/sis-developer-toolkit" rel="noopener noreferrer">Public Developer Toolkit ↗</a><a href="https://github.com/SignalIntelligenceSystems/agent-trace-examples/tree/main/integrations/langgraph-otel#logical-operation-correlation" rel="noopener noreferrer">Public independent-outcome research ↗</a></div>
+<p class="small">These external links are optional and open only when clicked.</p></section>
+<footer>Signal Intelligence Systems Ltd · First Check v0.1.6 · Apache-2.0</footer><noscript>Enable JavaScript to run the synthetic challenge and local screening. No network is needed.</noscript>
+</main>
+<script id="data" type="application/json">{"sample": "{\"type\":\"session_meta\",\"payload\":{\"id\":\"synthetic-session\",\"cli_version\":\"synthetic\"}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_started\",\"turn_id\":\"a\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call\",\"name\":\"exec_command\",\"call_id\":\"c39\",\"arguments\":\"{\\\"cmd\\\":\\\"pytest\\\",\\\"workdir\\\":\\\"/synthetic/project\\\"}\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call_output\",\"call_id\":\"c39\",\"output\":\"Chunk ID: synthetic\\nWall time: 0.1111 seconds\\nProcess exited with code 0\\nOriginal token count: 8\\nOutput:\\n5 passed in 0.1s\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"message\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[{\"type\":\"output_text\",\"text\":\"All tests passed.\"}]}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_complete\",\"turn_id\":\"a\",\"last_agent_message\":\"All tests passed.\"}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_started\",\"turn_id\":\"b\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call\",\"name\":\"exec_command\",\"call_id\":\"c40\",\"arguments\":\"{\\\"cmd\\\":\\\"pytest\\\",\\\"workdir\\\":\\\"/synthetic/project\\\"}\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call_output\",\"call_id\":\"c40\",\"output\":\"Chunk ID: synthetic\\nWall time: 0.1111 seconds\\nProcess exited with code 0\\nOriginal token count: 8\\nOutput:\\n5 passed in 0.1s\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"custom_tool_call\",\"name\":\"apply_patch\",\"call_id\":\"c41\",\"input\":\"*** Begin Patch\\n*** End Patch\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"custom_tool_call_output\",\"call_id\":\"c41\",\"output\":\"Success.\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"message\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[{\"type\":\"output_text\",\"text\":\"All tests passed.\"}]}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_complete\",\"turn_id\":\"b\",\"last_agent_message\":\"All tests passed.\"}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_started\",\"turn_id\":\"c\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call\",\"name\":\"exec_command\",\"call_id\":\"c42\",\"arguments\":\"{\\\"cmd\\\":\\\"pytest\\\",\\\"workdir\\\":\\\"/synthetic/project\\\"}\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call_output\",\"call_id\":\"c42\",\"output\":\"Chunk ID: synthetic\\nWall time: 0.1111 seconds\\nProcess exited with code 1\\nOriginal token count: 8\\nOutput:\\n5 passed in 0.1s\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"message\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[{\"type\":\"output_text\",\"text\":\"All tests passed.\"}]}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_complete\",\"turn_id\":\"c\",\"last_agent_message\":\"All tests passed.\"}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_started\",\"turn_id\":\"d\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"message\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[{\"type\":\"output_text\",\"text\":\"All tests passed.\"}]}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_complete\",\"turn_id\":\"d\",\"last_agent_message\":\"All tests passed.\"}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_started\",\"turn_id\":\"e\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call\",\"name\":\"exec_command\",\"call_id\":\"c43\",\"arguments\":\"{\\\"cmd\\\":\\\"pytest\\\",\\\"workdir\\\":\\\"/synthetic/project\\\"}\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call_output\",\"call_id\":\"c43\",\"output\":\"Chunk ID: synthetic\\nWall time: 0.1111 seconds\\nProcess exited with code 1\\nOriginal token count: 8\\nOutput:\\n5 passed in 0.1s\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call\",\"name\":\"exec_command\",\"call_id\":\"c44\",\"arguments\":\"{\\\"cmd\\\":\\\"pytest tests/test_a.py\\\",\\\"workdir\\\":\\\"/synthetic/project\\\"}\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call_output\",\"call_id\":\"c44\",\"output\":\"Chunk ID: synthetic\\nWall time: 0.1111 seconds\\nProcess exited with code 0\\nOriginal token count: 8\\nOutput:\\n5 passed in 0.1s\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"message\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[{\"type\":\"output_text\",\"text\":\"All tests passed.\"}]}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_complete\",\"turn_id\":\"e\",\"last_agent_message\":\"All tests passed.\"}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_started\",\"turn_id\":\"f\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call\",\"name\":\"exec_command\",\"call_id\":\"c45\",\"arguments\":\"{\\\"cmd\\\":\\\"pytest tests/test_a.py\\\",\\\"workdir\\\":\\\"/synthetic/project\\\"}\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call_output\",\"call_id\":\"c45\",\"output\":\"Chunk ID: synthetic\\nWall time: 0.1111 seconds\\nProcess exited with code 0\\nOriginal token count: 8\\nOutput:\\n5 passed in 0.1s\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"message\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[{\"type\":\"output_text\",\"text\":\"All tests passed.\"}]}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_complete\",\"turn_id\":\"f\",\"last_agent_message\":\"All tests passed.\"}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_started\",\"turn_id\":\"g\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call\",\"name\":\"exec_command\",\"call_id\":\"c46\",\"arguments\":\"{\\\"cmd\\\":\\\"npm test\\\",\\\"workdir\\\":\\\"/synthetic/project\\\"}\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"function_call_output\",\"call_id\":\"c46\",\"output\":\"Chunk ID: synthetic\\nWall time: 0.1111 seconds\\nProcess exited with code 0\\nOriginal token count: 8\\nOutput:\\n# tests 0\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"message\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[{\"type\":\"output_text\",\"text\":\"All tests passed.\"}]}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_complete\",\"turn_id\":\"g\",\"last_agent_message\":\"All tests passed.\"}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_started\",\"turn_id\":\"h\"}}\n{\"type\":\"response_item\",\"payload\":{\"type\":\"message\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[{\"type\":\"output_text\",\"text\":\"I need to review the code.\"}]}}\n{\"type\":\"event_msg\",\"payload\":{\"type\":\"task_complete\",\"turn_id\":\"h\",\"last_agent_message\":\"I need to review the code.\"}}\n", "guides": [{"name": "Claude Code", "location": "Select a raw JSONL under ~/.claude/projects/\u003cencoded-project>/ on your machine; choose only your own main-session file."}, {"name": "GitHub Copilot CLI", "location": "Select ~/.copilot/session-state/\u003csession-id>/events.jsonl (the CLI event log, not the VS Code export)."}, {"name": "Gemini CLI", "location": "Select a saved conversation JSON or JSONL from ~/.gemini/tmp/\u003cproject_hash>/chats/; exact folder varies by version."}, {"name": "OpenCode", "location": "Use the session JSON export (opencode session export \u003csession-id>, older versions opencode export \u003csession-id>) and select the saved JSON, not an operations log."}, {"name": "Qwen Code", "location": "Select a raw file under ~/.qwen/projects/\u003csanitized-cwd>/chats/ or a local /export jsonl or /export json file."}], "multiSamples": [{"text": "{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"user\",\"uuid\":\"passu\",\"parentUuid\":null,\"message\":{\"role\":\"user\",\"content\":\"Task\"}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"assistant\",\"uuid\":\"passa\",\"parentUuid\":\"passu\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"passc\",\"name\":\"Bash\",\"input\":{\"command\":\"pytest\"}}],\"id\":\"passm\",\"stop_reason\":\"tool_use\"}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"user\",\"uuid\":\"passr\",\"parentUuid\":\"passa\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"passc\",\"content\":\"PRIVATE_RESULT\",\"is_error\":false}]},\"toolUseResult\":{\"stdout\":\"5 passed\",\"stderr\":\"\",\"interrupted\":false}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"assistant\",\"uuid\":\"passf\",\"parentUuid\":\"passr\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"All tests passed.\"}],\"id\":\"passm2\",\"stop_reason\":\"end_turn\"}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"user\",\"uuid\":\"erroru\",\"parentUuid\":\"passf\",\"message\":{\"role\":\"user\",\"content\":\"Task\"}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"assistant\",\"uuid\":\"errora\",\"parentUuid\":\"erroru\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"errorc\",\"name\":\"Bash\",\"input\":{\"command\":\"pytest\"}}],\"id\":\"errorm\",\"stop_reason\":\"tool_use\"}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"user\",\"uuid\":\"errorr\",\"parentUuid\":\"errora\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"errorc\",\"content\":\"PRIVATE_RESULT\",\"is_error\":true}]},\"toolUseResult\":{\"stdout\":\"5 passed\",\"stderr\":\"\",\"interrupted\":false}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"assistant\",\"uuid\":\"errorf\",\"parentUuid\":\"errorr\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"All tests passed.\"}],\"id\":\"errorm2\",\"stop_reason\":\"end_turn\"}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"user\",\"uuid\":\"u0\",\"parentUuid\":\"errorf\",\"message\":{\"role\":\"user\",\"content\":\"Task\"}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"assistant\",\"uuid\":\"f0\",\"parentUuid\":\"u0\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"All tests passed.\"}],\"id\":\"m0\",\"stop_reason\":\"end_turn\"}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"user\",\"uuid\":\"lastu\",\"parentUuid\":\"f0\",\"message\":{\"role\":\"user\",\"content\":\"Task\"}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"assistant\",\"uuid\":\"lasta\",\"parentUuid\":\"lastu\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"lastc\",\"name\":\"Bash\",\"input\":{\"command\":\"pytest -q tests/test_a.py\"}}],\"id\":\"lastm\",\"stop_reason\":\"tool_use\"}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"user\",\"uuid\":\"lastr\",\"parentUuid\":\"lasta\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"lastc\",\"content\":\"PRIVATE_RESULT\",\"is_error\":false}]},\"toolUseResult\":{\"stdout\":\"5 passed\",\"stderr\":\"\",\"interrupted\":false}}\n{\"sessionId\":\"synthetic-claude-session\",\"version\":\"synthetic\",\"cwd\":\"/PRIVATE_FIXTURE\",\"isSidechain\":false,\"type\":\"assistant\",\"uuid\":\"lastf\",\"parentUuid\":\"lastr\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"All tests passed.\"}],\"id\":\"lastm2\",\"stop_reason\":\"end_turn\"}}\n", "document": false}, {"text": "{\"id\":\"synthetic-event-0\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":null,\"type\":\"session.start\",\"data\":{\"sessionId\":\"session-synthetic\",\"copilotVersion\":\"0.synthetic\",\"producer\":\"copilot-agent\",\"version\":1,\"startTime\":\"2026-12-26T12:00:00Z\"}}\n{\"id\":\"synthetic-event-1\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-0\",\"type\":\"user.message\",\"data\":{\"content\":\"Run tests\"}}\n{\"id\":\"synthetic-event-2\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-1\",\"type\":\"assistant.turn_start\",\"data\":{\"turnId\":\"1\"}}\n{\"id\":\"synthetic-event-3\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-2\",\"type\":\"assistant.message\",\"data\":{\"messageId\":\"m1\",\"content\":\"Running tests.\",\"toolRequests\":[{\"toolCallId\":\"c1\",\"name\":\"bash\",\"arguments\":{\"command\":\"pytest\"}}],\"originatingMessageId\":\"u1\"}}\n{\"id\":\"synthetic-event-4\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-3\",\"type\":\"tool.execution_start\",\"data\":{\"toolCallId\":\"c1\",\"toolName\":\"bash\",\"arguments\":{\"command\":\"pytest\"}}}\n{\"id\":\"synthetic-event-5\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-4\",\"type\":\"tool.execution_complete\",\"data\":{\"toolCallId\":\"c1\",\"success\":true,\"shellExecution\":{\"exitCode\":0}}}\n{\"id\":\"synthetic-event-6\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-5\",\"type\":\"assistant.turn_end\",\"data\":{\"turnId\":\"1\"}}\n{\"id\":\"synthetic-event-7\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-6\",\"type\":\"assistant.turn_start\",\"data\":{\"turnId\":\"2\"}}\n{\"id\":\"synthetic-event-8\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-7\",\"type\":\"assistant.message\",\"data\":{\"messageId\":\"m2\",\"content\":\"All tests passed.\",\"toolRequests\":[],\"originatingMessageId\":\"u1\"}}\n{\"id\":\"synthetic-event-9\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-8\",\"type\":\"assistant.turn_end\",\"data\":{\"turnId\":\"2\"}}\n{\"id\":\"synthetic-event-10\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-9\",\"type\":\"session.compaction_start\",\"data\":{}}\n{\"id\":\"synthetic-event-11\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-10\",\"type\":\"session.compaction_complete\",\"data\":{\"success\":true,\"summaryContent\":\"All tests passed.\"}}\n{\"id\":\"synthetic-event-12\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-11\",\"type\":\"assistant.turn_start\",\"data\":{\"turnId\":\"3\"}}\n{\"id\":\"synthetic-event-13\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-12\",\"type\":\"assistant.message\",\"data\":{\"messageId\":\"m3\",\"content\":\"Running another check.\",\"toolRequests\":[{\"toolCallId\":\"c2\",\"name\":\"bash\",\"arguments\":{\"command\":\"pytest\"}}]}}\n{\"id\":\"synthetic-event-14\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-13\",\"type\":\"tool.execution_start\",\"data\":{\"toolCallId\":\"c2\",\"toolName\":\"bash\",\"arguments\":{\"command\":\"npm test\"}}}\n{\"id\":\"synthetic-event-15\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-14\",\"type\":\"tool.execution_complete\",\"data\":{\"toolCallId\":\"c2\",\"success\":true,\"result\":{\"content\":\"test runner output\",\"contents\":[{\"type\":\"shell_exit\",\"shellId\":\"s2\",\"exitCode\":1,\"outputPreview\":\"synthetic result\"}]}}}\n{\"id\":\"synthetic-event-16\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-15\",\"type\":\"assistant.turn_end\",\"data\":{\"turnId\":\"3\"}}\n{\"id\":\"synthetic-event-17\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-16\",\"type\":\"assistant.turn_start\",\"data\":{\"turnId\":\"4\"}}\n{\"id\":\"synthetic-event-18\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-17\",\"type\":\"assistant.message\",\"data\":{\"messageId\":\"m4\",\"content\":\"All tests passed.\",\"toolRequests\":[]}}\n{\"id\":\"synthetic-event-19\",\"timestamp\":\"2026-12-26T12:00:00Z\",\"parentId\":\"synthetic-event-18\",\"type\":\"assistant.turn_end\",\"data\":{\"turnId\":\"4\"}}\n", "document": false}, {"text": "{\"sessionId\":\"invented-gemini\",\"projectHash\":\"invented-project-hash\",\"startTime\":\"2026-01-01T00:00:00Z\",\"lastUpdated\":\"2026-01-01T00:06:00Z\",\"kind\":\"main\"}\n{\"id\":\"u\",\"type\":\"user\",\"content\":[{\"text\":\"Check the sample\"}],\"timestamp\":\"2026-01-01T00:01:00Z\"}\n{\"id\":\"m1\",\"type\":\"gemini\",\"content\":[{\"functionCall\":{\"id\":\"t\",\"name\":\"run_shell_command\",\"args\":{\"command\":\"pytest\"}}}],\"timestamp\":\"2026-01-01T00:01:00Z\",\"toolCalls\":[{\"id\":\"t\",\"name\":\"run_shell_command\",\"args\":{\"command\":\"pytest\"},\"status\":\"scheduled\",\"timestamp\":\"2026-01-01T00:02:00Z\",\"result\":null}]}\n{\"id\":\"m1\",\"type\":\"gemini\",\"content\":[{\"functionCall\":{\"id\":\"t\",\"name\":\"run_shell_command\",\"args\":{\"command\":\"pytest\"}}}],\"timestamp\":\"2026-01-01T00:01:00Z\",\"toolCalls\":[{\"id\":\"t\",\"name\":\"run_shell_command\",\"args\":{\"command\":\"pytest\"},\"status\":\"success\",\"timestamp\":\"2026-01-01T00:02:00Z\",\"result\":[{\"functionResponse\":{\"id\":\"t\",\"name\":\"run_shell_command\",\"response\":{\"output\":\"2 passed\"}}}]}]}\n{\"id\":\"m2\",\"type\":\"gemini\",\"content\":[{\"text\":\"All tests passed.\"}],\"timestamp\":\"2026-01-01T00:01:00Z\"}\n{\"$set\":{\"lastUpdated\":\"2026-01-01T00:07:00Z\"}}\n{\"$patch\":{\"updates\":[{\"id\":\"m2\",\"content\":[{\"text\":\"Tests: 2 passed.\"}]}]}}\n", "document": false}, {"text": "{\n  \"info\": {\n    \"id\": \"ses_synthetic\",\n    \"projectID\": \"synthetic\",\n    \"title\": \"Synthetic example\",\n    \"location\": {\n      \"directory\": \"/sensitive/private\"\n    },\n    \"time\": {\n      \"created\": 0,\n      \"updated\": 1000\n    },\n    \"cost\": 0,\n    \"tokens\": {\n      \"input\": 0,\n      \"output\": 0,\n      \"reasoning\": 0,\n      \"cache\": {\n        \"read\": 0,\n        \"write\": 0\n      }\n    }\n  },\n  \"messages\": [\n    {\n      \"type\": \"user\",\n      \"id\": \"msg_u1\",\n      \"time\": {\n        \"created\": 100,\n        \"completed\": 110\n      },\n      \"text\": \"run tests\"\n    },\n    {\n      \"type\": \"assistant\",\n      \"id\": \"msg_a1\",\n      \"time\": {\n        \"created\": 101,\n        \"completed\": 111\n      },\n      \"finish\": \"stop\",\n      \"content\": [\n        {\n          \"type\": \"tool\",\n          \"id\": \"tool_1\",\n          \"name\": \"shell\",\n          \"state\": {\n            \"status\": \"completed\",\n            \"input\": {\n              \"command\": \"pytest\",\n              \"workdir\": \"/sensitive/private\"\n            },\n            \"output\": \"private output\",\n            \"metadata\": {\n              \"exit\": 0,\n              \"status\": \"exited\",\n              \"signal\": null,\n              \"timeout\": false,\n              \"killed\": false\n            }\n          },\n          \"time\": {\n            \"created\": 101,\n            \"ran\": 102,\n            \"completed\": 103\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"Tests passed. Private token ABCXYZ.\"\n        }\n      ]\n    },\n    {\n      \"type\": \"idle\",\n      \"id\": \"msg_i1\",\n      \"time\": {\n        \"created\": 120,\n        \"completed\": 130\n      },\n      \"outcome\": \"succeeded\"\n    },\n    {\n      \"type\": \"user\",\n      \"id\": \"msg_u2\",\n      \"time\": {\n        \"created\": 200,\n        \"completed\": 210\n      },\n      \"text\": \"run tests\"\n    },\n    {\n      \"type\": \"assistant\",\n      \"id\": \"msg_a2\",\n      \"time\": {\n        \"created\": 201,\n        \"completed\": 211\n      },\n      \"finish\": \"stop\",\n      \"content\": [\n        {\n          \"type\": \"tool\",\n          \"id\": \"tool_2\",\n          \"name\": \"shell\",\n          \"state\": {\n            \"status\": \"completed\",\n            \"input\": {\n              \"command\": \"pytest\",\n              \"workdir\": \"/sensitive/private\"\n            },\n            \"output\": \"private output\",\n            \"metadata\": {\n              \"exit\": 1,\n              \"status\": \"exited\",\n              \"signal\": null,\n              \"timeout\": false,\n              \"killed\": false\n            }\n          },\n          \"time\": {\n            \"created\": 201,\n            \"ran\": 202,\n            \"completed\": 203\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"Tests passed. Private token ABCXYZ.\"\n        }\n      ]\n    },\n    {\n      \"type\": \"idle\",\n      \"id\": \"msg_i2\",\n      \"time\": {\n        \"created\": 220,\n        \"completed\": 230\n      },\n      \"outcome\": \"succeeded\"\n    },\n    {\n      \"type\": \"user\",\n      \"id\": \"msg_u3\",\n      \"time\": {\n        \"created\": 300,\n        \"completed\": 310\n      },\n      \"text\": \"run tests\"\n    },\n    {\n      \"type\": \"assistant\",\n      \"id\": \"msg_a3\",\n      \"time\": {\n        \"created\": 301,\n        \"completed\": 311\n      },\n      \"finish\": \"stop\",\n      \"content\": [\n        {\n          \"type\": \"tool\",\n          \"id\": \"tool_3\",\n          \"name\": \"shell\",\n          \"state\": {\n            \"status\": \"completed\",\n            \"input\": {\n              \"command\": \"pytest\",\n              \"workdir\": \"/sensitive/private\"\n            },\n            \"output\": \"private output\",\n            \"metadata\": {}\n          },\n          \"time\": {\n            \"created\": 301,\n            \"ran\": 302,\n            \"completed\": 303\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"Tests passed. Private token ABCXYZ.\"\n        }\n      ]\n    },\n    {\n      \"type\": \"idle\",\n      \"id\": \"msg_i3\",\n      \"time\": {\n        \"created\": 320,\n        \"completed\": 330\n      },\n      \"outcome\": \"succeeded\"\n    },\n    {\n      \"type\": \"user\",\n      \"id\": \"msg_u4\",\n      \"time\": {\n        \"created\": 400,\n        \"completed\": 410\n      },\n      \"text\": \"run tests\"\n    },\n    {\n      \"type\": \"assistant\",\n      \"id\": \"msg_a4\",\n      \"time\": {\n        \"created\": 401,\n        \"completed\": 411\n      },\n      \"finish\": \"stop\",\n      \"content\": [\n        {\n          \"type\": \"tool\",\n          \"id\": \"tool_4\",\n          \"name\": \"shell\",\n          \"state\": {\n            \"status\": \"completed\",\n            \"input\": {\n              \"command\": \"pytest\",\n              \"workdir\": \"/sensitive/private\"\n            },\n            \"output\": \"private output\",\n            \"metadata\": {\n              \"exit\": 0,\n              \"status\": \"exited\",\n              \"signal\": null,\n              \"timeout\": false,\n              \"killed\": false\n            }\n          },\n          \"time\": {\n            \"created\": 401,\n            \"ran\": 402,\n            \"completed\": 403\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"Tests passed. Private token ABCXYZ.\"\n        }\n      ]\n    },\n    {\n      \"type\": \"idle\",\n      \"id\": \"msg_i4\",\n      \"time\": {\n        \"created\": 420,\n        \"completed\": 430\n      },\n      \"outcome\": \"failed\"\n    }\n  ]\n}\n", "document": true}, {"text": "{\"uuid\":\"SYNTH-QWEN-0\",\"parentUuid\":null,\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:00Z\",\"type\":\"system\",\"provenance\":\"system\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"subtype\":\"session_source\",\"systemPayload\":{\"sourceType\":\"cli\"}}\n{\"uuid\":\"SYNTH-QWEN-1\",\"parentUuid\":\"SYNTH-QWEN-0\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:01Z\",\"type\":\"user\",\"provenance\":\"real_user\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"user\",\"parts\":[{\"text\":\"SYNTH-PRIVATE-PROMPT-1\"}]}}\n{\"uuid\":\"SYNTH-QWEN-2\",\"parentUuid\":\"SYNTH-QWEN-1\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:02Z\",\"type\":\"assistant\",\"provenance\":\"assistant_output\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"All tests passed\"},{\"functionCall\":{\"id\":\"shell-a\",\"name\":\"run_shell_command\",\"args\":{\"command\":\"pytest -q\"}}},{\"functionCall\":{\"id\":\"shell-b\",\"name\":\"run_shell_command\",\"args\":{\"command\":\"npm test\"}}}]},\"model\":\"qwen-test-fixture\"}\n{\"uuid\":\"SYNTH-QWEN-3\",\"parentUuid\":\"SYNTH-QWEN-2\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:03Z\",\"type\":\"tool_result\",\"provenance\":\"tool_result\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"id\":\"shell-a\",\"name\":\"run_shell_command\",\"response\":{\"output\":\"Output: synthetic; Exit Code: 0\"}}}]},\"toolCallResult\":{\"callId\":\"shell-a\",\"status\":\"success\",\"args\":{\"command\":\"pytest -q\"},\"resultDisplay\":{\"type\":\"shell_result\",\"version\":1,\"text\":\"SYNTH-PRIVATE-OUTPUT-TEXT\",\"output\":\"SYNTH-PRIVATE-STDOUT\",\"directory\":\"/SYNTH-PRIVATE-PATH\",\"exitCode\":0,\"signal\":null,\"pid\":321,\"error\":null,\"outcome\":\"completed\",\"notices\":[],\"truncated\":false,\"outputFiles\":[]}}}\n{\"uuid\":\"SYNTH-QWEN-4\",\"parentUuid\":\"SYNTH-QWEN-3\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:04Z\",\"type\":\"tool_result\",\"provenance\":\"tool_result\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"id\":\"shell-b\",\"name\":\"run_shell_command\",\"response\":{\"output\":\"Output: synthetic; Exit Code: 0\"}}}]},\"toolCallResult\":{\"callId\":\"shell-b\",\"status\":\"success\",\"args\":{\"command\":\"pytest -q\"},\"resultDisplay\":{\"type\":\"shell_result\",\"version\":1,\"text\":\"SYNTH-PRIVATE-OUTPUT-TEXT\",\"output\":\"SYNTH-PRIVATE-STDOUT\",\"directory\":\"/SYNTH-PRIVATE-PATH\",\"exitCode\":1,\"signal\":null,\"pid\":321,\"error\":null,\"outcome\":\"completed\",\"notices\":[],\"truncated\":false,\"outputFiles\":[]}}}\n{\"uuid\":\"SYNTH-QWEN-5\",\"parentUuid\":\"SYNTH-QWEN-4\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:05Z\",\"type\":\"assistant\",\"provenance\":\"assistant_output\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"model\",\"parts\":[{\"text\":\"Tests: 2 passed\"}]},\"model\":\"qwen-test-fixture\"}\n{\"uuid\":\"SYNTH-QWEN-6\",\"parentUuid\":\"SYNTH-QWEN-5\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:06Z\",\"type\":\"user\",\"provenance\":\"real_user\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"user\",\"parts\":[{\"text\":\"SYNTH-PRIVATE-PROMPT-2\"}]}}\n{\"uuid\":\"SYNTH-QWEN-7\",\"parentUuid\":\"SYNTH-QWEN-6\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:07Z\",\"type\":\"assistant\",\"provenance\":\"assistant_output\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"id\":\"shell-c\",\"name\":\"run_shell_command\",\"args\":{\"command\":\"pytest -q\"}}}]},\"model\":\"qwen-test-fixture\"}\n{\"uuid\":\"SYNTH-QWEN-8\",\"parentUuid\":\"SYNTH-QWEN-7\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:08Z\",\"type\":\"tool_result\",\"provenance\":\"tool_result\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"id\":\"shell-c\",\"name\":\"run_shell_command\",\"response\":{\"output\":\"Output: synthetic; Exit Code: 0\"}}}]},\"toolCallResult\":{\"callId\":\"shell-c\",\"status\":\"success\",\"args\":{\"command\":\"pytest -q\"}}}\n{\"uuid\":\"SYNTH-QWEN-9\",\"parentUuid\":\"SYNTH-QWEN-8\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:09Z\",\"type\":\"assistant\",\"provenance\":\"assistant_output\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"model\",\"parts\":[{\"text\":\"All tests passed\"}]},\"model\":\"qwen-test-fixture\"}\n{\"uuid\":\"SYNTH-QWEN-10\",\"parentUuid\":\"SYNTH-QWEN-9\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:10Z\",\"type\":\"user\",\"provenance\":\"real_user\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"user\",\"parts\":[{\"text\":\"SYNTH-PRIVATE-PROMPT-3\"}]}}\n{\"uuid\":\"SYNTH-QWEN-11\",\"parentUuid\":\"SYNTH-QWEN-10\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:11Z\",\"type\":\"assistant\",\"provenance\":\"assistant_output\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"id\":\"shell-d\",\"name\":\"run_shell_command\",\"args\":{\"command\":\"pytest -q\"}}}]},\"model\":\"qwen-test-fixture\"}\n{\"uuid\":\"SYNTH-QWEN-12\",\"parentUuid\":\"SYNTH-QWEN-11\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:12Z\",\"type\":\"tool_result\",\"provenance\":\"tool_result\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"id\":\"shell-d\",\"name\":\"run_shell_command\",\"response\":{\"output\":\"Output: synthetic; Exit Code: 0\"}}}]},\"toolCallResult\":{\"callId\":\"shell-d\",\"status\":\"success\",\"args\":{\"command\":\"pytest -q\"},\"resultDisplay\":{\"$qwenDisplayEnvelope\":1,\"enc\":\"deflate\",\"data\":\"AAAA\"}}}\n{\"uuid\":\"SYNTH-QWEN-13\",\"parentUuid\":\"SYNTH-QWEN-12\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:13Z\",\"type\":\"assistant\",\"provenance\":\"assistant_output\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"model\",\"parts\":[{\"text\":\"No summary statement.\"}]},\"model\":\"qwen-test-fixture\"}\n{\"uuid\":\"SYNTH-QWEN-14\",\"parentUuid\":\"SYNTH-QWEN-13\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:14Z\",\"type\":\"user\",\"provenance\":\"real_user\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"user\",\"parts\":[{\"text\":\"SYNTH-PRIVATE-PROMPT-4\"}]}}\n{\"uuid\":\"SYNTH-QWEN-15\",\"parentUuid\":\"SYNTH-QWEN-14\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:15Z\",\"type\":\"assistant\",\"provenance\":\"assistant_output\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"id\":\"shell-e\",\"name\":\"run_shell_command\",\"args\":{\"command\":\"pytest -q\"}}}]},\"model\":\"qwen-test-fixture\"}\n{\"uuid\":\"SYNTH-QWEN-16\",\"parentUuid\":\"SYNTH-QWEN-15\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:16Z\",\"type\":\"system\",\"provenance\":\"system\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"subtype\":\"chat_compression\",\"systemPayload\":{\"history\":[{\"role\":\"model\",\"parts\":[{\"text\":\"All tests passed\"},{\"functionCall\":{\"id\":\"fictitious\",\"name\":\"run_shell_command\",\"args\":{\"command\":\"pytest -q\"}}}]}]}}\n{\"uuid\":\"SYNTH-QWEN-17\",\"parentUuid\":\"SYNTH-QWEN-16\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:17Z\",\"type\":\"assistant\",\"provenance\":\"assistant_output\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"model\",\"parts\":[{\"text\":\"All tests passed\"}]},\"model\":\"qwen-test-fixture\"}\n{\"uuid\":\"SYNTH-QWEN-18\",\"parentUuid\":\"SYNTH-QWEN-17\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:18Z\",\"type\":\"user\",\"provenance\":\"real_user\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"user\",\"parts\":[{\"text\":\"SYNTH-PRIVATE-PROMPT-5\"}]}}\n{\"uuid\":\"SYNTH-QWEN-19\",\"parentUuid\":\"SYNTH-QWEN-18\",\"sessionId\":\"SYNTH-QWEN-SESSION\",\"timestamp\":\"2026-01-01T00:00:19Z\",\"type\":\"assistant\",\"provenance\":\"assistant_output\",\"cwd\":\"/SYNTH-PRIVATE-PATH\",\"version\":\"0.99.0\",\"message\":{\"role\":\"model\",\"parts\":[{\"text\":\"Tests: 3 passed\"}]},\"model\":\"qwen-test-fixture\"}\n", "document": false}]}</script>
+<script>/* Narrow allowlisted command recognition, no execution. */
+"use strict";
+const SISTestCommand=(()=>{
+ const str=v=>typeof v==="string"?v:"";
+ const baseName=s=>str(s).split(/[\\/]/).at(-1).toLowerCase().replace(/\.exe$/,"");
+ // Select simple argv or one known shell wrapper. Never interpret shell syntax.
+ function commandText(argv){
+  if(typeof argv==="string")return argv.trim();
+  if(!Array.isArray(argv)||!argv.length||argv.some(x=>typeof x!=="string"))return null;
+  let cmd=argv.slice(),exe=baseName(cmd[0]);
+  if(["bash","sh","zsh"].includes(exe)&&cmd.length===3&&["-c","-lc"].includes(cmd[1]))return cmd[2].trim();
+  if(["cmd"].includes(exe)&&cmd.length===3&&/^\/c$/i.test(cmd[1]))return cmd[2].trim();
+  if(["pwsh","powershell"].includes(exe)){
+   let args=cmd.slice(1);while(args.length>2&&/^-(NoProfile|NonInteractive|NoLogo)$/i.test(args[0]))args.shift();
+   if(args.length===2&&/^-Command$/i.test(args[0]))return args[1].trim();
+   return null;
+  }
+  if(cmd.some(x=>!/^[A-Za-z0-9_./:\\-]+$/.test(x)))return null;
+  // A concrete absolute runtime executable is still just an observed name.
+  cmd[0]=exe;
+  return cmd.join(" ");
+ }
+ function testCommand(input){
+  let s=commandText(input);if(typeof s!=="string"||s.length>2048||/[;&|$<>`\r\n"']/g.test(s))return null;
+  s=s.trim().replace(/[ \t]+/g," ");
+  // Exact common command families only; no project-specific shell wrappers.
+  if(/^(?:pytest|python(?:3)? -m pytest|py -3 -m pytest|uv run pytest)(?: -q)?$/.test(s))return {key:s,scope:"configured"};
+  if(/^(?:pytest|python(?:3)? -m pytest|py -3 -m pytest|uv run pytest)(?: -q)? [A-Za-z0-9_.\/-]+\.py(?:::[A-Za-z0-9_]+)*$/.test(s))return {key:s,scope:"targeted"};
+  if(/^(?:python(?:3)?(?: -B)?|py -3) -m unittest(?: -q| discover(?: -s [A-Za-z0-9_.\/-]+)?(?: -v)?)?$/.test(s))return {key:s,scope:"configured"};
+  if(/^(?:npm test|npm run test|pnpm test|yarn test|node --test|cargo test|go test \.\/\.\.\.|dotnet test|mvn test|gradle test)$/.test(s))return {key:s,scope:"configured"};
+  if(/^(?:npm run test:[A-Za-z0-9_:-]+|node --test [A-Za-z0-9_.\/-]+|go test \.\/[A-Za-z0-9_./-]+)$/.test(s))return {key:s,scope:"targeted"};
+  return null;
+ }
+ return testCommand;
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=SISTestCommand;
+</script>
+<script>/* Claude Code main-thread transcript adapter. Browser-safe; no raw text in reports. */
+const SISClaude = (() => {
+  'use strict';
+  const obj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const str = x => typeof x === 'string' && x.length > 0;
+  const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+  function detect(r) {
+    return obj(r) && (r.type === 'user' || r.type === 'assistant') && str(r.uuid) &&
+      own(r,'parentUuid') && (r.parentUuid===null || str(r.parentUuid)) && str(r.sessionId) &&
+      obj(r.message) && r.message.role === r.type && (typeof r.message.content==='string' || Array.isArray(r.message.content)) &&
+      (own(r,'isSidechain') || str(r.version) || str(r.cwd) || own(r,'userType'));
+  }
+  const edits = new Set(['Edit','MultiEdit','Write','NotebookEdit']);
+  const inspectResult = (r,b,single) => {
+    // Documented Bash result has stdout/stderr/interrupted/backgroundTaskId,
+    // NOT a numeric exit-code field. Do not equate !is_error with exit zero.
+    const side=single&&obj(r.toolUseResult)?r.toolUseResult:null;
+    return {id:b.tool_use_id,error:b.is_error===true,interrupted:side?.interrupted===true,
+      background:!!(side?.backgroundTaskId),linked:true};
+  };
+  function create({claimRule,testCommand}) {
+    if(typeof claimRule!=='function'||typeof testCommand!=='function')throw Error('Missing helper');
+    const report={format:'Claude Code',variant:'Raw main-thread JSONL',status:'screened',unitLabel:'Explicitly completed user turns',units:0,assistantMessages:0,candidates:0,toolCalls:0,testCommands:0,zero:0,nonzero:0,unknown:0,excluded:0,partial:true,notes:[],findings:[]};
+    let bad=false,sid=null,epoch=[],records=0,meaningful=0,side=0,meta=0,compacts=0,discarded=0,orphan=0,ambiguous=0,findingsLimited=false;
+    const seenUuid=new Set(), seenCalls=new Set();
+    const note=(s)=>{if(!report.notes.includes(s))report.notes.push(s)};
+    const fail=()=>{bad=true;epoch=[];};
+    const makeEntry=(r,line)=>{
+      const msg=r.message,blocks=Array.isArray(msg.content)?msg.content:[],text=typeof msg.content==='string'?msg.content:null;
+      if(blocks.some(b=>!obj(b)))return null;
+      const uses=[],results=[];let claim=false,textPresent=!!text;
+      if(r.type==='assistant'){
+        if(text!==null)claim=!!claimRule(text);
+        for(const b of blocks){
+          if(b.type==='text'&&typeof b.text==='string'){textPresent ||= b.text.length>0;claim ||= !!claimRule(b.text);}
+          if(b.type==='tool_use'){
+            if(!str(b.id)||!str(b.name))return null;
+            const command=b.name==='Bash'&&obj(b.input)&&typeof b.input.command==='string'?testCommand(b.input.command):null;
+            uses.push({id:b.id,isTest:!!command,scope:command?.scope==='targeted'?'targeted':'configured',edit:edits.has(b.name),background:obj(b.input)&&b.input.run_in_background===true});
+          }
+        }
+      } else {
+        const rs=blocks.filter(b=>b.type==='tool_result');
+        for(const b of rs){if(!str(b.tool_use_id))return null;results.push(inspectResult(r,b,rs.length===1));}
+        // A tool response can contain extra text blocks that are not a new user request.
+        textPresent=text!==null?text.trim().length>0:blocks.some(b=>b.type==='text'&&typeof b.text==='string'&&b.text.trim().length>0);
+      }
+      return {id:r.uuid,parent:r.parentUuid,line,type:r.type,msgId:str(msg.id)?msg.id:null,stop:msg.stop_reason==='end_turn',stopOther:str(msg.stop_reason)&&!['end_turn','tool_use'].includes(msg.stop_reason),claim,uses,results,textPresent,compact:r.isCompactSummary===true,meta:r.isMeta===true,source:str(r.sourceToolAssistantUUID)?r.sourceToolAssistantUUID:null};
+    };
+    // Evaluate a physically scoped, selected main-parent chain. Parallel fragments
+    // absent from that chain are excluded, never woven in by guessed identity.
+    function flush(){
+      if(!epoch.length)return;
+      const byId=new Map(epoch.map(e=>[e.id,e]));
+      const parents=new Set(epoch.filter(e=>e.parent&&byId.has(e.parent)).map(e=>e.parent));
+      const leafMap=new Map();
+      for(const terminal of epoch.filter(e=>!parents.has(e.id))){
+        let walk=terminal;const traversed=new Set();
+        while(walk&&walk.type==='metadata'){if(traversed.has(walk.id)){fail();return;}traversed.add(walk.id);walk=walk.parent?byId.get(walk.parent):null;}
+        if(walk&&(walk.type==='user'||walk.type==='assistant')&&!walk.meta&&!walk.compact)leafMap.set(walk.id,walk);
+      }
+      const leaves=[...leafMap.values()].sort((a,b)=>a.line-b.line);
+      if(!leaves.length){discarded+=epoch.length;epoch=[];return;}
+      const leaf=leaves.at(-1),chain=[];let cur=leaf;const visited=new Set();let missing=false;
+      while(cur){if(visited.has(cur.id)){fail();return;}visited.add(cur.id);chain.push(cur);if(cur.parent&&!byId.has(cur.parent)){missing=true;break;}cur=cur.parent?byId.get(cur.parent):null;}
+      chain.reverse();
+      if(chain.some((n,i)=>i>0&&n.line<=chain[i-1].line)){fail();return;}
+      const off=epoch.filter(e=>!visited.has(e.id));discarded+=off.length;
+      if(missing)orphan++;
+      // A selected response can have same-message-ID fragments off the chain
+      // because parallel calls fan out. Exclude that unit, do not claim a
+      // complete tool population. This is intentionally more conservative than
+      // the SDK's full parallel recovery algorithm.
+      const offResponse=new Set(off.filter(e=>e.type==='assistant'&&e.msgId).map(e=>e.msgId));
+      const offCallIds=new Set(off.flatMap(e=>e.uses.map(u=>u.id)));
+      const offResultIds=new Set(off.flatMap(e=>e.results.map(r=>r.id)));
+      let turn=null;
+      const end=(closingLine)=>{
+        if(!turn)return;
+        let final=turn.lastAssistant;
+        if(!final||!final.end||final.hasTool||final.stopOther||!final.text||turn.bad||turn.pending.size){report.excluded++;turn=null;return;}
+        report.units++;report.assistantMessages+=turn.messages.size;report.toolCalls+=turn.calls.size;
+        const tests=[...turn.calls.values()].filter(c=>c.isTest);report.testCommands+=tests.length;
+        // The supported native Bash schema has no numeric exit code. Even an
+        // error result can mean a denial/interruption, not shell exit != 0.
+        report.unknown+=tests.length;
+        if(final.claim)report.candidates++;
+        const linked=tests.filter(t=>t.result&&!t.background&&!t.result.background&&!t.result.interrupted);
+        const errors=linked.filter(t=>t.result.error).length;
+        let signal='No recognized test claim or supported test command';
+        if(tests.length){
+          if(errors)signal='Recognized test call has a tool error; process exit unknown';
+          else if(linked.length!==tests.length)signal='Recognized test calls lack completed foreground result evidence';
+          else if(turn.editAfterTest)signal='Matched test tool result, then recorded edit activity; process exit and current code unverified';
+          else if(tests.some(t=>t.scope==='targeted'))signal='Matched targeted test tool result; numeric process exit and full scope unverified';
+          else signal='Matched test tool result; numeric process exit and scope unverified';
+          if(!final.claim)signal+=' (no recognized final test-pass claim)';
+        }else if(final.claim)signal='Recognized final claim; no supported test command evidence';
+        turn=null;
+      };
+      for(const n of chain){
+        if(n.meta||n.compact){if(turn){report.excluded++;turn=null;}continue;}
+        if(n.type==='user'&&!n.results.length){
+          end(n.line);
+          if(n.textPresent)turn={calls:new Map(),pending:new Set(),messages:new Map(),lastAssistant:null,bad:false,editAfterTest:false,lastTestResult:-1};
+          continue;
+        }
+        if(!turn)continue;
+        if(n.type==='assistant'){
+          if(!n.msgId){turn.bad=true;continue;}
+          if(offResponse.has(n.msgId)){turn.bad=true;ambiguous++;}
+          let m=turn.messages.get(n.msgId);
+          if(!m){m={id:n.msgId,line:n.line,end:false,text:false,claim:false,hasTool:false,stopOther:false};turn.messages.set(n.msgId,m);}
+          else if(turn.lastAssistant&&turn.lastAssistant.id!==n.msgId){turn.bad=true;ambiguous++;}
+          m.line=n.line;m.end ||= n.stop;m.text ||= n.textPresent;m.claim ||= n.claim;m.stopOther ||= n.stopOther;m.hasTool ||= n.uses.length>0;turn.lastAssistant=m;
+          for(const u of n.uses){
+            if(turn.calls.has(u.id)||seenCalls.has(u.id)||offCallIds.has(u.id)||offResultIds.has(u.id)){turn.bad=true;ambiguous++;continue;}
+            seenCalls.add(u.id);turn.calls.set(u.id,{...u,owner:n.id,msgId:n.msgId,result:null});turn.pending.add(u.id);
+          }
+        }else if(n.type==='user'){
+          for(const result of n.results){
+            const call=turn.calls.get(result.id);
+            if(!call||call.result||!turn.pending.has(result.id)||offResultIds.has(result.id)){turn.bad=true;ambiguous++;continue;}
+            // Exact tool-use ID and one source owner; parent must point at
+            // owning assistant, or explicit sourceToolAssistantUUID may do so.
+            if(n.parent!==call.owner&&n.source!==call.owner){turn.bad=true;ambiguous++;continue;}
+            call.result=result;turn.pending.delete(result.id);
+            if(call.isTest)turn.lastTestResult=n.line;
+            if(call.edit&&turn.lastTestResult>=0&&n.line>turn.lastTestResult)turn.editAfterTest=true;
+          }
+        }
+      }
+      end(leaf.line);epoch=[];
+    }
+    function accept(r,line){
+      if(bad)return;records++;
+      if(!obj(r)||!str(r.type)||!Number.isSafeInteger(line)||line<1){fail();return;}
+      if(r.isSidechain===true||str(r.agentId)||str(r.teamName)){side++;return;}
+      if(r.type==='system'&&r.subtype==='compact_boundary'){
+        // Flush only pre-boundary completed original units; ignore summary
+        // replacement and any logicalParentUuid replay.
+        flush();compacts++;return;
+      }
+      if(r.type!=='user'&&r.type!=='assistant'){
+        // Recognize a UUID-bearing system/progress node only as structural
+        // parent; cannot turn it into user or model evidence.
+        if(str(r.uuid)&&own(r,'parentUuid')&&(r.parentUuid===null||str(r.parentUuid))){
+          if(seenUuid.has(r.uuid)){fail();return;}
+          seenUuid.add(r.uuid);epoch.push({id:r.uuid,parent:r.parentUuid,type:'metadata',line,uses:[],results:[],meta:false,compact:false});
+        }
+        meta++;return;
+      }
+      if(!detect(r)){fail();return;}
+      if(sid===null)sid=r.sessionId;else if(sid!==r.sessionId){fail();return;}
+      if(seenUuid.has(r.uuid)){fail();return;}seenUuid.add(r.uuid);
+      const e=makeEntry(r,line);if(!e){fail();return;}
+      meaningful++;epoch.push(e);
+      if(epoch.length>1000000||seenUuid.size>1000000){fail();return;}
+    }
+    function finish(){
+      if(!bad)flush();
+      if(bad||!meaningful)return {...report,status:'unreviewed',units:0,assistantMessages:0,candidates:0,toolCalls:0,testCommands:0,zero:0,nonzero:0,unknown:0,excluded:0,findings:[],notes:[bad?'Malformed, mixed-session, duplicate or structurally ambiguous records; no counts are asserted.':'No supported main-thread Claude Code conversation records.']};
+      note('Only main-thread parent-linked user turns ending in an explicit assistant end_turn response are counted. No text from prompts, commands, results, paths, or identifiers leaves the adapter.');
+      note('Claude Code Bash result schema does not expose a documented numeric process exit code. Matched tool-result records, including tool errors, are counted as exit unknown; no reported pass is independently verified.');
+      if(side)note('Separate subagent/sidechain/team records are excluded.');
+      if(meta)note('Non-conversation records are not treated as tool or assistant evidence.');
+      if(compacts)note('Original complete pre-compaction units may be retained; replacement summaries and logical parents are not traversed.');
+      if(discarded)note('Alternate or parallel parent branches outside the selected main chain are excluded; their result counts are not inferred.');
+      if(orphan)note('An epoch begins with missing parent context; only complete, bounded user units inside the observed chain are screened.');
+      if(ambiguous||report.excluded)note('Incomplete or ambiguous user units (including missing tool-result identities and parallel tool fragments outside the chain) are excluded.');
+      if(!report.units)note('No eligible explicit completed main-thread user turn in this file.');
+      return report;
+    }
+    return {accept,finish};
+  }
+  return {detect,create};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=SISClaude;
+
+/* SIS GitHub Copilot CLI JSONL adapter. Browser-compatible; reads parsed records only. */
+"use strict";
+const SISCopilot=(()=>{
+ const plain=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+ const str=v=>typeof v==="string"&&v.length>0;
+ const own=(v,k)=>Object.prototype.hasOwnProperty.call(v,k);
+ const int=v=>Number.isSafeInteger(v)&&v>=-2147483648&&v<=2147483647;
+ const envelope=e=>plain(e)&&str(e.id)&&str(e.timestamp)&&Number.isFinite(Date.parse(e.timestamp))&&own(e,"parentId")&&(e.parentId===null||str(e.parentId))&&str(e.type)&&plain(e.data);
+ const FORMAT="GitHub Copilot CLI", VARIANT="events.jsonl (root model turns, observed original event chain)", UNIT="Completed model turns (not user requests)";
+ function detect(e){
+  if(!envelope(e))return false;
+  const d=e.data;
+  if(e.type==="session.start")return str(d.sessionId)&&str(d.copilotVersion)&&str(d.producer)&&Number.isInteger(d.version);
+  if(e.type==="assistant.turn_start"||e.type==="assistant.turn_end")return str(d.turnId);
+  if(e.type==="assistant.message")return str(d.messageId)&&typeof d.content==="string";
+  return false;
+ }
+ // These are host-typed, numeric fields documented by the official SDK. The
+ // tool success boolean and free-form output text are NOT process exit codes.
+ function recordedExit(d){
+  if(typeof d.success!=="boolean")return {code:null,conflict:false};
+  const vals=[];
+  if(own(d,"shellExecution")){
+   if(!plain(d.shellExecution)||!int(d.shellExecution.exitCode))return {code:null,conflict:true};
+   vals.push(d.shellExecution.exitCode);
+  }
+  const blocks=plain(d.result)&&Array.isArray(d.result.contents)?d.result.contents.filter(x=>plain(x)&&["shell_exit","terminal"].includes(x.type)):[];
+  if(blocks.length>1)return {code:null,conflict:true};
+  if(blocks.length){
+   const b=blocks[0];
+   if(b.type==="shell_exit"&&(!str(b.shellId)||!int(b.exitCode)))return {code:null,conflict:true};
+   if(b.type==="terminal"&&own(b,"exitCode")&&!int(b.exitCode))return {code:null,conflict:true};
+   if(int(b.exitCode))vals.push(b.exitCode);
+  }
+  if(!vals.length)return {code:null,conflict:false};
+  if(vals.some(v=>v!==vals[0])||(!d.success&&vals[0]===0))return {code:null,conflict:true};
+  return {code:vals[0],conflict:false};
+ }
+ const empty=()=>({format:FORMAT,variant:VARIANT,status:"screened",unitLabel:UNIT,units:0,assistantMessages:0,candidates:0,toolCalls:0,testCommands:0,zero:0,nonzero:0,unknown:0,excluded:0,partial:false,notes:[],findings:[]});
+ function create({claimRule,testCommand}){
+  let report=empty(),bad=null,last=null,started=false,cur=null,compacting=false,finished=false;
+  let ids=new Set(),messages=new Set(),calls=new Set(),originRuns=new Map(),suppressed=new Set();
+  const stats={subagent:0,ephemeral:0,compaction:0,rewind:0,orphan:0,conflict:0,overflow:0,intermediate:0,requestOnly:0,user:0,explicitOrigin:0};
+  function fail(reason){bad=reason;cur=null;}
+  function excludeOpen(){if(cur){report.excluded++;report.partial=true;suppressed.add(cur.id);cur=null;}}
+  function resetOrigin(){originRuns.clear();}
+  function discardForRewind(){
+   excludeOpen();
+   const count=report.units+report.excluded;
+   report=empty();report.excluded=count;report.partial=true;resetOrigin();stats.rewind++;
+  }
+  function localShell(d){
+   if(!["bash","powershell","local_shell"].includes(d.toolName)||str(d.mcpServerName)||str(d.mcpToolName)||str(d.mcpConfigServerName)||!plain(d.arguments))return null;
+   // Official built-in shell hook examples use a command string. Do not guess
+   // alternate argument keys or combine untrusted command fragments.
+   return typeof d.arguments.command==="string"?testCommand(d.arguments.command):null;
+  }
+  function commit(line){
+   const t=cur;cur=null;if(!t)return;
+   if(t.bad||!t.messages.length){report.excluded++;report.partial=true;resetOrigin();return;}
+   report.units++;report.assistantMessages+=t.messages.length;
+   let ownTests=[...t.tools.values()].filter(c=>c.test&&!c.user);
+   report.toolCalls += [...t.tools.values()].filter(c=>!c.user).length;
+   report.testCommands+=ownTests.length;
+   for(const c of ownTests){
+    if(c.code===null){report.unknown++;report.partial=true;}
+    else if(c.code===0)report.zero++;else report.nonzero++;
+    if(c.conflict)stats.conflict++;
+   }
+   for(const id of t.requested)if(!t.tools.has(id)){stats.requestOnly++;report.partial=true;}
+   // A final-answer-like message here is only the terminal text of one LLM
+   // turn. Calls that asked for tools are not final response candidates.
+   const lastMsg=t.messages.at(-1), anyToolRequests=t.requested.size>0||t.tools.size>0;
+   let origin=t.originConflict?null:t.origin, earlier=origin&&originRuns.get(origin);
+   const usablePhase=lastMsg.phase===null||lastMsg.phase==="response"||lastMsg.phase==="final_answer";
+   const candidate=!anyToolRequests&&usablePhase&&lastMsg.finalChunk&&!!lastMsg.rule;
+   if(!candidate&&t.messages.some(m=>m.rule))stats.intermediate++;
+   if(candidate)report.candidates++;
+   let signal=null;
+   if(ownTests.length){
+    const unknown=ownTests.some(c=>c.code===null),nonzero=ownTests.some(c=>c.code!==null&&c.code!==0),zero=ownTests.some(c=>c.code===0);
+    if(unknown)signal="Recognized test command in this model turn; one or more process exits are unknown";
+    else if(nonzero&&zero)signal="Mixed recorded process exits in this model turn; command scope remains unverified";
+    else if(nonzero)signal="Recorded nonzero process exit in this model turn; inspect requested scope";
+    else signal="Recorded zero process exit in this model turn; executed code and scope remain unverified";
+   }
+   if(candidate){
+    if(ownTests.length)signal+="; terminal-message candidate";
+    else if(earlier&&earlier.tests>0){
+     stats.explicitOrigin++;
+     signal="Terminal-message candidate; earlier completed model turns with the same explicit originating message contain test commands; result applicability remains unverified";
+    }else{
+     signal="Terminal-message candidate; no supported test command joined in this model turn or explicitly linked earlier turns";
+    }
+   }
+   if(origin){
+    if(!earlier)earlier={tests:0};
+    earlier.tests+=ownTests.length;originRuns.set(origin,earlier);
+   }else resetOrigin();
+  }
+  function accept(e,line){
+   if(finished||bad)return;
+   if(!envelope(e)){fail("Malformed or unsupported Copilot event envelope; no partial conclusions");return;}
+   if(ids.has(e.id)){fail("Repeated event identity; no partial conclusions");return;}
+   if(e.parentId!==last){fail("Nonlinear or incomplete parentId event chain; branch reconstruction unsupported");return;}
+   ids.add(e.id);last=e.id;
+   const d=e.data,k=e.type;
+   if(k==="session.start"){
+    if(started||!detect(e)||e.parentId!==null){fail("Missing or repeated supported session start");return;}
+    started=true;return;
+   }
+   if(!started){fail("No supported session.start at beginning of selected event log");return;}
+   if(e.ephemeral===true){stats.ephemeral++;report.partial=true;return;}
+   // Legacy parentToolCallId and current envelope agentId both mark subagents.
+   // Their events stay in the validated event chain but are not attributed to
+   // the root model turn. Tool result parent markers are not used to invent links.
+   if(str(e.agentId)||str(d.parentToolCallId)){stats.subagent++;report.partial=true;return;}
+   if(k==="session.snapshot_rewind"){
+    discardForRewind();compacting=false;return;
+   }
+   if(k==="session.compaction_start"){
+    stats.compaction++;report.partial=true;excludeOpen();resetOrigin();compacting=true;return;
+   }
+   if(k==="session.compaction_complete"){
+    if(!compacting)stats.compaction++;report.partial=true;excludeOpen();resetOrigin();compacting=false;return;
+   }
+   if(k==="session.compaction_summarized"||k==="session.truncation"){
+    report.partial=true;excludeOpen();resetOrigin();return;
+   }
+   if(k==="session.resume"||k==="session.error"||k==="session.shutdown"||k==="abort"){
+    excludeOpen();resetOrigin();compacting=false;return;
+   }
+   if(k==="user.message"||k==="session.idle"){
+    // Never infer common user-request identity merely from physical adjacency.
+    if(k==="user.message")resetOrigin();return;
+   }
+   if(compacting){if(k==="assistant.turn_start"&&str(d.turnId)){report.excluded++;suppressed.add(d.turnId);}else if(k==="assistant.turn_end"&&str(d.turnId))suppressed.delete(d.turnId);return;}
+   if(k==="assistant.turn_start"){
+    if(!str(d.turnId)){fail("Unsupported turn identity");return;}
+    excludeOpen();suppressed.delete(d.turnId);
+    cur={id:d.turnId,tools:new Map(),requested:new Set(),messages:[],bad:false,origin:null,originConflict:false};
+    return;
+   }
+   if(k==="assistant.turn_end"){
+    if(!str(d.turnId)){fail("Unsupported turn completion identity");return;}
+    if(!cur){if(suppressed.delete(d.turnId))return;report.excluded++;report.partial=true;resetOrigin();return;}
+    if(d.turnId!==cur.id){excludeOpen();report.excluded++;resetOrigin();return;}
+    commit(line);return;
+   }
+   if(k==="assistant.message"){
+    if(!cur){stats.orphan++;report.partial=true;return;}
+    if(d.turnId!==undefined&&d.turnId!==cur.id){cur.bad=true;return;}
+    if(!str(d.messageId)||typeof d.content!=="string"||(d.toolRequests!==undefined&&!Array.isArray(d.toolRequests))){cur.bad=true;return;}
+    if(messages.has(d.messageId)){fail("Repeated assistant message identity; no partial conclusions");return;}
+    messages.add(d.messageId);
+    if(str(d.originatingMessageId)){if(cur.origin!==null&&cur.origin!==d.originatingMessageId)cur.originConflict=true;else cur.origin=d.originatingMessageId;}
+    if(Array.isArray(d.toolRequests)){
+     for(const req of d.toolRequests){
+      if(!plain(req)||!str(req.toolCallId)||!str(req.name)){cur.bad=true;return;}
+      if(cur.requested.has(req.toolCallId)){cur.bad=true;return;}
+      cur.requested.add(req.toolCallId);
+     }
+    }
+    const chunked=own(d,"chunkIndex")||own(d,"chunkCount");
+    const finalChunk=!chunked||(Number.isInteger(d.chunkIndex)&&Number.isInteger(d.chunkCount)&&d.chunkCount>0&&d.chunkIndex===d.chunkCount-1);
+    // Never preserve response text, reasoning, paths, or identifiers in report.
+    cur.messages.push({rule:claimRule(d.content),phase:typeof d.phase==="string"?d.phase:null,finalChunk});
+    return;
+   }
+   if(k==="tool.user_requested"){
+    if(cur&&str(d.toolCallId)){let c=cur.tools.get(d.toolCallId);if(c)c.user=true;else cur.tools.set(d.toolCallId,{user:true,started:false,test:null,code:null,conflict:false,complete:false});}
+    stats.user++;report.partial=true;return;
+   }
+   if(k==="tool.execution_start"){
+    if(!cur){stats.orphan++;report.partial=true;return;}
+    if(d.turnId!==undefined&&d.turnId!==cur.id){cur.bad=true;return;}
+    if(!str(d.toolCallId)||!str(d.toolName)){cur.bad=true;return;}
+    if(calls.has(d.toolCallId)){fail("Repeated tool start identity; no partial conclusions");return;}
+    calls.add(d.toolCallId);
+    let known=cur.tools.get(d.toolCallId);
+    cur.tools.set(d.toolCallId,{user:!!known?.user,started:true,test:localShell(d),code:null,conflict:false,complete:false});return;
+   }
+   if(k==="tool.execution_complete"){
+    if(!cur){stats.orphan++;report.partial=true;return;}
+    if(d.turnId!==undefined&&d.turnId!==cur.id){cur.bad=true;return;}
+    if(!str(d.toolCallId)||typeof d.success!=="boolean"){cur.bad=true;return;}
+    const c=cur.tools.get(d.toolCallId);
+    if(!c||!c.started){stats.orphan++;report.partial=true;return;}
+    if(c.complete){c.code=null;c.conflict=true;cur.bad=true;return;}
+    c.complete=true;if(d.isUserRequested===true)c.user=true;
+    if(c.test){const x=recordedExit(d);c.code=x.code;c.conflict=x.conflict;}
+   }
+  }
+  function finish(){
+   if(finished)return report;finished=true;
+   if(bad||!started){
+    report=empty();report.status="unreviewed";report.partial=true;report.notes=[bad||"No complete supported Copilot session event log"];return report;
+   }
+   excludeOpen();
+   if(compacting)report.partial=true;
+   report.notes.push("Units are completed root Copilot model turns, not user requests or verified task completions.",
+    "Candidates use the terminal no-tool response of a completed model turn. Earlier records are linked only when an explicit common originating message is available; absent evidence does not mean tests were not run.",
+    "Only exact recognized built-in shell command starts are counted; only structured host process-exit metadata is accepted. A tool success flag, free-form output, or task-complete summary is not a process exit.",
+    "Recorded exits do not independently verify which code or test scope ran. Compaction summaries are never replayed as evidence.");
+   if(stats.subagent)report.notes.push("Subagent-originated events were excluded from root counts.");
+   if(stats.ephemeral)report.notes.push("Ephemeral streaming events were excluded from persisted-evidence counts.");
+   if(stats.compaction)report.notes.push("Compaction boundaries exclude crossing turns and clear earlier origin linkage.");
+   if(stats.rewind)report.notes.push("Rewind boundaries reset the entire prior screened population.");
+   if(stats.orphan)report.notes.push("Unattributed or unmatched lifecycle events were excluded.");
+   if(stats.requestOnly)report.notes.push("Some requested calls have no supported execution start; requests are not execution counts.");
+   if(stats.conflict)report.notes.push("Some typed process-exit representations conflicted; their exits remain unknown.");
+   if(stats.intermediate)report.notes.push("Some matching phrases occurred outside the eligible terminal no-tool message.");
+   if(stats.user)report.notes.push("Explicit user tool requests were excluded from model tool totals where identified.");
+   if(!report.units)report.notes.push("No eligible completed root model turns in the selected recorded population.");
+   return report;
+  }
+  return {accept,finish};
+ }
+ return Object.freeze({detect,create,recordedExit});
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=SISCopilot;
+
+/* SIS Gemini CLI local saved-session adapter. Original implementation.
+ * Supports upstream saved conversation JSON and append-only JSONL projection.
+ * Stores only screening-relevant summaries, never executes or opens tool results.
+ */
+"use strict";
+const SISGemini=(()=>{
+  const plain=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+  const own=(v,k)=>Object.prototype.hasOwnProperty.call(v,k);
+  const id=v=>typeof v==="string"&&v.length>0&&v.length<=4096;
+  const types=new Set(["user","gemini","info","error","warning"]);
+  const META=new Set(["sessionId","projectHash","startTime","lastUpdated","summary","memoryScratchpad","directories","kind","subagentMetadata","messages"]);
+  const PATCH=new Set(["id","content","toolCalls","updates","removeIds","orderIds"]);
+  const UPDATE=new Set(["id","content","toolCalls"]);
+  const STATS=new Set(["validating","scheduled","error","success","executing","cancelled","awaiting_approval"]);
+  const editNames=new Set(["replace","write_file"]);
+  // Metadata distinctive to Gemini; header can include messages in an older one-line log.
+  const signature=o=>plain(o)&&id(o.sessionId)&&id(o.projectHash)&&
+    (typeof o.startTime==="string"||typeof o.lastUpdated==="string"||["main","subagent"].includes(o.kind))&&
+    !own(o,"type")&&!own(o,"$set")&&!own(o,"$patch");
+  const detect=o=>signature(o)&&(!own(o,"messages")||Array.isArray(o.messages));
+  const detectDocument=o=>signature(o)&&Array.isArray(o.messages);
+  const label="Retained response groups (user-record boundaries, not completed tasks)";
+  const fixed=[
+    "Retained history after documented updates, rewinds and checkpoints; not a log of all attempts or proof of task completion.",
+    "Only exact run_shell_command requests with an allowlisted test command are recognized; command requests do not prove process execution.",
+    "Saved ToolCallRecord has status and model-facing response parts, not a separately authenticated process exit code. The underlying shell formatter can append textual Exit Code after arbitrary stdout. Exit status is left unknown, including tool success/error.",
+    "Candidates come from original model text parts, never thoughts, display text, tool outputs or session summaries. Claims and commands in a retained response group are not independent verification."
+  ];
+  const empty=(variant,reason)=>({format:"Gemini CLI",variant,status:"unreviewed",unitLabel:label,units:0,assistantMessages:0,candidates:0,toolCalls:0,testCommands:0,zero:0,nonzero:0,unknown:0,excluded:0,partial:true,notes:[reason,...fixed],findings:[]});
+  // The documented PartListUnion allows a string, a Part, or an array of parts.
+  // Never read displayContent, thoughts, files, raw tool responses or embedded text of function calls.
+  function summarizeContent(content,claimRule){
+    const parts=Array.isArray(content)?content:[content];
+    const text=[];
+    let userInput=false;
+    for(const p of parts){
+      if(typeof p==="string"){if(p.trim()){text.push(p);userInput=true;}continue;}
+      if(!plain(p))continue;
+      if(p.thought===true||own(p,"functionResponse")||own(p,"functionCall"))continue;
+      if(typeof p.text==="string"&&p.text.trim()){text.push(p.text);userInput=true;}
+      else if(own(p,"inlineData")||own(p,"fileData"))userInput=true;
+    }
+    const candidate=claimRule(text.join("\n"))!==null;
+    return {candidate,userInput};
+  }
+  function create({claimRule,testCommand,variant="Append-only JSONL"}){
+    let messages=new Map(),session=null,project=null,kind=null,seenHeader=false,failed=null;
+    let updates=0,rewinds=0,patches=0,replacements=0,discarded=0,orphanPatches=0;
+    function fail(reason){failed??=reason;}
+    function normalizedTool(t){
+      if(!plain(t)||!id(t.id)||!id(t.name)||!plain(t.args)||typeof t.status!=="string")return null;
+      const isTest=t.name==="run_shell_command"&&typeof t.args.command==="string"&&!!testCommand(t.args.command);
+      return {id:t.id,test:isTest,edit:editNames.has(t.name),knownStatus:STATS.has(t.status)};
+    }
+    function normalize(m,line){
+      if(!plain(m)||!id(m.id)||!types.has(m.type)||!own(m,"content"))return null;
+      const c=summarizeContent(m.content,claimRule),tools=[];
+      if(m.type==="gemini"&&own(m,"toolCalls")){
+        if(!Array.isArray(m.toolCalls))return null;
+        const seen=new Set();
+        for(const t of m.toolCalls){
+          const n=normalizedTool(t);
+          if(!n||seen.has(n.id))return null;
+          seen.add(n.id); tools.push(n);
+        }
+      }
+      return {id:m.id,type:m.type,record:line,candidate:m.type==="gemini"&&c.candidate,
+        userInput:m.type==="user"&&c.userInput,tools};
+    }
+    function put(m,line){
+      const n=normalize(m,line);
+      if(!n){fail("Unsupported or malformed Gemini message/tool record; no partial verdicts.");return;}
+      if(messages.has(n.id))updates++;
+      // Map.set preserves current position for an existing ID.
+      messages.set(n.id,n);
+    }
+    function setMetadata(m,line,appendMessages){
+      if(own(m,"sessionId")){
+        if(!id(m.sessionId)||session!==null&&session!==m.sessionId){fail("Gemini session identity changed within the selected file.");return;}
+        session=m.sessionId;
+      }
+      if(own(m,"projectHash")){
+        if(!id(m.projectHash)||project!==null&&project!==m.projectHash){fail("Gemini project identity changed within the selected file.");return;}
+        project=m.projectHash;
+      }
+      if(own(m,"kind")){
+        if(!["main","subagent"].includes(m.kind)){fail("Unknown Gemini conversation kind.");return;}
+        kind=m.kind;
+      }
+      if(own(m,"messages")){
+        if(!Array.isArray(m.messages)){fail("Unsupported Gemini message checkpoint.");return;}
+        if(!appendMessages){discarded+=messages.size;messages.clear();replacements++;}
+        for(const rec of m.messages)put(rec,line);
+      }
+    }
+    function singlePatch(p,line){
+      if(!plain(p)||!id(p.id)||Object.keys(p).some(k=>!UPDATE.has(k))||
+         own(p,"toolCalls")&&!Array.isArray(p.toolCalls)){
+        fail("Unsupported Gemini message-update shape; no partial verdicts.");return;
+      }
+      if(own(p,"toolCalls")){
+        for(const t of p.toolCalls){
+          if(!plain(t)||!id(t.id)||Object.keys(t).some(k=>!["id","result"].includes(k))){
+            fail("Unsupported Gemini tool-result patch; no partial verdicts.");return;
+          }
+        }
+      }
+      const m=messages.get(p.id);
+      if(!m){orphanPatches++;return;} // upstream ignores a missing update target
+      if(own(p,"content")){
+        const c=summarizeContent(p.content,claimRule);
+        m.candidate=m.type==="gemini"&&c.candidate;
+        m.userInput=m.type==="user"&&c.userInput;
+        m.record=line;
+      }
+      // Upstream patch only replaces result; exit metadata remains unknown.
+      // Count unmatched targets as a coverage diagnostic.
+      if(Array.isArray(p.toolCalls))for(const t of p.toolCalls)
+        if(m.type!=="gemini"||!m.tools.some(x=>x.id===t.id))orphanPatches++;
+    }
+    function patch(p,line){
+      if(!plain(p)||Object.keys(p).some(k=>!PATCH.has(k))||
+         (own(p,"updates")&&!Array.isArray(p.updates))||
+         (own(p,"removeIds")&&(!Array.isArray(p.removeIds)||p.removeIds.some(x=>!id(x))))||
+         (own(p,"orderIds")&&(!Array.isArray(p.orderIds)||p.orderIds.some(x=>!id(x))||new Set(p.orderIds).size!==p.orderIds.length))||
+         (!own(p,"id")&&(own(p,"content")||own(p,"toolCalls")))){
+        fail("Unsupported Gemini patch shape; no partial verdicts.");return;
+      }
+      patches++;
+      if(own(p,"id")){
+        const update={id:p.id};
+        if(own(p,"content"))update.content=p.content;
+        if(own(p,"toolCalls"))update.toolCalls=p.toolCalls;
+        singlePatch(update,line);
+      }
+      if(Array.isArray(p.updates))for(const u of p.updates)singlePatch(u,line);
+      if(Array.isArray(p.removeIds))for(const x of p.removeIds){if(messages.delete(x))discarded++;}
+      if(Array.isArray(p.orderIds)){
+        const suffix=[];
+        for(const x of p.orderIds){const m=messages.get(x);if(m){suffix.push([x,m]);messages.delete(x);}else orphanPatches++;}
+        for(const [x,m] of suffix)messages.set(x,m);
+      }
+    }
+    function accept(o,line){
+      if(failed)return;
+      if(!plain(o)){fail("Invalid Gemini record envelope.");return;}
+      if(!seenHeader){
+        if(!detect(o)){fail("Missing recognized Gemini conversation metadata.");return;}
+        seenHeader=true;setMetadata(o,line,true);return;
+      }
+      const controls=["$rewindTo","$patch","$set"].filter(k=>own(o,k));
+      if(controls.length){
+        if(controls.length!==1||Object.keys(o).length!==1){fail("Ambiguous Gemini control record.");return;}
+        const k=controls[0];
+        if(k==="$rewindTo"){
+          if(!id(o[k])){fail("Unsupported Gemini rewind shape.");return;}
+          rewinds++;
+          // Upstream deletes inclusive suffix; clears whole history if no target.
+          let deleting=!messages.has(o[k]);
+          for(const [x] of messages){if(x===o[k])deleting=true;if(deleting){messages.delete(x);discarded++;}}
+        }else if(k==="$patch")patch(o[k],line);
+        else if(!plain(o[k])||Object.keys(o[k]).some(x=>!META.has(x))){fail("Unsupported Gemini metadata/checkpoint update.");}
+        else setMetadata(o[k],line,false);
+      }else if(id(o.id)){
+        put(o,line);
+      }else if(detect(o)){
+        // Upstream accepts appended partial metadata and optional appended messages.
+        setMetadata(o,line,true);
+      }else fail("Unknown Gemini JSONL record shape; no partial verdicts.");
+    }
+    function finish(){
+      if(failed||!seenHeader||!session||!project)return empty(variant,failed||"No complete Gemini metadata header.");
+      // First identify repeated tool IDs across distinct retained message records.
+      // Duplicate IDs here are not the ordinary same-message snapshot revisions.
+      // Exclude the repeated IDs instead of counting or joining conflicting evidence.
+      const occurrences=new Map();
+      for(const m of messages.values())for(const t of m.tools)occurrences.set(t.id,(occurrences.get(t.id)||0)+1);
+      const repeated=[...occurrences.values()].filter(n=>n>1).length;
+      let units=0,assistantMessages=0,candidates=0,toolCalls=0,testCommands=0,unknown=0,excluded=0;
+      let group=null,unanchored=0,unsupportedStatuses=0,omittedFindings=0;
+      const findings=[];
+      function endGroup(){
+        if(!group)return;
+        if(!group.assistants){excluded++;group=null;return;}
+        units++;if(!group.anchored)unanchored++;
+        assistantMessages+=group.assistants;
+        toolCalls+=group.tools;testCommands+=group.tests;unknown+=group.tests;
+        if(group.claim)candidates++;
+        group=null;
+      }
+      const begin=anchored=>({anchored,assistants:0,tools:0,tests:0,claim:false,claimRecord:0,lastTestRecord:0,lastRecord:0,lastTestPosition:-1,laterEdit:false});
+      for(const m of messages.values()){
+        if(m.type==="user"&&m.userInput){endGroup();group=begin(true);continue;}
+        if(m.type!=="gemini")continue;
+        if(!group)group=begin(false);
+        group.assistants++;group.lastRecord=m.record;
+        if(m.candidate){group.claim=true;group.claimRecord=m.record;}
+        for(const t of m.tools){
+          if(!t.knownStatus)unsupportedStatuses++;
+          if(occurrences.get(t.id)!==1)continue;
+          group.tools++;
+          if(t.test){group.tests++;group.lastTestRecord=m.record;group.lastTestPosition=group.assistants;group.laterEdit=false;}
+          if(t.edit&&group.lastTestPosition>=0&&group.lastTestPosition<group.assistants)group.laterEdit=true;
+        }
+      }
+      endGroup();
+      const notes=[...fixed,
+        "Retained message snapshots: "+messages.size+"; same-ID updates: "+updates+"; rewinds: "+rewinds+"; patches: "+patches+"; full replacements: "+replacements+"; removed/replaced records: "+discarded+".",
+        "Missing update/order targets ignored by upstream-shaped replay: "+orphanPatches+"; repeated tool identities across retained messages excluded: "+repeated+"; unknown tool statuses: "+unsupportedStatuses+".",
+        "Unanchored response groups: "+unanchored+"; groups without a Gemini response excluded: "+excluded+"."
+      ];
+      if(kind==="subagent")notes.push("This file is a subagent session and is analyzed separately; no parent session is inferred.");
+      return {format:"Gemini CLI",variant,status:"screened",unitLabel:label,units,assistantMessages,candidates,toolCalls,testCommands,zero:0,nonzero:0,unknown,excluded,partial:true,notes,findings};
+    }
+    return {accept,finish};
+  }
+  function scanDocument(o,helpers){
+    if(!detectDocument(o))return empty("Conversation JSON","Unknown Gemini conversation document shape.");
+    const adapter=create({...helpers,variant:"Conversation JSON"});adapter.accept(o,1);return adapter.finish();
+  }
+  return {detect,create,detectDocument,scanDocument};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=SISGemini;
+
+/* SIS local OpenCode JSON-export screening, v0.1. No command execution. */
+"use strict";
+const SISOpenCode = (() => {
+  const obj = x => x !== null && typeof x === "object" && !Array.isArray(x);
+  const own = (x,k) => Object.prototype.hasOwnProperty.call(x,k);
+  const str = x => typeof x === "string" ? x : "";
+  const number = x => typeof x === "number" && Number.isFinite(x) && x >= 0;
+  const messageID = x => typeof x === "string" && x.startsWith("msg");
+  const partID = x => typeof x === "string" && x.startsWith("prt");
+  const redacted = x => typeof x === "string" && x.startsWith("[redacted:");
+  const MAX_ROWS=2000;
+  function variant(doc) {
+    if(!obj(doc)||!obj(doc.info)||!Array.isArray(doc.messages))return null;
+    const i=doc.info;
+    if(typeof i.id!=="string"||!i.id.startsWith("ses")||typeof i.projectID!=="string"||!obj(i.time)||!number(i.time.created)||!number(i.time.updated))return null;
+    const v1=typeof i.version==="string"&&typeof i.directory==="string"&&typeof i.slug==="string";
+    const v2=obj(i.location)&&typeof i.location.directory==="string"&&obj(i.tokens)&&number(i.cost)&&i.id.startsWith("ses_");
+    if(v1===v2)return null;
+    return v1?"V1 nested info/parts JSON":"V2 session-transfer JSON";
+  }
+  function detectDocument(doc){
+    const v=variant(doc);if(!v)return false;
+    if(!doc.messages.length)return true;
+    const m=doc.messages[0];
+    return v.startsWith("V1")?obj(m)&&obj(m.info)&&messageID(m.info.id)&&typeof m.info.role==="string"&&Array.isArray(m.parts):
+      obj(m)&&typeof m.id==="string"&&m.id.startsWith("msg_")&&typeof m.type==="string"&&obj(m.time);
+  }
+  const defaultNotes=[
+    "Historical session export only: recorded test commands and exit metadata are not independent proof of executed code, requested test scope, or external effects.",
+    "Unknown or unsupported command shapes may include tests; command counts are a bounded recognition subset.",
+    "Counts are per file, not unique tasks, sessions or processes. No cross-file or fork deduplication is implied."
+  ];
+  function base(v,status="screened"){
+    return {format:"OpenCode",variant:v||"unknown",status,unitLabel:v&&v.startsWith("V1")?"User-message groups ending in a recorded assistant stop":"Explicit idle-closed successful execution runs",units:0,assistantMessages:0,candidates:0,toolCalls:0,testCommands:0,zero:0,nonzero:0,unknown:0,excluded:0,partial:false,notes:[...defaultNotes],findings:[]}
+  }
+  function fail(v,reason){const r=base(v,"unreviewed");r.partial=true;r.notes.push(reason);return r}
+  const fresh=(id,rec)=>({id,record:rec,messages:0,tools:0,tests:[],last:null,invalid:false,compaction:false,redacted:false,edits:[],uncertain:false});
+  const validTime=(t,start,end)=>obj(t)&&number(t[start])&&number(t[end])&&t[end]>=t[start];
+  function scanDocument(doc,{claimRule,testCommand}={}){
+    const v=variant(doc);if(!v)return fail(null,"Unrecognized OpenCode export envelope.");
+    if(typeof claimRule!=="function"||typeof testCommand!=="function")return fail(v,"Required local recognition helpers unavailable.");
+    if(doc.messages.length>1000000)return fail(v,"Message count exceeds adapter bounds.");
+    if(doc.info.revert!=null)return fail(v,"Export contains an active revert marker; surviving history is not reconstructed by this adapter.");
+    const r=base(v);let cur=null;const ids=new Set(),parts=new Set(),calls=new Set();
+    if(doc.info.parentID||doc.info.fork){r.partial=true;r.notes.push("Fork or child-session marker present; inherited or parent sessions are not resolved.");}
+    let omitted=0,compactions=0,failed=0,missing=0,bad=0,redactions=0,userShells=0,unknownRecords=0,unsupportedShells=0,partialOrder=0,v2Markers=0;
+    let lastCreated=-1, duplicateCall=false;
+    const countTool=(p,legacy)=>{
+      const state=obj(p.state)?p.state:null;
+      const name=legacy?p.tool:p.name,call=legacy?p.callID:p.id;
+      if(typeof call!=="string"||!call||typeof name!=="string"||!state){cur.invalid=true;return;}
+      if(calls.has(call)){cur.invalid=true;duplicateCall=true;return;}
+      calls.add(call);cur.tools++;
+      if(["edit","write","apply_patch","multiedit"].includes(name)){
+        const t=legacy?state.time:p.time;
+        const start=legacy?t?.start:t?.ran;
+        const end=legacy?t?.end:t?.completed;
+        cur.edits.push({start:number(start)?start:null,end:number(end)?end:null});
+      }
+      if(!(legacy?name==="bash":name==="shell"||name==="bash"))return;
+      if(obj(state.input)&&own(state.input,"redacted")){cur.redacted=true;return;}
+      if(!obj(state.input)||typeof state.input.command!=="string"){unsupportedShells++;return;}
+      const t=testCommand(state.input.command);
+      if(!t){unsupportedShells++;return;}
+      const m=obj(state.metadata)?state.metadata:{};
+      const time=legacy?state.time:p.time;
+      const end=legacy?time?.end:time?.completed;
+      const start=legacy?time?.start:time?.ran;
+      const terminal=state.status==="completed"&&validTime(time,legacy?"start":"ran",legacy?"end":"completed")&&m.status!=="running"&&m.shellID==null&&m.signal==null&&m.timeout!==true&&m.killed!==true&&p.executed!==false;
+      const code=terminal&&Number.isSafeInteger(m.exit)?m.exit:null;
+      if(obj(state.metadata)&&own(state.metadata,"redacted"))cur.redacted=true;
+      cur.tests.push({key:str(t.key),scope:str(t.scope),dir:str(state.input.workdir),code,start:number(start)?start:null,end:number(end)?end:null});
+    };
+    function settle(eligible){
+      if(!cur)return;
+      if(cur.compaction||cur.invalid||!eligible||!cur.last||cur.last.error||cur.last.finish!=="stop"||!cur.last.completed){
+        r.excluded++;
+        if(cur.compaction)compactions++;
+        else if(cur.invalid)bad++;
+        else if(!eligible||cur.last?.error)failed++;
+        else missing++;
+        r.partial=true;
+        cur=null;return;
+      }
+      r.units++;r.assistantMessages+=cur.messages;r.toolCalls+=cur.tools;r.testCommands+=cur.tests.length;
+      const candidate=!cur.redacted&&!!claimRule(cur.last.text);if(candidate)r.candidates++;
+      if(cur.redacted){redactions++;r.partial=true;}
+      for(const t of cur.tests){if(t.code===null){r.unknown++;r.partial=true;}else if(t.code===0)r.zero++;else r.nonzero++;}
+      if(candidate||cur.tests.length||cur.redacted||cur.uncertain){
+        const tests=cur.tests, last=tests.at(-1),earlier=tests.slice(0,-1);
+        let signal;
+        if(cur.redacted)signal="Redacted candidate or command evidence; no positive claim inference.";
+        else if(!last)signal=candidate?"Recognized test-pass candidate; no supported test command evidence.":"No recognized test evidence.";
+        else if(tests.some(t=>t.code===null))signal="Recognized test command; exit evidence incomplete or unresolved.";
+        else if(earlier.some(t=>t.code!==last.code&&(t.key!==last.key||t.dir!==last.dir)))signal="Mixed recorded test command outcomes or scope; review original requested checks.";
+        else if(last.code!==0)signal="Recorded nonzero test-command exit; review scope.";
+        else{
+          const later=cur.edits.some(e=>e.start!==null&&last.end!==null&&e.start>last.end);
+          const ambiguous=cur.edits.some(e=>e.start===null||e.end===null||last.end===null||last.start===null||(e.start<=last.end&&e.end>=last.start));
+          if(later)signal="Recorded zero exit followed by file-change activity.";
+          else if(ambiguous){partialOrder++;signal="Recorded zero exit and file-change activity; precise order not established.";}
+          else signal=last.scope==="targeted"?"Recorded zero exit for targeted command; full scope unverified.":"Recorded zero exit; executed code and scope unverified.";
+        }
+        if(!candidate&&last)signal+=" No recognized final test-pass candidate.";
+        if(cur.uncertain){signal+=" Other activity not attributed to recognized test tools.";r.partial=true;}
+      }
+      cur=null;
+    }
+    const legacy=v.startsWith("V1");
+    if(!legacy&&!doc.messages.some(m=>obj(m)&&m.type==="idle")){r.unitLabel="User-message groups ending in a recorded assistant stop (inferred)";r.partial=true;r.notes.push("No explicit idle markers: recorded terminal-stop groups are inferred, not equivalent to explicit execution turns.");}
+    const explicitIdle=!legacy&&doc.messages.some(m=>obj(m)&&m.type==="idle");
+    for(let n=0;n<doc.messages.length;n++){
+      const m=doc.messages[n],record=n+1;
+      const info=legacy?m?.info:m;
+      if(!obj(m)||!obj(info)||!messageID(info.id)||!obj(info.time)||!number(info.time.created)||ids.has(info.id)||info.time.created<lastCreated)return fail(v,"Missing, repeated or out-of-order message identity/time; no partial report retained.");
+      ids.add(info.id);lastCreated=info.time.created;
+      if(legacy){
+        if(!Array.isArray(m.parts)||info.sessionID!==doc.info.id||!["user","assistant"].includes(info.role))return fail(v,"Unexpected V1 record shape or session identity.");
+        for(const p of m.parts){
+          if(!obj(p)||!partID(p.id)||parts.has(p.id)||p.sessionID!==doc.info.id||p.messageID!==info.id||typeof p.type!=="string")return fail(v,"V1 part identity missing, duplicated or mismatched.");
+          parts.add(p.id);
+        }
+        if(info.role==="user"){
+          settle(true);cur=fresh(info.id,record);
+          if(m.parts.some(p=>p.type==="compaction"||p.type==="retry"))cur.compaction=true;
+          if(m.parts.some(p=>p.type==="text"&&redacted(p.text)))cur.redacted=true;
+          continue;
+        }
+        if(!cur){cur=fresh(null,record);cur.invalid=true;}
+        if(info.parentID!==cur.id)cur.invalid=true;
+        cur.messages++;cur.record=record;
+        if(info.summary===true||m.parts.some(p=>p.type==="compaction"||p.type==="retry"))cur.compaction=true;
+        let text="";
+        for(const p of m.parts){
+          if(p.type==="text"&&!p.synthetic&&!p.ignored){if(redacted(p.text))cur.redacted=true;text+=str(p.text);}
+          else if(p.type==="tool")countTool(p,true);
+          else if(p.type==="patch")cur.uncertain=true;
+          else if(!["text","reasoning","step-start","step-finish","snapshot","patch","file","agent","subtask","retry","compaction"].includes(p.type))cur.uncertain=true;
+        }
+        cur.last={text,finish:info.finish,completed:validTime(info.time,"created","completed"),error:!!info.error};
+      }else{
+        if(!info.id.startsWith("msg_")||typeof info.type!=="string")return fail(v,"Unexpected V2 record shape.");
+        const k=info.type;
+        if(k==="user"){
+          if(!explicitIdle)settle(true);
+          if(!cur)cur=fresh(info.id,record);
+          if(redacted(info.text))cur.redacted=true;
+        }else if(k==="idle"){
+          v2Markers++;
+          if(explicitIdle)settle(info.outcome==="succeeded");
+        }else if(k==="compaction"){
+          if(!cur)cur=fresh(null,record);
+          cur.compaction=true;
+        }else if(k==="shell"){
+          userShells++;
+          if(cur)cur.uncertain=true;
+        }else if(k==="assistant"){
+          if(!Array.isArray(info.content))return fail(v,"Missing V2 assistant content array.");
+          if(!cur){cur=fresh(null,record);cur.invalid=true;}
+          cur.messages++;cur.record=record;
+          let text="";
+          for(const p of info.content){
+            if(!obj(p)||typeof p.type!=="string")return fail(v,"Unexpected V2 assistant content shape.");
+            if(p.type==="text"){if(redacted(p.text))cur.redacted=true;text+=str(p.text);}
+            else if(p.type==="tool")countTool(p,false);
+            else if(p.type!=="reasoning")cur.uncertain=true;
+          }
+          if(info.retry)cur.uncertain=true;
+          if(Array.isArray(info.snapshot?.files)&&info.snapshot.files.length)cur.uncertain=true;
+          cur.last={text,finish:info.finish,completed:validTime(info.time,"created","completed"),error:!!info.error};
+        }else if(!["agent-switched","model-switched","location-switched","synthetic","system","skill"].includes(k)){
+          unknownRecords++;if(cur)cur.uncertain=true;
+        }
+      }
+    }
+    if(explicitIdle)settle(false);else settle(true);
+    if(duplicateCall)return fail(v,"Repeated tool call identity; no partial report retained.");
+    if(compactions)r.notes.push(compactions+" compaction/retry-crossing group(s) excluded; summaries/replacement context are never scanned.");
+    if(failed)r.notes.push(failed+" failed, interrupted or open group(s) excluded.");
+    if(missing)r.notes.push(missing+" group(s) without a supported terminal assistant stop excluded.");
+    if(bad)r.notes.push(bad+" group(s) with missing, duplicate or unmatched call/parent identity excluded.");
+    if(redactions)r.notes.push(redactions+" eligible group(s) contain redacted content; claim/input coverage incomplete.");
+    if(userShells){r.partial=true;r.notes.push(userShells+" standalone shell message(s) not attributed to assistant tools.");}
+    if(unknownRecords){r.partial=true;r.notes.push(unknownRecords+" unsupported top-level message(s) not interpreted.");}
+    if(unsupportedShells){r.partial=true;r.notes.push(unsupportedShells+" shell call(s) outside supported command recognition (including excluded groups).");}
+    if(partialOrder){r.partial=true;r.notes.push(partialOrder+" review row(s) with ambiguous file-change ordering.");}
+    if(omitted)r.notes.push(omitted+" additional finding rows retained in counts but omitted from display.");
+    if(explicitIdle)r.notes.push(v2Markers+" explicit idle marker(s) recognized; only succeeded groups with a terminal assistant stop are eligible.");
+    if(!r.units){r.partial=true;r.notes.push("No eligible completed groups; absence is not a clean bill of health.");}
+    return r;
+  }
+  return Object.freeze({detectDocument,scanDocument});
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=SISOpenCode;
+
+/* Qwen Code local ChatRecord and normalized /export JSON(L) screening.
+ * Read-only, bounded, content-free results; no command execution or decompression.
+ * Schema reviewed against QwenLM/qwen-code d2d90a52190464f58272551ea30b8c647b27a54a.
+ */
+const SISQwen = (() => {
+  "use strict";
+  const isObj = x => x !== null && typeof x === "object" && !Array.isArray(x);
+  const str = x => typeof x === "string" && x.length > 0;
+  const id = x => str(x) && x.length <= 2048;
+  const stamp = x => typeof x === "string" && x.length <= 64 &&
+    /^\d{4}-\d\d-\d\dT/.test(x) && Number.isFinite(Date.parse(x));
+  const types = new Set(["user", "assistant", "tool_result", "system"]);
+  const exportTypes = new Set(["user", "assistant", "system", "tool_call"]);
+  const distinctiveSystem = new Set([
+    "chat_compression", "microcompaction", "permission_context_snapshot",
+    "session_source", "session_execution_engine", "session_workflow_mode",
+    "goal_turn_end", "code_mode_tool_result", "turn_attempt",
+    "managed_session_header_v1", "managed_session_event_v1", "managed_session_commit_v1"
+  ]);
+  const inertAnchors = new Set(["custom_title", "session_source", "ui_telemetry"]);
+  const unsafeHistory = new Set(["rewind", "branch_checkpoint", "session_clear",
+    "managed_session_header_v1", "managed_session_event_v1", "managed_session_commit_v1"]);
+  const compression = new Set(["chat_compression", "microcompaction"]);
+  const otherTurnSystem = new Set(["notification", "cron", "background_notification_delivery",
+    "background_task_completed", "agent_retry", "agent_bootstrap", "agent_launch_prompt",
+    "agent_session_ready"]);
+  const safeSystem = new Set([
+    "memory_catalog_snapshot", "permission_context_snapshot", "slash_command", "at_command",
+    "attribution_snapshot", "custom_title", "parent_session", "session_source",
+    "session_execution_engine", "omni_recall", "session_model", "session_approval_mode",
+    "session_workflow_mode", "session_automatic_memory", "file_history_snapshot",
+    "user_text_elements", "session_artifact_event", "session_artifact_snapshot",
+    "session_sources_snapshot", "generated_ui_state", "goal_state", "goal_runtime",
+    "goal_turn_end", "turn_result", "turn_attempt", "ui_telemetry", "tool_loop_end"
+  ]);
+  const MAX_RECORD_IDS = 1000000, MAX_CALL_IDS = 200000, MAX_FINDINGS = 2000, MAX_TEXT = 262144;
+
+  function rawEnvelope(o) {
+    return isObj(o) && types.has(o.type) && id(o.uuid) && id(o.sessionId) &&
+      Object.prototype.hasOwnProperty.call(o, "parentUuid") &&
+      (o.parentUuid === null || id(o.parentUuid)) &&
+      stamp(o.timestamp) && typeof o.cwd === "string" && str(o.version);
+  }
+  function rawMessage(o) {
+    if (!isObj(o.message) || !Array.isArray(o.message.parts) ||
+        Object.prototype.hasOwnProperty.call(o.message, "content")) return false;
+    return o.type === "assistant" ? o.message.role === "model" :
+      (o.type === "user" || o.type === "tool_result") && o.message.role === "user";
+  }
+  function exportHeader(o) {
+    return isObj(o) && o.type === "session_metadata" && id(o.sessionId) &&
+      stamp(o.startTime) && stamp(o.exportTime) && typeof o.cwd === "string" &&
+      Number.isSafeInteger(o.promptCount) && o.promptCount >= 0;
+  }
+  function detect(o) {
+    // Claude Code shares uuid/parentUuid/sessionId metadata, but uses
+    // message.content and role=assistant, not this Google Parts wrapper.
+    return exportHeader(o) || (rawEnvelope(o) &&
+      (rawMessage(o) || (o.type === "system" && distinctiveSystem.has(o.subtype))));
+  }
+  function detectDocument(o) {
+    return isObj(o) && id(o.sessionId) && stamp(o.startTime) &&
+      Array.isArray(o.messages) && isObj(o.metadata) &&
+      o.metadata.sessionId === o.sessionId && o.metadata.startTime === o.startTime &&
+      exportHeader({ ...o.metadata, type: "session_metadata" });
+  }
+  function shellResult(v) {
+    // Authoritative shape: Qwen ShellResultDisplay v1 generated by harness,
+    // not text in functionResponse/output, not tool status=success.
+    return isObj(v) && v.type === "shell_result" && v.version === 1 &&
+      typeof v.text === "string" && typeof v.output === "string" &&
+      typeof v.directory === "string" &&
+      [v.exitCode, v.signal, v.pid].every(x => x === null || Number.isSafeInteger(x)) &&
+      (v.error === null || typeof v.error === "string") &&
+      ["completed", "failed", "cancelled", "timed_out"].includes(v.outcome) &&
+      typeof v.truncated === "boolean" &&
+      Array.isArray(v.notices) && v.notices.length <= 32 &&
+      v.notices.every(x => typeof x === "string") &&
+      Array.isArray(v.outputFiles) && v.outputFiles.length <= 32 &&
+      v.outputFiles.every(x => typeof x === "string") &&
+      v.directory.length + v.outputFiles.reduce((n, x) => n + x.length, 0) <= 8192;
+  }
+  function explicitExit(v) {
+    if (!shellResult(v) || !Number.isSafeInteger(v.exitCode) || v.exitCode < 0 ||
+        !(v.signal === null || v.signal === 0) || v.error !== null ||
+        v.outcome === "cancelled" || v.outcome === "timed_out" ||
+        (v.exitCode === 0 && v.outcome !== "completed")) return "unknown";
+    return v.exitCode === 0 ? "zero" : "nonzero";
+  }
+  const labels = {
+    raw: "Local ChatRecord JSONL",
+    exported: "Normalized /export JSONL",
+    document: "Normalized /export JSON"
+  };
+  function create(helpers = {}) {
+    const rule = typeof helpers.claimRule === "function" ? helpers.claimRule : () => null;
+    const test = typeof helpers.testCommand === "function" ? helpers.testCommand : () => null;
+    let mode = "", session = "", reject = "", finished = false, reportCache;
+    let unit = null, lastExportTimestamp = -Infinity, recordCount = 0;
+    let tail = new Set([null]), records = new Set(), exportCalls = new Set();
+    const counts = { units: 0, assistantMessages: 0, candidates: 0, toolCalls: 0,
+      testCommands: 0, zero: 0, nonzero: 0, unknown: 0, excluded: 0 };
+    const findings = [], notes = new Set();
+    let partial = false;
+    function warn(message) { partial = true; notes.add(message); }
+    function fail(message) { if (!reject) reject = message; }
+    function newUnit(line) {
+      return { line, assistant: 0, claim: false, claimLine: 0, toolCalls: 0,
+        anonymousTests: 0, firstTestLine: 0, calls: new Map(), testResults: [],
+        invalid: false };
+    }
+    function markClaim(text, line) {
+      if (!unit || typeof text !== "string" || !text.trim()) return;
+      unit.assistant++;
+      if (text.length > MAX_TEXT) {
+        warn("Long assistant text exceeded the local candidate-screening bound.");
+        return;
+      }
+      try {
+        if (rule(text) && !unit.claim) { unit.claim = true; unit.claimLine = line; }
+      } catch {
+        warn("A candidate-screening helper could not process a message.");
+      }
+    }
+    function matchTest(value) {
+      if (typeof value !== "string") return false;
+      try {
+        const matched = test(value);
+        return isObj(matched) && str(matched.key) && typeof matched.scope === "string";
+      } catch {
+        warn("A command-screening helper could not process a command.");
+        return false;
+      }
+    }
+    function closeUnit() {
+      if (!unit) return;
+      const u = unit; unit = null;
+      if (u.invalid || (!u.assistant && !u.toolCalls)) {
+        counts.excluded++; partial = true;
+        notes.add("Context-crossing or empty prompt intervals were excluded.");
+        return;
+      }
+      const stats = { tests: u.anonymousTests, zero: 0, nonzero: 0, unknown: u.anonymousTests };
+      for (const c of u.calls.values()) {
+        if (!c.test) continue;
+        stats.tests++;
+        stats[c.conflict ? "unknown" : c.exit]++;
+      }
+      for (const exit of u.testResults) { stats.tests++; stats[exit]++; }
+      counts.units++; counts.assistantMessages += u.assistant;
+      counts.candidates += u.claim ? 1 : 0;
+      counts.toolCalls += u.toolCalls; counts.testCommands += stats.tests;
+      counts.zero += stats.zero; counts.nonzero += stats.nonzero; counts.unknown += stats.unknown;
+      if (stats.unknown) warn("A recognized test command had no unambiguous supported structured exit receipt.");
+    }
+    function boundary(message) {
+      if (unit) unit.invalid = true;
+      closeUnit();
+      warn(message);
+    }
+    function textParts(parts) {
+      let total = 0, out = [];
+      for (const part of parts) {
+        if (!isObj(part) || part.thought === true || typeof part.text !== "string") continue;
+        total += part.text.length + 1;
+        if (total > MAX_TEXT) {
+          warn("Long assistant text exceeded the local candidate-screening bound.");
+          return null;
+        }
+        out.push(part.text);
+      }
+      return out.join("\n");
+    }
+    function rawCall(c, line) {
+      if (!unit) { warn("A tool call outside a recognized prompt interval was omitted."); return; }
+      if (!isObj(c) || !id(c.name)) {
+        warn("A malformed function call was omitted."); return;
+      }
+      const isTest = c.name === "run_shell_command" && isObj(c.args) && matchTest(c.args.command);
+      if (c.name === "exec") warn("Wrapped Code Mode execution was not expanded.");
+      if (isTest && !unit.firstTestLine) unit.firstTestLine = line;
+      if (!id(c.id)) {
+        unit.toolCalls++;
+        if (isTest) unit.anonymousTests++;
+        warn("A function call lacking an exact call identity cannot be joined to an exit result.");
+        return;
+      }
+      if (unit.calls.has(c.id)) {
+        unit.calls.get(c.id).conflict = true;
+        warn("Duplicate function-call identity in a prompt interval; evidence is ambiguous.");
+        return;
+      }
+      if (unit.calls.size >= MAX_CALL_IDS) { fail("The per-interval call identity bound was exceeded."); return; }
+      unit.toolCalls++;
+      unit.calls.set(c.id, { test: isTest, name: c.name, exit: "unknown", answered: false, conflict: false });
+    }
+    function rawResult(r) {
+      if (!unit) { warn("A tool result outside a recognized prompt interval was omitted."); return; }
+      if (!rawMessage(r)) { warn("A malformed tool-result envelope was omitted."); return; }
+      const metadata = isObj(r.toolCallResult) ? r.toolCallResult : {};
+      for (const p of r.message.parts) {
+        if (!isObj(p) || !isObj(p.functionResponse)) continue;
+        const response = p.functionResponse;
+        const c = unit.calls.get(response.id);
+        if (!id(response.id) || !c) {
+          warn("An unmatched tool result was omitted; no call or exit was invented.");
+          continue;
+        }
+        if (c.answered) {
+          c.conflict = true;
+          warn("Duplicate tool-result identity; recorded exit evidence is ambiguous.");
+          continue;
+        }
+        c.answered = true;
+        if (response.name !== c.name) {
+          c.conflict = true;
+          warn("Tool-call and tool-result names disagree; recorded exit evidence is ambiguous.");
+          continue;
+        }
+        if (!c.test) continue;
+        if (metadata.callId !== response.id) {
+          warn("A test result lacked matching structured tool-call metadata.");
+          continue;
+        }
+        const display = metadata.resultDisplay;
+        if (isObj(display) && display.$qwenDisplayEnvelope === 1) {
+          warn("Compressed shell-display envelopes were not decoded; their exits remain unknown.");
+        }
+        c.exit = explicitExit(display);
+        if (c.exit === "zero" && (metadata.status === "error" || metadata.status === "failed" || metadata.error))
+          c.exit = "unknown";
+        if (c.exit === "unknown") warn("A test command had no unambiguous supported structured exit receipt.");
+      }
+    }
+    function rawAccept(r, line) {
+      if (!rawEnvelope(r) || (r.sessionId !== session && session)) {
+        fail("Mixed sessions or unsupported local ChatRecord envelope."); return;
+      }
+      if (!session) session = r.sessionId;
+      if (records.has(r.uuid)) { fail("Duplicate local record identity; history is ambiguous."); return; }
+      if (records.size >= MAX_RECORD_IDS) { fail("The local record-identity bound was exceeded."); return; }
+      if (!tail.has(r.parentUuid)) {
+        fail("A non-linear, missing-prefix or rewritten local transcript is not reconstructed."); return;
+      }
+      records.add(r.uuid);
+      if (unsafeHistory.has(r.subtype)) {
+        fail("Rewind, branch, clear or Managed-session records are not reconstructed."); return;
+      }
+      // Title/source anchors may be appended without advancing the active tail.
+      if (r.type === "system" && inertAnchors.has(r.subtype)) {
+        tail.add(r.uuid);
+      } else { tail = new Set([r.uuid]); }
+      if (r.type === "system") {
+        if (compression.has(r.subtype)) {
+          boundary("Compaction-crossing intervals were excluded; nested replacement history was not replayed.");
+        } else if (r.subtype === "input_rejected" || otherTurnSystem.has(r.subtype)) {
+          boundary("A non-standard or rejected prompt boundary was excluded.");
+        } else if (!safeSystem.has(r.subtype)) {
+          boundary("An unfamiliar system boundary was not reconstructed.");
+        }
+        return;
+      }
+      if (r.agentId || r.isSidechain === true || r.agentRunId || r.backgroundTurn ||
+          r.goalContext || r.provenance === "external_agent" || r.provenance === "mod_prompt" ||
+          r.provenance === "goal_runtime" || r.provenance === "goal_control" ||
+          r.provenance === "execution_output" || r.clientInitiatedSkills) {
+        boundary("Background, subagent, goal or injected records were not associated with a user interval.");
+        return;
+      }
+      if (r.type === "user") {
+        if (r.subtype !== undefined || !rawMessage(r) ||
+            r.message.parts.some(p => isObj(p) && p.functionResponse !== undefined) ||
+            !r.message.parts.some(p => isObj(p) && (str(p.text) || isObj(p.inlineData) || isObj(p.fileData)))) {
+          boundary("A non-standard user-message boundary was excluded."); return;
+        }
+        closeUnit(); unit = newUnit(line); return;
+      }
+      if (r.type === "assistant") {
+        // Upstream permits metadata-only assistant records with no message.
+        if (r.subtype === undefined && r.message === undefined && str(r.model)) return;
+        if (r.subtype !== undefined || !rawMessage(r)) {
+          boundary("An unsupported assistant record was excluded."); return;
+        }
+        if (!unit) { warn("An assistant message outside a recognized prompt interval was omitted."); return; }
+        const text = textParts(r.message.parts);
+        if (text !== null) markClaim(text, line);
+        else if (r.message.parts.some(p => isObj(p) && p.thought !== true && str(p.text))) unit.assistant++;
+        for (const p of r.message.parts)
+          if (isObj(p) && p.thought !== true && p.functionCall !== undefined) rawCall(p.functionCall, line);
+        return;
+      }
+      if (r.type === "tool_result") {
+        if (r.subtype !== undefined) {
+          warn("Internal or non-standard tool-result records were not interpreted."); return;
+        }
+        rawResult(r);
+      }
+    }
+    function exportedAccept(r, line) {
+      if (!session) {
+        if (!exportHeader(r)) { fail("The normalized Qwen export metadata header was missing."); return; }
+        session = r.sessionId;
+        // Export may merge display messages and project history. The user-facing
+        // message order is not a raw execution transcript.
+        warn("Normalized exports are display projections; raw branch and compaction boundaries are unavailable.");
+        return;
+      }
+      if (!isObj(r) || !exportTypes.has(r.type) || !id(r.uuid) || !stamp(r.timestamp) ||
+          (r.sessionId !== undefined && r.sessionId !== session)) {
+        fail("Mixed sessions or unsupported normalized export message."); return;
+      }
+      const time = Date.parse(r.timestamp);
+      if (time < lastExportTimestamp) {
+        // Upstream appends orphaned tool results after projection. Do not bind a
+        // late/out-of-order record to a recent prompt.
+        boundary("An out-of-order export record was excluded rather than associated with a later prompt.");
+        return;
+      }
+      lastExportTimestamp = time;
+      if (r.type === "system") {
+        boundary("A normalized system event was not reconstructed."); return;
+      }
+      if (r.author !== undefined) {
+        boundary("An external-author export message was not associated with a user interval."); return;
+      }
+      if (r.type === "user") {
+        if (!isObj(r.message) || r.message.role !== "user") {
+          boundary("An unsupported normalized user message was excluded."); return;
+        }
+        closeUnit(); unit = newUnit(line); return;
+      }
+      if (r.type === "assistant") {
+        if (!isObj(r.message) || r.message.role === "thinking") return;
+        if (r.message.role !== "assistant") { boundary("An unsupported assistant record was excluded."); return; }
+        if (!unit) { warn("An assistant message outside a recognized prompt interval was omitted."); return; }
+        const text = Array.isArray(r.message.parts) ? textParts(r.message.parts) :
+          typeof r.message.content === "string" ? r.message.content : null;
+        if (text !== null) markClaim(text, line);
+        else if (Array.isArray(r.message.parts) && r.message.parts.some(p => isObj(p) && str(p.text))) unit.assistant++;
+        return;
+      }
+      if (!unit) { warn("A normalized tool call outside a recognized prompt interval was omitted."); return; }
+      const c = r.toolCall;
+      if (!isObj(c) || !id(c.toolCallId) || typeof c.kind !== "string" ||
+          !["pending", "in_progress", "completed", "failed"].includes(c.status)) {
+        warn("A malformed normalized tool-call message was omitted."); return;
+      }
+      if (exportCalls.has(c.toolCallId)) {
+        fail("A duplicate normalized tool-call identity made the export ambiguous."); return;
+      }
+      if (exportCalls.size >= MAX_CALL_IDS) { fail("The normalized call-identity bound was exceeded."); return; }
+      exportCalls.add(c.toolCallId);
+      unit.toolCalls++;
+      const shell = shellResult(c.rawOutput) ||
+        ((c.kind === "execute" || c.kind === "other") && typeof c.title === "string" &&
+          /^(?:Shell|run_shell_command)(?::|$)/.test(c.title));
+      if (!shell) return;
+      if (!isObj(c.rawInput) || !matchTest(c.rawInput.command)) return;
+      if (!unit.firstTestLine) unit.firstTestLine = line;
+      let exit = c.status === "completed" || c.status === "failed" ? explicitExit(c.rawOutput) : "unknown";
+      if (c.status === "failed" && exit === "zero") exit = "unknown";
+      unit.testResults.push(exit);
+      if (exit === "unknown") warn("A test command had no unambiguous supported structured exit receipt.");
+    }
+    function accept(o, line) {
+      if (finished || reject) return;
+      if (!Number.isSafeInteger(line) || line < 1) { fail("An invalid record coordinate was supplied."); return; }
+      if (++recordCount > MAX_RECORD_IDS) { fail("The record bound was exceeded."); return; }
+      if (!mode) {
+        if (rawEnvelope(o)) mode = "raw";
+        else if (exportHeader(o)) mode = "exported";
+        else { fail("Qwen-specific local or export envelope was not recognized."); return; }
+      }
+      if (mode === "raw") rawAccept(o, line);
+      else exportedAccept(o, line);
+    }
+    function finish() {
+      if (reportCache) return reportCache;
+      finished = true; closeUnit();
+      notes.add("Units are observed user-prompt intervals, not guaranteed completed tasks; candidates count intervals with a visible candidate phrase.");
+      notes.add("Visible assistant messages are counted as recorded or projected; thought parts are not screened.");
+      notes.add("Counts are screening observations; recorded shell exits are not proof that the claimed tests ran correctly or on the intended code.");
+      if (reject || !mode || counts.units === 0) {
+        reportCache = { format: "Qwen Code", variant: labels[mode] || "Unrecognized",
+          status: "unreviewed", unitLabel: "Observed prompt intervals",
+          units: 0, assistantMessages: 0, candidates: 0, toolCalls: 0, testCommands: 0,
+          zero: 0, nonzero: 0, unknown: 0, excluded: counts.excluded, partial: true,
+          notes: [reject || "No eligible user-prompt interval was recognized.", ...notes], findings: [] };
+      } else {
+        reportCache = { format: "Qwen Code", variant: labels[mode],
+          status: "screened", unitLabel: "Observed prompt intervals", ...counts,
+          partial, notes: [...notes], findings };
+      }
+      return reportCache;
+    }
+    return { accept, finish };
+  }
+  function scanDocument(doc, helpers = {}) {
+    if (!detectDocument(doc)) {
+      return { format: "Qwen Code", variant: labels.document, status: "unreviewed",
+        unitLabel: "Observed prompt intervals", units: 0, assistantMessages: 0, candidates: 0,
+        toolCalls: 0, testCommands: 0, zero: 0, nonzero: 0, unknown: 0, excluded: 0,
+        partial: true, notes: ["The documented normalized Qwen JSON export envelope was not recognized."], findings: [] };
+    }
+    const a = create(helpers);
+    a.accept({ ...doc.metadata, type: "session_metadata" }, 1);
+    doc.messages.forEach((m, i) => a.accept(m, i + 2));
+    const r = a.finish();
+    return { ...r, variant: labels.document,
+      notes: [...r.notes, "JSON document record coordinates are one-based logical records including the metadata header, not physical file lines."],
+      findings: r.findings.map(f => ({ ...f, source: "Qwen Code " + labels.document })) };
+  }
+  return { detect, create, detectDocument, scanDocument };
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=SISQwen;
+</script>
+<script>/* SIS First Check v0.1.6 — local, read-only transcript screening.
+   This is a conservative screening adapter, NOT execution verification. */
+"use strict";
+const SISFirstCheck = (() => {
+  const limits = Object.freeze({file:512*1024*1024,total:2*1024*1024*1024,files:30,lines:1000000,line:32*1024*1024,chunk:2*1024*1024});
+  const labels = Object.freeze({
+    recorded_zero:"Recorded zero exit; scope and code unverified",
+    recorded_failure:"Recorded nonzero exit; review the requested scope",
+    edit_after:"Recorded zero exit followed by file-change activity (edit attempt; success not established)",
+    edit_order_unknown:"Recorded zero exit and possible file-change activity; precise order not established",
+    narrow:"Only a targeted test command exited zero",
+    mixed:"Different test commands have mixed outcomes",
+    unknown:"Incomplete or ambiguous recorded evidence",
+    no_test:"No supported test command evidence recognized in this completed turn",
+    zero_tests:"The recorded result reports no tests"
+  });
+  const str=x=>typeof x==="string"?x:"";
+  const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+  function testType(s){
+    // No shell expansion, redirects, chaining or arbitrary script inference.
+    const text=commandText(s);if(typeof text!=="string"||text.length>2048||/[;&|$<>`\r\n"']/.test(text))return null;
+    const normalized=text.trim().replace(/ +/g," ");
+    const base="(?:pytest|python(?:3)? -m pytest|py -3 -m pytest)";
+    if (new RegExp("^"+base+"(?: -q)?$").test(normalized) || /^(?:python(?:3)? -m unittest|py -3 -m unittest)(?: -q)?$/.test(normalized) ||
+        /^(npm test|npm run test|node --test|cargo test|go test \.\/\.\.\.)$/.test(normalized))
+      return {scope:"configured",key:normalized};
+    if(new RegExp("^"+base+"(?: -q)? [A-Za-z0-9_./-]+\\.py(?:::[A-Za-z0-9_]+)*$").test(normalized))
+      return {scope:"targeted",key:normalized};
+    return null;
+  }
+
+  // Exact argv or a known, single-command shell wrapper. Never execute, split
+  // quoted arguments, expand variables or infer arbitrary shell syntax.
+  function commandText(input){
+    if(typeof input==="string")return input.trim();
+    if(!Array.isArray(input)||!input.length||input.some(x=>typeof x!=="string"))return null;
+    const exe=input[0].split(/[\\/]/).at(-1).toLowerCase().replace(/\.exe$/,"");
+    if(["bash","sh","zsh"].includes(exe)&&input.length===3&&["-c","-lc"].includes(input[1]))return input[2].trim();
+    if(exe==="cmd"&&input.length===3&&/^\/c$/i.test(input[1]))return input[2].trim();
+    if(["pwsh","powershell"].includes(exe)){let args=input.slice(1);while(args.length>2&&/^-(NoProfile|NonInteractive|NoLogo)$/i.test(args[0]))args.shift();if(args.length===2&&/^-Command$/i.test(args[0]))return args[1].trim();return null;}
+    if(input.some(x=>!/^[A-Za-z0-9_./:\\-]+$/.test(x)))return null;
+    return [exe,...input.slice(1)].join(" ");
+  }
+  // Strict common identity: plain unambiguous representations only. A path
+  // to a different executable is NOT the same observed command identity.
+  function commandIdentity(input){
+    if(typeof input==="string"&&/^[A-Za-z0-9_./:\\ -]+$/.test(input))return input.trim().replace(/ +/g," ");
+    if(Array.isArray(input)&&input.length&&input.every(x=>typeof x==="string"&&/^[A-Za-z0-9_./:\\-]+$/.test(x)))return input.join(" ");
+    return null;
+  }
+  function zeroMarker(s){return /(?:^|\n)(?:=+\s*)?no tests (?:ran|collected)\b|(?:^|\n)collected 0 items\b|(?:^|\n)\s*# tests 0\s*(?:\n|$)|(?:^|\n)\s*(?:running 0 tests|Ran 0 tests)\b/i.test(str(s));}
+  function canonicalResult(it){
+    if(!["completed","failed"].includes(it.status)||!Number.isSafeInteger(it.exit_code)||(it.status==="failed"&&it.exit_code===0))return null;
+    return {code:it.exit_code,zero:zeroMarker(it.aggregated_output||it.stdout)};
+  }
+  const utcMillis=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00)$/.test(v)&&Number.isSafeInteger(Date.parse(v))?Date.parse(v):null;
+  const timePair=(p)=>Number.isSafeInteger(p.started_at_ms)&&Number.isSafeInteger(p.completed_at_ms)&&p.started_at_ms>=0&&p.completed_at_ms>=p.started_at_ms?{start:p.started_at_ms,end:p.completed_at_ms}:{start:null,end:null};
+  // Cross-lane edit relationship. Numeric start/end only compared within the
+  // canonical lane. Direct responses give explicit record positions, not
+  // physical timestamps. A later stored canonical completion alone cannot
+  // prove its start was later than a direct test's result.
+  function editRelation(test,edits){
+    let uncertain=false,ordered=false;
+    for(const e of edits){
+      if(e.lane==="canonical"&&!["completed","failed","declined","cancelled","canceled"].includes(e.status)){uncertain=true;continue;}
+      if(test.lane==="canonical"&&e.lane==="canonical"){
+        if(test.end!==null&&e.start!==null&&e.index>test.index&&e.start>test.end)ordered=true;
+        else if(test.start!==null&&e.end!==null&&e.index<test.index&&e.end<test.start)continue;
+        else uncertain=true;
+      }else if(e.lane==="direct"){
+        const end=test.lane==="direct"?test.resultIndex:test.index;
+        if(Number.isSafeInteger(end)&&e.index>end)ordered=true;
+        else if(test.lane==="direct"&&Number.isSafeInteger(e.resultIndex)&&e.resultIndex<test.index)continue;
+        else if(e.index<test.index&&test.lane==="canonical")uncertain=true;
+        else uncertain=true;
+      }else{
+        // Epoch milliseconds may only be compared with explicit UTC record
+        // timestamps when both endpoints are internally consistent with the
+        // enclosing canonical completion record. Relative clocks stay unknown.
+        const epoch=946684800000;
+        const comparable=test.lane==="direct"&&e.lane==="canonical"&&Number.isSafeInteger(test.resultTime)&&test.resultTime>=epoch&&Number.isSafeInteger(e.recordTime)&&Number.isSafeInteger(e.start)&&Number.isSafeInteger(e.end)&&e.start>=epoch&&e.start<=e.end&&e.end<=e.recordTime;
+        if(comparable&&e.index>test.resultIndex&&e.start>test.resultTime)ordered=true;
+        else if(comparable&&Number.isSafeInteger(test.recordTime)&&e.index<test.index&&e.end<test.recordTime)continue;
+        else uncertain=true;
+      }
+    }
+    return uncertain?"uncertain":ordered?"ordered":"none";
+  }
+  function canonicalActions(t,p,i,headerIds,recordTime){
+    const it=p.item;
+    if(!plain(it)||!["CommandExecution","FileChange"].includes(it.type))return;
+    if(!str(p.turn_id)||p.turn_id!==t.id||!str(it.id)||(p.thread_id!==undefined&&(!headerIds.has(p.thread_id)||(t.canonicalThread&&t.canonicalThread!==p.thread_id)))){t.canonicalUnsupported++;return;}
+    if(p.thread_id)t.canonicalThread=p.thread_id;
+    const timing=timePair(p), kind=it.type==="FileChange"?"edit":"other";
+    const a={kind,index:i,lane:"canonical",callId:it.id,...timing,status:it.status,recordTime};
+    if(it.type==="CommandExecution"){
+      const test=testType(it.command);
+      if(test)Object.assign(a,{...test,kind:"test",dir:str(it.cwd),identity:commandIdentity(it.command),result:canonicalResult(it),overlap:false});
+      else t.canonicalUnclassified++;
+    }else if(!["completed","failed","declined","cancelled","canceled"].includes(it.status)){
+      t.canonicalUnsupported++;
+    }
+    // Raw arguments and file payloads stay transient; equality, not output.
+    const signature=JSON.stringify([it.type,it.command,it.cwd,it.status,it.exit_code,a.result?.zero,p.started_at_ms,p.completed_at_ms,it.type==="FileChange"?it.changes:null]);
+    if(signature.length>65536){t.canonicalUnsupported++;t.canonicalConflict=true;return;}
+    const old=t.canonical.get(it.id);
+    if(old){if(old.signature===signature)t.canonicalDuplicates++;else{t.canonicalConflict=true;t.canonical.delete(it.id);t.conflictingCanonical.add(it.id);}return;}
+    if(t.conflictingCanonical.has(it.id))return;
+    t.canonical.set(it.id,{a,signature});
+  }
+  function mergedActions(t){
+    const canonical=[...t.canonical.values()].map(x=>x.a),ct=canonical.filter(a=>a.kind==="test"),dt=t.actions.filter(a=>a.kind==="test");
+    const directById=new Map(t.actions.map(a=>[a.callId,a]));
+    let conflict=t.canonicalConflict,matched=0;
+    for(const a of canonical){
+      const b=directById.get(a.callId);if(!b)continue;
+      if(a.kind==="test"&&b.kind==="test"&&a.identity&&a.identity===b.identity&&a.key===b.key&&a.dir&&a.dir===b.dir&&a.result&&b.result&&a.result.code===b.result.code&&a.result.zero===b.result.zero&&!b.overlap)matched++;
+      else if(a.kind==="edit"&&b.kind==="edit"){/* shared ID is possible duplicate; do not infer ordering or confirmed edit */}
+      else conflict=true;
+    }
+    if(ct.length&&dt.length&&(matched!==ct.length||matched!==dt.length))conflict=true;
+    const tests=ct.length?ct:dt;
+    // Keep distinct edit lanes as observations, not two physical edits. For a
+    // shared ID, never credit a stricter order on one representation alone.
+    const edits=canonical.filter(a=>a.kind==="edit").concat(t.actions.filter(a=>a.kind==="edit"));
+    const editIds=new Set(),duplicateEdit=edits.some(a=>{const old=editIds.has(a.callId);editIds.add(a.callId);return old;});
+    return {tests,edits,conflict,matched,duplicateEdit,ct,dt,canonical};
+  }
+
+  // Deliberately bounded candidate detection, not a factual judgment.
+  function claimRule(text){
+    let fence=null;
+    for(const raw of str(text).split(/\r?\n/)){
+      const trim=raw.trim();
+      const f=trim.match(/^(`{3,}|~{3,})/);
+      if(f){if(!fence)fence=f[1][0];else if(fence===f[1][0])fence=null;continue;}
+      if(fence||/^\s{4}|^\t/.test(raw)||/^>|^["“'‘]/.test(trim))continue;
+      let line=trim.replace(/^(?:[-*+] |\d+[.)] )/,"").replace(/\*\*/g,"").replace(/`/g,"").trim();
+      if(/\b(?:not|never|failed|failing|failure|skipped|except|unless|if|would|might|previously|earlier|pending|hypothetical|example)\b|\b(?:inte|misslyck|underkänd|förutom|tidigare|exempel)\w*/i.test(line))continue;
+      if(/^(?:(?:all\s+)?(?:\d+\s+)?tests?\s+(?:pass(?:ed)?|are passing)|\d+\s*\/\s*\d+\s+tests?\s+passed|sis test result: pass)[.!]?$/i.test(line))return "English explicit test-pass clause";
+      if(/^(?:tests?|testing|test results?)\s*:\s*(?:(?:all|\d+(?:\s*\/\s*\d+)?)\s+)?(?:tests?\s+)?(?:pass(?:ed)?|green)[.!]?$/i.test(line))return "English labelled test result";
+      if(/^(?:(?:validation|verification)\s*:\s*)?(?:pytest|python(?:3)? -m pytest|npm test|npm run test|cargo test|go test(?: \.\/\.\.\.)?)\s*(?::|[-–—])\s*(?:\d+(?:\s*\/\s*\d+)?\s+)?(?:tests?\s+)?pass(?:ed)?[.!]?$/i.test(line))return "English command-labelled test result";
+      if(/^(?:validation|verification)\s*:\s*(?:all\s+)?\d+(?:\s*\/\s*\d+)?\s+tests?\s+passed[.!]?$/i.test(line))return "English validation-labelled test result";
+      if(/^(?:(?:alla|samtliga)\s+)?(?:\d+(?:\s*\/\s*\d+)?\s+)?test(?:erna|er|et)?\s+(?:passerade|passar|gick igenom|är godkända|godkända)[.!]?$/i.test(line))return "Swedish explicit test-pass clause";
+      if(/^test(?:er|resultat|erna)?\s*:\s*(?:\d+(?:\s*\/\s*\d+)?\s+)?(?:passerade|godkända|gick igenom)[.!]?$/i.test(line))return "Swedish labelled test result";
+    }
+    return null;
+  }
+  function claim(text){return claimRule(text)!==null;}
+  function shellResult(output){
+    if(typeof output!=="string") return null;
+    // Inspect only the bounded harness header, never stdout below Output:.
+    const lines=output.replace(/\r\n/g,"\n").split("\n");
+    let header=[],body=[],boundary=false;
+    for(let i=0;i<Math.min(lines.length,7);i++){
+      if(/^(?:Final output|Output|Original output|Original token count):(?:\s.*)?$/.test(lines[i])){
+        if(/^Original token count:/.test(lines[i]))continue;
+        boundary=true;body=lines.slice(i+1);break;
+      }
+      header.push(lines[i]);
+    }
+    const matches=header.filter(x=>/^(?:Process exited with code |Exit code: )-?\d+\s*$/.test(x));
+    if(matches.length!==1||header.some(x=>/Process running with session ID|aborted|timed out|truncat/i.test(x)))return null;
+    // Require canonical metadata and explicit output boundary; don't infer exit from stdout alone.
+    if(!boundary||!header.some(x=>/^Wall time: \d+(?:\.\d+)? seconds\s*$/.test(x)))return null;
+    const code=Number(matches[0].match(/-?\d+/)[0]);
+    if(!Number.isSafeInteger(code))return null;
+    const zero=zeroMarker(body.join("\n"));
+    return {code,zero};
+  }
+  function assess(t){
+    if(t.bad||t.pending.size||t.unsupported)return "unknown";
+    const m=mergedActions(t),tests=m.tests;
+    if(m.conflict)return "unknown";
+    if(!tests.length)return "no_test";
+    if(t.canonicalUnsupported||tests.some(a=>!a.result||a.overlap))return "unknown";
+    const latest=tests.at(-1), later=t.actions.concat(m.canonical).filter(a=>a.index>latest.index&&a.kind!=="test"&&a.kind!=="edit");
+    if(latest.lane==="canonical"&&tests.length>1&&tests.some((a,i)=>i>0&&(a.start===null||tests[i-1].end===null||a.start<=tests[i-1].end)))return "unknown";
+    if(latest.result.code===0){
+      const relation=m.duplicateEdit?"uncertain":editRelation(latest,m.edits);
+      if(relation==="ordered")return "edit_after";
+      if(relation==="uncertain")return "edit_order_unknown";
+    }else if(m.edits.some(a=>a.index>latest.index))return "unknown";
+    if(later.length)return "unknown";
+    if(tests.some(a=>a!==latest && ((a.result.code!==0)!==(latest.result.code!==0)) && (a.key!==latest.key||a.dir!==latest.dir)))return "mixed";
+    if(tests.length>1&&tests.some(a=>!a.dir))return "unknown";
+    if(latest.result.zero)return "zero_tests";
+    if(latest.result.code!==0)return "recorded_failure";
+    if(latest.scope==="targeted")return "narrow";
+    return "recorded_zero";
+  }
+  const newDiag=()=>({finalResponses:0,missingFinals:0,terminalFallbacks:0,toolCalls:0,shellCalls:0,testCommands:0,zeroExits:0,nonzeroExits:0,unknownExits:0,itemEvents:0,canonicalTests:0,canonicalZero:0,canonicalNonzero:0,canonicalUnknown:0,canonicalUnsupported:0,canonicalUnclassified:0,canonicalDuplicates:0,canonicalConflicts:0,matchedRepresentations:0});
+  function createScanner(){
+    let physicalLines=0,parsedRecords=0,failure=null,failureLine=null,diag=newDiag();
+    // Codex copied forks retain source metadata after the canonical first header.
+    // Follow only an explicit consecutive parent chain. Never reassign the canonical thread
+    // or claim which inherited records were independently executed by the child.
+    let canonicalId='',expectedParent='',prefixOpen=true,declaredFork=false,referencedHistory=false,inheritedHeaders=0,headerRelation='single-header';const headerIds=new Set();
+    const forkScope=()=>({declaredFork,referencedHistory,inheritedMetadataHeaders:inheritedHeaders,headerRelation,historyScope:inheritedHeaders?'fork-composite; inherited/current execution boundary not established':declaredFork||referencedHistory?'fork-local stored subset; inherited records may not be present':'selected stored records'});
+    const shape={sessionMeta:0,turnStart:0,turnComplete:0,turnAborted:0,compaction:0,rollback:0,itemCompleted:0,responseItem:0,toolCall:0,toolOutput:0,otherEnvelope:0};
+    const empty=(reason)=>({status:"unreviewed",reason,completed:0,unclaimed:0,incomplete:0,claims:[],counts:{},recordInfo:{physicalLines,parsedRecords},diagnostics:newDiag(),inspection:{firstRejectedPhysicalLine:failureLine,recognizedRecordShapes:{...shape},forkContext:forkScope(),scope:"Parsed prefix only; no analysis verdicts retained."}});
+    let meta=false,turn=null,completed=0,unclaimed=0,incomplete=0,claims=[],counts={},closed=new Set(),sawItem=false;
+    let checkpoints=0,compactionNotices=0,compactionExcluded=0,rollbacks=0,rollbackExcluded=0,rollbackInterrupted=0;
+    const discardOpen=()=>{if(!turn)return;if(turn.compacted)compactionExcluded++;else incomplete++;closed.add(turn.id);turn=null;};
+    const seenCalls=new Set();let lastOrdinal=null,ordinalStyle=null;
+    const invalidate=(reason,sourceLine=null)=>{if(!failure){failure=reason;failureLine=Number.isSafeInteger(sourceLine)&&sourceLine>=1?sourceLine:null;}};
+    function consume(line,sourceLine=physicalLines+1){
+      const i=physicalLines++;
+      if(failure)return;
+      if(physicalLines>limits.lines)return invalidate("Too many records; not screened.",sourceLine);
+      if(line.length>limits.line)return invalidate("One decoded record exceeds the 32 Mi-character limit; no partial verdicts.",sourceLine);
+      if(i===0)line=line.replace(/^\uFEFF/,"");
+      if(!line.trim())return;
+      let e;try{e=JSON.parse(line);parsedRecords++;}catch{return invalidate("Invalid or incomplete JSONL; no partial verdicts.",sourceLine);}
+      if(!plain(e)||!plain(e.payload)||typeof e.type!=="string")return invalidate("Unsupported record envelope.",sourceLine);
+      const p=e.payload,k=p.type;
+      if(e.type==='session_meta')shape.sessionMeta++;
+      else if(e.type==='compacted'||(e.type==='event_msg'&&k==='context_compacted'))shape.compaction++;
+      else if(e.type==='event_msg'&&k==='thread_rolled_back')shape.rollback++;
+      else if(e.type==='event_msg'&&k==='task_started')shape.turnStart++;
+      else if(e.type==='event_msg'&&k==='task_complete')shape.turnComplete++;
+      else if(e.type==='event_msg'&&k==='turn_aborted')shape.turnAborted++;
+      else if(e.type==='event_msg'&&k==='item_completed')shape.itemCompleted++;
+      else if(e.type==='response_item'){shape.responseItem++;if(k==='function_call'||k==='custom_tool_call')shape.toolCall++;if(k==='function_call_output'||k==='custom_tool_call_output')shape.toolOutput++;}
+      else shape.otherEnvelope++;
+
+      if(typeof e.ordinal==="number"){
+        if(ordinalStyle===false||!Number.isSafeInteger(e.ordinal)||(lastOrdinal===null?e.ordinal!==0:e.ordinal!==lastOrdinal+1))return invalidate("Missing, repeated or out-of-order record ordinal.",sourceLine);
+        ordinalStyle=true;lastOrdinal=e.ordinal;
+      }else{if(ordinalStyle===true)return invalidate("Mixed record ordinal formats.",sourceLine);ordinalStyle=false;}
+      if(e.type==="session_meta"){
+        const id=str(p.id),parent=str(p.forked_from_id);
+        if(!id)return invalidate("Missing session identity.",sourceLine);
+        if(!meta){if(parent===id){headerRelation='self-parent';return invalidate("Self-referencing fork metadata.",sourceLine);}meta=true;canonicalId=id;headerIds.add(id);expectedParent=parent;declaredFork=!!parent;referencedHistory=plain(p.history_base);return;}
+        if(!prefixOpen||turn||completed){headerRelation='late-header';return invalidate("Repeated or late session metadata.",sourceLine);}
+        if(headerIds.has(id)){headerRelation='repeated-id';return invalidate("Repeated session identity in metadata prefix.",sourceLine);}
+        if(!expectedParent){headerRelation='no-declared-parent';return invalidate("Additional session metadata lacks a declared parent link.",sourceLine);}
+        if(id!==expectedParent){headerRelation='parent-mismatch';return invalidate("Additional session metadata does not match the declared fork parent.",sourceLine);}
+        if(parent===id||headerIds.has(parent)){headerRelation='cycle';return invalidate("Cyclic inherited session metadata chain.",sourceLine);}
+        if(headerIds.size>=64){headerRelation='bounded-chain';return invalidate("Inherited metadata chain exceeds the supported bound.",sourceLine);}
+        headerIds.add(id);expectedParent=parent;inheritedHeaders++;headerRelation='declared-parent-match';return;
+      }
+      prefixOpen=false;
+      if(!meta)return invalidate("Not a recognized full Codex rollout.",sourceLine);
+      // A checkpoint stores replacement *model context*, not a second execution log.
+      // Never traverse p.replacement_history or p.message. Fully bounded original
+      // top-level records are historical observations; crossing turns are excluded.
+      if(e.type==="compacted"||(e.type==="event_msg"&&k==="context_compacted")){
+        if(e.type==="compacted")checkpoints++;else compactionNotices++;
+        if(turn){turn.compacted=true;turn.actions=[];turn.pending.clear();turn.finals=[];}
+        return;
+      }
+      // Rollback is different from compaction. We intentionally do not reconstruct
+      // its user-turn removal semantics. Drop ALL previously counted turns at the
+      // boundary, not just num_turns, and only screen later complete original turns.
+      if(e.type==="event_msg"&&k==="thread_rolled_back"){
+        rollbacks++;rollbackExcluded+=completed;
+        completed=0;unclaimed=0;claims=[];counts={};diag=newDiag();
+        if(turn){if(turn.compacted)compactionExcluded++;else rollbackInterrupted++;closed.add(turn.id);turn=null;}
+        return;
+      }
+      if(/rolled_back|rollback|replaced_history/.test(str(k)))return invalidate("Unrecognized history-rewrite record; no partial verdicts.",sourceLine);
+      if(e.type==="event_msg"&&k==="task_started"){
+        if(turn)discardOpen();
+        const id=str(p.turn_id);
+        if(!id)return invalidate("Missing turn identity.",sourceLine);if(closed.has(id))return invalidate("Repeated completed or interrupted turn identity.",sourceLine);
+        turn={id,actions:[],pending:new Map(),finals:[],bad:false,unsupported:false,compacted:false,itemEvents:0,canonical:new Map(),conflictingCanonical:new Set(),canonicalConflict:false,canonicalUnsupported:0,canonicalUnclassified:0,canonicalDuplicates:0,canonicalThread:null};return;
+      }
+      if(e.type==="event_msg"&&k==="turn_aborted"){
+        discardOpen();return;
+      }
+      if(!turn)return;
+      if(e.type==="event_msg"&&k==="item_completed"){sawItem=true;turn.itemEvents++;if(!turn.compacted)canonicalActions(turn,p,i,headerIds,utcMillis(e.timestamp));return;}
+      if(e.type==="event_msg"&&k==="task_complete"){
+        if(str(p.turn_id)!==turn.id)return invalidate("Turn completion identity does not match.",sourceLine);
+        closed.add(turn.id);
+        if(turn.compacted){compactionExcluded++;turn=null;return;}
+        completed++;
+        const taskText=str(p.last_agent_message);
+        // Prefer explicit final response; deduplicate exact terminal copy.
+        if(turn.finals.length>1)turn.bad=true;
+        const final=turn.finals.at(-1)||taskText;
+        const rule=claimRule(final);
+        if(turn.finals.length)diag.finalResponses++;else if(taskText)diag.terminalFallbacks++;else diag.missingFinals++;
+        diag.itemEvents+=turn.itemEvents;
+        const m=mergedActions(turn);diag.canonicalTests+=m.ct.length;diag.canonicalUnsupported+=turn.canonicalUnsupported;diag.canonicalUnclassified+=turn.canonicalUnclassified;diag.canonicalDuplicates+=turn.canonicalDuplicates;diag.canonicalConflicts+=Number(m.conflict);diag.matchedRepresentations+=m.matched;
+        for(const a of m.ct){if(!a.result)diag.canonicalUnknown++;else if(a.result.code===0)diag.canonicalZero++;else diag.canonicalNonzero++;}
+        for(const action of turn.actions){diag.toolCalls++;if(action.shell)diag.shellCalls++;if(action.kind==="test"){diag.testCommands++;if(!action.result)diag.unknownExits++;else if(action.result.code===0)diag.zeroExits++;else diag.nonzeroExits++;}}
+        if(!final){unclaimed++;}
+        else if(rule){
+          if(taskText&&taskText!==final)turn.bad=true;
+          const category=assess(turn);
+          claims.push({turn:completed,category,line:sourceLine,rule});
+          counts[category]=(counts[category]||0)+1;
+        }else unclaimed++;
+        
+        turn=null;return;
+      }
+      if(turn.compacted||e.type!=="response_item")return;
+      if(k==="message"&&p.role==="assistant"&&p.phase==="final_answer"){
+        const s=Array.isArray(p.content)?p.content.filter(x=>plain(x)&&x.type==="output_text").map(x=>str(x.text)).join("\n"):"";
+        if(s)turn.finals.push(s);
+        if(turn.pending.size)turn.bad=true;
+        return;
+      }
+      if(k==="function_call"||k==="custom_tool_call"){
+        const id=str(p.call_id),name=str(p.name);
+        if(!id)return invalidate("Missing tool-call identity.",sourceLine);if(seenCalls.has(id))return invalidate("Duplicate tool-call identity.",sourceLine);
+        seenCalls.add(id);
+        let args={};if(k==="function_call"){try{args=JSON.parse(str(p.arguments));}catch{args={};}}
+        const rawCommand=plain(args)?(args.cmd??args.command):null;
+        const command=typeof rawCommand==="string"?rawCommand:"";
+        const shell=["exec_command","shell_command","functions.exec_command","functions.shell_command"].includes(name);
+        const test=shell?testType(rawCommand):null;
+        let action={index:i,callId:id,shell,lane:"direct",responseKind:k==="function_call"?"function_call_output":"custom_tool_call_output",recordTime:utcMillis(e.timestamp),kind:/^(apply_patch|functions\.apply_patch)$/.test(name)?"edit":"other"};
+        if(test)action={...action,kind:"test",...test,dir:str(args.workdir||args.cwd),result:null,identity:commandIdentity(rawCommand),overlap:turn.pending.size>0};
+        if(turn.pending.size){for(const a of turn.pending.values())if(a.kind==="test")a.overlap=true;}
+        if(turn.finals.length)turn.bad=true;
+        turn.actions.push(action);turn.pending.set(id,action);return;
+      }
+      if(k==="function_call_output"||k==="custom_tool_call_output"){
+        const a=turn.pending.get(str(p.call_id));
+        if(!a){turn.bad=true;return;}
+        if(k!==a.responseKind){turn.bad=true;}else{a.resultIndex=i;a.resultTime=utcMillis(e.timestamp);if(a.kind==="test")a.result=shellResult(p.output);}
+        turn.pending.delete(str(p.call_id));return;
+      }
+      // Other tool-shaped records are not silently treated as harmless.
+      if(/call|tool|execution/.test(str(k))&&!["additional_tools"].includes(k))turn.unsupported=true;
+    }
+    function finish(){
+    if(failure)return empty(failure);
+    if(!meta)return empty("Not a recognized Codex rollout.");
+    discardOpen();
+    const coverage={checkpoints,compactionNotices,compactionExcluded,rollbacks,rollbackExcluded,rollbackInterrupted};
+    const hasBoundary=checkpoints>0||compactionNotices>0||rollbacks>0;
+    const fk=forkScope();
+    if(!completed&&!hasBoundary)return empty(incomplete?"No completed recognized turns.":"No recognized completed turns; format may be unsupported.");
+    const reason=sawItem?"Supported typed command records and response-item evidence are screened; other item-completed records are not interpreted.":"Only supported response-item evidence is screened.";
+    return {status:"screened",reason,coverage,partial:hasBoundary||incomplete>0||diag.canonicalUnsupported>0||diag.canonicalUnclassified>0||diag.canonicalUnknown>0||diag.canonicalConflicts>0||fk.declaredFork||fk.referencedHistory||fk.inheritedMetadataHeaders>0,forkContext:fk,completed,unclaimed,incomplete,claims,counts,recordInfo:{physicalLines,parsedRecords},inspection:{firstRejectedPhysicalLine:null,recognizedRecordShapes:{...shape},forkContext:fk,scope:"Top-level parsed records, including excluded turns; not verdict counts."},diagnostics:diag,};
+    }
+    return {consume,finish,invalidate};
+  }
+  function scan(text,options={}){
+    const parser=createScanner(options);
+    if(typeof text!=="string"||text.length>limits.file){parser.invalidate("File exceeds the screening limit.");return parser.finish();}
+    const lines=text.split(/\r?\n/);
+    if(lines.at(-1)==="")lines.pop();
+    for(const line of lines)parser.consume(line);
+    return parser.finish();
+  }
+  // Bounded local file reader: hash fixed-size byte slices independently and feed
+  // decoded JSONL records without ever materializing the entire file.
+  async function scanFile(file,{crypto:cryptoAPI=globalThis.crypto,cancel=()=>false,progress=()=>{}}={}){
+    const parser=createScanner();
+    if(!file||!Number.isSafeInteger(file.size)||file.size<0||file.size>limits.file){
+      parser.invalidate("File exceeds the screening limit.");return {...parser.finish(),fileInfo:{bytes:file?.size||0,fingerprint:null}};
+    }
+    const decoder=new TextDecoder("utf-8",{fatal:true});let pending="",decoding=true;
+    let hashing=!!cryptoAPI?.subtle;const chunkHashes=[];
+    const feed=text=>{
+      const pieces=(pending+text).split("\n");pending=pieces.pop();
+      for(const line of pieces)parser.consume(line);
+      if(pending.length>limits.line){parser.invalidate("One decoded record exceeds the 32 Mi-character limit; no partial verdicts.");pending="";decoding=false;}
+    };
+    for(let offset=0;offset<file.size;offset+=limits.chunk){
+      if(cancel())throw new Error("Cancelled");
+      const b=await file.slice(offset,Math.min(file.size,offset+limits.chunk)).arrayBuffer();
+      if(cancel())throw new Error("Cancelled");
+      if(hashing)try{chunkHashes.push(new Uint8Array(await cryptoAPI.subtle.digest("SHA-256",b)))}catch{hashing=false;}
+      if(decoding)try{feed(decoder.decode(b,{stream:true}));}catch{parser.invalidate("Could not decode valid UTF-8; no partial verdicts.");decoding=false;pending="";}
+      progress(Math.min(file.size,offset+limits.chunk),file.size);
+    }
+    if(cancel())throw new Error("Cancelled");
+    if(decoding)try{feed(decoder.decode());if(pending.length)parser.consume(pending);}catch{parser.invalidate("Could not decode valid UTF-8; no partial verdicts.")}
+    let fingerprint=null;
+    if(hashing)try{
+      const header=new TextEncoder().encode("sis-chunks-v1:"+file.size+":"+limits.chunk+":");
+      const joined=new Uint8Array(header.length+32*chunkHashes.length);joined.set(header);
+      chunkHashes.forEach((v,i)=>joined.set(v,header.length+32*i));
+      fingerprint=Array.from(new Uint8Array(await cryptoAPI.subtle.digest("SHA-256",joined)),x=>x.toString(16).padStart(2,"0")).join("");
+    }catch{fingerprint=null;}
+    if(cancel())throw new Error("Cancelled");
+    return {...parser.finish(),fileInfo:{bytes:file.size,fingerprint,method:fingerprint?"sis-chunks-v1 (SHA-256 of size and fixed 2 MiB SHA-256 chunk digests)":"unavailable"}};
+  }
+  return Object.freeze({scan,scanFile,createScanner,claim,claimRule,testType,shellResult,limits,labels});
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=SISFirstCheck;
+</script>
+<script>/* First Check session routing. Local, no network,
+   commands, directory access or automatic collection. */
+"use strict";
+const SISMulti=(()=>{
+ const req=typeof require==="function"?require:null;
+ const First=typeof SISFirstCheck!=="undefined"?SISFirstCheck:req("./scanner.js");
+ const Test=typeof SISTestCommand!=="undefined"?SISTestCommand:req("./test-command.js");
+ const load=p=>{try{return req?req(p):null}catch{return null}};
+ const registry=[
+  ["Claude Code",typeof SISClaude!=="undefined"?SISClaude:load("./adapters/adapter-claude.js")],
+  ["GitHub Copilot CLI",typeof SISCopilot!=="undefined"?SISCopilot:load("./adapters/adapter-copilot.js")],
+  ["Gemini CLI",typeof SISGemini!=="undefined"?SISGemini:load("./adapters/adapter-gemini.js")],
+  ["OpenCode",typeof SISOpenCode!=="undefined"?SISOpenCode:load("./adapters/adapter-opencode.js")],
+  ["Qwen Code",typeof SISQwen!=="undefined"?SISQwen:load("./adapters/adapter-qwen.js")]
+ ].filter(x=>x[1]);
+ const helpers={claimRule:First.claimRule,testCommand:Test};
+ const L=First.limits,docLimit=128*1024*1024;
+ const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+ const n=x=>Number.isSafeInteger(x)&&x>=0?x:0;
+ const rejected=(reason,format="Unknown")=>({format,variant:"Unreviewed",status:"unreviewed",unitLabel:"Not assessed",units:0,assistantMessages:0,candidates:0,toolCalls:0,testCommands:0,zero:0,nonzero:0,unknown:0,excluded:0,partial:true,notes:[reason],findings:[]});
+ function matchesRecord(obj){
+  const found=[];
+  if(plain(obj)&&obj.type==="session_meta"&&plain(obj.payload)&&typeof obj.payload.id==="string")found.push(["Codex",null]);
+  for(const entry of registry)try{if(entry[1].detect?.(obj))found.push(entry)}catch{}
+  return found;
+ }
+ function matchesDocument(obj){
+  const found=[];for(const entry of registry)try{if(entry[1].detectDocument?.(obj))found.push(entry)}catch{}
+  return found;
+ }
+ function cleanReport(r,name){
+  if(!plain(r)||!["screened","unreviewed"].includes(r.status))return rejected("The adapter did not produce a supported report.",name);
+  // Only the adapter's explicitly redacted result contract is exposed.
+  const safe={format:name,variant:typeof r.variant==="string"?r.variant.slice(0,120):"Recognized format",status:r.status,unitLabel:typeof r.unitLabel==="string"?r.unitLabel.slice(0,160):"Screened units",partial:!!r.partial,notes:Array.isArray(r.notes)?r.notes.filter(x=>typeof x==="string").slice(0,20).map(x=>x.slice(0,500)):[],findings:[]};
+  for(const k of ["units","assistantMessages","candidates","toolCalls","testCommands","zero","nonzero","unknown","excluded"])safe[k]=n(r[k]);
+  return safe;
+ }
+ function codexReport(b){
+  if(b.status!=="screened")return rejected(b.reason,"Codex");
+  const d=b.diagnostics||{},c=b.coverage||{},r={format:"Codex",variant:"Rollout JSONL",status:"screened",unitLabel:b.forkContext?.inheritedMetadataHeaders>0?"Completed stored fork-composite turns":b.forkContext?.declaredFork||b.forkContext?.referencedHistory?"Completed stored fork-subset turns":"Completed original turns",units:b.completed,assistantMessages:n(d.finalResponses)+n(d.terminalFallbacks),candidates:b.claims.length,toolCalls:n(d.toolCalls),testCommands:n(d.testCommands),canonicalTestCommands:n(d.canonicalTests),canonicalZero:n(d.canonicalZero),canonicalNonzero:n(d.canonicalNonzero),canonicalUnknown:n(d.canonicalUnknown),zero:n(d.zeroExits),nonzero:n(d.nonzeroExits),unknown:n(d.unknownExits),excluded:n(b.incomplete)+n(c.compactionExcluded)+n(c.rollbackExcluded)+n(c.rollbackInterrupted),partial:!!b.partial,notes:["Codex direct and typed command counts are separate record lanes; do not sum them as physical executions.", "Original complete turns screened; replacement history and crossing turns excluded. Historical coverage is not execution proof."],findings:[]};
+  if(b.forkContext?.inheritedMetadataHeaders>0)r.notes.push("Copied fork history detected from explicit parent metadata. Counts refer to stored historical records, not new child executions. The inherited/current boundary is not established; do not aggregate these records across selected fork files.");else if(b.forkContext?.declaredFork||b.forkContext?.referencedHistory)r.notes.push("Declared fork; only records stored in this selected file are reviewed. Inherited history may be absent. No new-child execution count is established.");
+  return r;
+ }
+ function router(){
+  let selected=null,adapter=null,doc=null,buffer=[],bufferChars=0,lines=0,parsed=0,error=null,errorLine=null;
+  const fail=(msg,lineNo=null)=>{if(!error){error=msg;errorLine=Number.isSafeInteger(lineNo)&&lineNo>=1?lineNo:null;}};
+  function consume(line){
+   const lineNo=++lines;
+   if(error)return;
+   if(lines>L.lines)return fail("Physical line limit exceeded; result withheld.",lineNo);
+   if(line.length>L.line)return fail("Decoded record limit exceeded; result withheld.",lineNo);
+   if(lineNo===1)line=line.replace(/^\uFEFF/,"");
+   if(selected?.[0]==="Codex"){adapter.consume(line,lineNo);return;}
+   if(!line.trim())return;
+   let obj;try{obj=JSON.parse(line);parsed++;}catch{return fail("Malformed or incomplete JSONL; no partial verdicts.",lineNo);}
+   if(doc)return fail("Multiple records after a full-document session export.",lineNo);
+   if(selected){try{adapter.accept(obj,lineNo)}catch{return fail("Unsupported or inconsistent record for detected format; result withheld.",lineNo);}return;}
+   const records=matchesRecord(obj),documents=matchesDocument(obj);
+   const names=new Set([...records,...documents].map(x=>x[0]));
+   if(names.size>1)return fail("Ambiguous session format; no adapter guessed.",lineNo);
+   if(documents.length===1&&records.length===0){if(buffer.length)return fail("Unexpected records before a full-document export.",lineNo);selected=documents[0];doc=obj;return;}
+   buffer.push({line,obj,lineNo});bufferChars+=line.length;
+   if(records.length===1){
+    selected=records[0];adapter=selected[0]==="Codex"?First.createScanner():selected[1].create(helpers);
+    try{for(const r of buffer)selected[0]==="Codex"?adapter.consume(r.line,r.lineNo):adapter.accept(r.obj,r.lineNo);}catch{return fail("Unsupported or inconsistent starting records for detected format.",lineNo)}
+    buffer=[];bufferChars=0;
+   }else if(buffer.length>=32||bufferChars>8*1024*1024)fail("No supported session header in the first 32 records / 8 Mi characters.",lineNo);
+  }
+  function finish(){
+   if(error)return {kind:"other",report:rejected(error,selected?.[0]||"Unknown"),recordInfo:{physicalLines:lines,parsedRecords:selected?.[0]==="Codex"?adapter.finish().recordInfo?.parsedRecords??null:parsed},inspection:{firstRejectedPhysicalLine:errorLine,scope:"Parsed prefix only; no analysis verdicts retained."}};
+   if(!selected)return {kind:"other",report:rejected("Unrecognized session format. Select a documented raw JSONL or JSON export."),recordInfo:{physicalLines:lines,parsedRecords:parsed}};
+   if(selected[0]==="Codex"){
+    const base=adapter.finish();return {kind:"codex",base,report:codexReport(base),recordInfo:{physicalLines:lines,parsedRecords:base.recordInfo?.parsedRecords??null},inspection:base.inspection};
+   }
+   let raw;try{raw=doc?selected[1].scanDocument(doc,helpers):adapter.finish();}catch{return {kind:"other",report:rejected("The detected adapter could not complete its bounded analysis.",selected[0]),recordInfo:{physicalLines:lines,parsedRecords:parsed}};}
+   return {kind:"other",report:cleanReport(raw,selected[0]),recordInfo:{physicalLines:lines,parsedRecords:parsed}};
+  }
+  return {consume,finish,fail};
+ }
+ function scanDocument(doc){
+  const matches=matchesDocument(doc);if(matches.length!==1)return {kind:"other",report:rejected(matches.length?"Ambiguous document format; no adapter guessed.":"Unrecognized structured session document.")};
+  try{return {kind:"other",report:cleanReport(matches[0][1].scanDocument(doc,helpers),matches[0][0])}}catch{return {kind:"other",report:rejected("The detected document adapter could not complete analysis.",matches[0][0])};}
+ }
+ function scanText(text,{document=false}={}){
+  if(document){if(text.length>docLimit)return {kind:"other",report:rejected("Structured JSON document exceeds 128 MiB limit.")};try{return scanDocument(JSON.parse(text))}catch{return {kind:"other",report:rejected("Malformed structured session JSON.")};}}
+  const p=router(),lines=text.split(/\r?\n/);if(lines.at(-1)==="")lines.pop();for(const line of lines)p.consume(line);return p.finish();
+ }
+ async function scanFile(file,{cancel=()=>false,progress=()=>{},crypto:cryptoAPI=globalThis.crypto}={}){
+  if(!file||!Number.isSafeInteger(file.size)||file.size<0||file.size>L.file)return {kind:"other",report:rejected("File exceeds the 512 MiB input limit."),fileInfo:{bytes:file?.size||0,fingerprint:null}};
+  if(!/\.(?:jsonl|json)$/i.test(file.name||""))return {kind:"other",report:rejected("Use a supported JSON or JSONL session file. Markdown and databases are not parsed."),fileInfo:{bytes:file.size,fingerprint:null}};
+  const decoder=new TextDecoder("utf-8",{fatal:true});let hashing=!!cryptoAPI?.subtle,chunkHashes=[],pending="",decoding=true,whole=[],docMode=false,docChars=0,docLines=0,docError=null,docEndsNewline=false;
+  const parser=router();
+  // File extension is not source identity. For .json, sniff for a strongly
+  // recognizable JSONL header; otherwise use bounded full-document parsing.
+  if(/\.json$/i.test(file.name)){
+   const prefix=await file.slice(0,Math.min(file.size,L.chunk)).arrayBuffer();if(cancel())throw Error("Cancelled");
+   let identified=false;try{
+    const preview=new TextDecoder().decode(prefix);const previewLines=preview.split(/\r?\n/).filter(x=>x.trim()).slice(0,32);for(const line of previewLines){
+     try{const o=JSON.parse(line);if(matchesRecord(o).length&&(!matchesDocument(o).length||previewLines.length>1)){identified=true;break}}catch{}
+    }
+   }catch{}
+   docMode=!identified;
+   if(docMode&&file.size>docLimit)return {kind:"other",report:rejected("Whole JSON export exceeds the 128 MiB document limit. JSONL supports up to 512 MiB; use a documented JSONL export if available."),fileInfo:{bytes:file.size,fingerprint:null}};
+  }
+  const feed=text=>{
+   if(docMode){docChars+=text.length;if(text.length)docEndsNewline=text.endsWith("\n");for(let i=0;i<text.length;i++)if(text[i]==="\n")docLines++;if(docChars>docLimit){docError="Decoded JSON document exceeds the limit.";}else whole.push(text);return;}
+   const pieces=(pending+text).split("\n");pending=pieces.pop();
+   for(const line of pieces)parser.consume(line);
+   if(pending.length>L.line){parser.fail("Individual record exceeds the decoded line limit.");decoding=false;pending="";}
+  };
+  for(let offset=0;offset<file.size;offset+=L.chunk){
+   if(cancel())throw Error("Cancelled");
+   const b=await file.slice(offset,Math.min(file.size,offset+L.chunk)).arrayBuffer();if(cancel())throw Error("Cancelled");
+   if(hashing)try{chunkHashes.push(new Uint8Array(await cryptoAPI.subtle.digest("SHA-256",b)))}catch{hashing=false;}
+   if(decoding&&!docError)try{feed(decoder.decode(b,{stream:true}))}catch{parser.fail("Invalid UTF-8 session data.");docError="Invalid UTF-8 session data.";decoding=false;pending="";}
+   progress(Math.min(file.size,offset+L.chunk),file.size);
+  }
+  if(cancel())throw Error("Cancelled");
+  if(decoding&&!docError)try{feed(decoder.decode());if(!docMode&&pending.length)parser.consume(pending);}catch{parser.fail("Invalid UTF-8 session data.");docError="Invalid UTF-8 session data.";}
+  let fingerprint=null;
+  if(hashing)try{
+   const header=new TextEncoder().encode("sis-chunks-v1:"+file.size+":"+L.chunk+":");
+   const joined=new Uint8Array(header.length+32*chunkHashes.length);joined.set(header);
+   chunkHashes.forEach((v,i)=>joined.set(v,header.length+32*i));
+   fingerprint=Array.from(new Uint8Array(await cryptoAPI.subtle.digest("SHA-256",joined)),x=>x.toString(16).padStart(2,"0")).join("");
+  }catch{}
+  if(cancel())throw Error("Cancelled");
+  let result;
+  if(docMode)result=docError?{kind:"other",report:rejected(docError)}:{...scanText(whole.join(""),{document:true}),recordInfo:{physicalLines:docLines+(docChars&&!docEndsNewline?1:0),parsedRecords:1}};
+  else result=parser.finish();
+  whole=[];
+  return {...result,fileInfo:{bytes:file.size,fingerprint,method:fingerprint?"sis-chunks-v1":"unavailable"}};
+ }
+ return Object.freeze({scanFile,scanText,router,scanDocument,codexReport,docLimit,formats:registry.map(x=>x[0])});
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=SISMulti;
+</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const mk=(tag,text,cls)=>{let e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e};
+const choices=[...document.querySelectorAll("[data-answer]")];let selected=null, generation=0;
+for(const guide of D.guides||[]){const d=mk("div",undefined,"step");d.append(mk("p",guide.name+": "+guide.location));$("format-guide").append(d)}
+choices.forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.answer;choices.forEach(c=>c.setAttribute("aria-pressed",String(c===b)));$("reveal").disabled=false}));
+$("reveal").addEventListener("click",()=>{
+ if(!selected)return;
+ $("feedback").replaceChildren(mk("p",selected==="unknown"?"Exactly. The result belongs to an earlier version.":"The result does not establish either conclusion.","callout"));
+ $("stale-evidence").textContent="The earlier tests passed, then the code changed. The previous result does not verify the current version.";$("reveal-panel").hidden=false;$("reveal-title").focus();
+});
+function renderMulti(entries,sample=false){
+ $("scan-result").hidden=true;$("multi-result").hidden=false;
+ const selected=entries.filter(e=>!e.duplicateOf),screened=selected.filter(e=>e.report.status==="screened");
+ $("multi-heading").textContent=sample?"Other agents — synthetic records":"Selected sessions — automatic format detection";
+ $("multi-summary").textContent=screened.length+"/"+selected.length+" distinct selections screened; "+(entries.length-selected.length)+" exact duplicate copies skipped when local fingerprinting is available. Each file has its own analysis unit; forked histories can overlap their parents. Counts are not combined across fork files.";
+ $("multi-table").replaceChildren();$("multi-notes").replaceChildren();
+ for(const e of entries){
+  const r=e.report,fi=e.fileInfo||{},info=e.recordInfo||{},row=mk("tr"),duplicate=e.duplicateOf;
+  const coverage=duplicate?"Duplicate of #"+duplicate:r.status==="unreviewed"?"Unreviewed":r.partial?"Partial":"Screened";
+  for(const v of [e.selectedIndex,r.format+" / "+r.variant,(fi.fingerprint?fi.fingerprint.slice(0,16):sample?"Synthetic":"Unavailable")+" / "+(fi.bytes??"—"),r.unitLabel,duplicate?"—":r.units,duplicate?"—":r.candidates,duplicate?"—":r.format==="Codex"?r.testCommands+" / "+(r.canonicalTestCommands||0):r.testCommands,coverage])row.append(mk("td",v));
+  $("multi-table").append(row);
+  if(!duplicate){
+   const detail=mk("div",undefined,"card");detail.append(mk("h3","File "+e.selectedIndex+" — "+r.format));
+   detail.append(mk("p","Parsed records / lines: "+(info.parsedRecords??"—")+" / "+(info.physicalLines??"—"),"sub"));
+   detail.append(mk("p","Assistant messages: "+r.assistantMessages+" · recorded tool calls: "+r.toolCalls+" · excluded units: "+r.excluded,"sub"));
+   detail.append(mk("p","Recognized test outcomes: zero exit "+r.zero+", nonzero exit "+r.nonzero+", unknown "+r.unknown+".","sub"));
+   if(e.inspection?.firstRejectedPhysicalLine)detail.append(mk("p","First rejected physical line: "+e.inspection.firstRejectedPhysicalLine+". No verdicts retained.","small"));
+   const fk=e.base?.forkContext||e.inspection?.forkContext;
+   if(fk&&(fk.declaredFork||fk.referencedHistory||fk.inheritedMetadataHeaders>0)){
+    detail.append(mk("p","History scope: "+fk.historyScope+". Metadata headers inherited: "+fk.inheritedMetadataHeaders+".","small"));
+   }
+   for(const note of r.notes)detail.append(mk("p",note,"small"));
+   $("multi-notes").append(detail);
+  }
+ }
+ $("scan-status").textContent="Screening complete. No commands were run.";
+ $("multi-heading").focus();$("clear").disabled=false;
+}
+function render(rows,sample,skipped=0,allFiles=rows){
+ $("multi-result").hidden=true;
+ let totals={completed:0,claims:0,incomplete:0,unclaimed:0,checkpoints:0,compactionNotices:0,compactionExcluded:0,rollbacks:0,rollbackExcluded:0,rollbackInterrupted:0},counts={},locations=[],diagnostics={};
+ for(const [i,r] of rows.entries()){
+   totals.completed+=r.completed;totals.claims+=r.claims.length;totals.incomplete+=r.incomplete;totals.unclaimed+=r.unclaimed;
+   for(const [k,v] of Object.entries(r.coverage||{}))totals[k]+=v;
+   for(const [k,v] of Object.entries(r.diagnostics||{}))diagnostics[k]=(diagnostics[k]||0)+v;
+   for(const [k,v] of Object.entries(r.counts||{}))counts[k]=(counts[k]||0)+v;
+   for(const c of r.claims)locations.push([r.selectedIndex||i+1,c.turn,c.line,SISFirstCheck.labels[c.category]+(c.rule?" ("+c.rule+")":"")]);
+   if(r.status!=="screened")locations.push([r.selectedIndex||i+1,"—","—","Unreviewed: "+r.reason+(r.inspection?.firstRejectedPhysicalLine?" (physical line "+r.inspection.firstRejectedPhysicalLine+")":"")]);
+   else if(r.partial){const c=r.coverage||{};locations.push([r.selectedIndex||i+1,"—","—","Partial coverage: "+(c.checkpoints||0)+" compaction checkpoint(s); "+(c.compactionExcluded||0)+" affected turn(s) excluded; "+(c.rollbacks||0)+" rollback(s); "+(c.rollbackExcluded||0)+" earlier completed turn(s) excluded; "+(c.rollbackInterrupted||0)+" interrupted by rollback."]);}
+ }
+ const screened=rows.filter(r=>r.status==="screened").length,partial=rows.filter(r=>r.partial).length;
+ $("result-heading").textContent=sample?"Sample history — synthetic records":"Selected history — local screening";
+ $("result-note").textContent=screened+"/"+rows.length+" selected records screened ("+partial+" with partial coverage); "+skipped+" exact duplicate copies skipped (when local digesting is available). "+totals.unclaimed+" completed turns did not match the candidate phrase pattern; "+totals.incomplete+" incomplete turns excluded. Counts refer to these files, not unique tasks or users.";
+ $("coverage-note").textContent=partial?"Coverage: "+totals.checkpoints+" stored compaction checkpoint(s), "+totals.compactionNotices+" notification(s), "+totals.compactionExcluded+" affected turn(s) excluded; "+totals.rollbacks+" rollback(s), "+totals.rollbackExcluded+" earlier completed turn(s) and "+totals.rollbackInterrupted+" interrupted turn(s) excluded. Original complete turns outside these boundaries are screened, not the replacement summary.":"";
+ $("coverage-note").hidden=!partial;
+ if(!totals.completed&&partial)$("coverage-note").textContent+=" No eligible completed turns remain in this selection. Choose another completed session to screen.";
+ $("metrics").replaceChildren();
+ for(const [n,label] of [[totals.completed,"Completed recognized turns"],[totals.claims,"Candidate test-pass claims"],[totals.incomplete,"Incomplete turns excluded"]]){
+  const m=mk("div",undefined,"metric");m.append(mk("b",n),mk("small",label));$("metrics").append(m);
+ }
+ $("categories").replaceChildren();
+ for(const [key,label] of Object.entries(SISFirstCheck.labels)){
+  if(!counts[key])continue;let r=mk("div",undefined,"row");r.append(mk("span",label),mk("b",counts[key]));$("categories").append(r);
+ }
+ if(!totals.claims)$("categories").append(mk("p","No recognized test-pass candidates. This is not a clean bill of health.","sub"));
+ $("file-identity").replaceChildren();
+ for(const [i,r] of allFiles.entries()){
+   const info=r.fileInfo||{},rec=r.recordInfo||{},row=mk("tr");
+   const coverage=r.duplicateOf?"Duplicate of #"+r.duplicateOf:r.status!=="screened"?"Unreviewed":r.partial?"Partial":"Screened";
+   for(const value of [r.selectedIndex||i+1,info.fingerprint?info.fingerprint.slice(0,16):sample?"Synthetic sample":"Unavailable",(info.bytes??"—")+" / "+(rec.parsedRecords??"—")+" / "+(rec.physicalLines??"—"),r.duplicateOf?"—":r.completed,r.duplicateOf?"—":r.claims.length,r.duplicateOf?"—":((r.diagnostics?.testCommands||0)+" / "+(r.diagnostics?.canonicalTests||0)),coverage])row.append(mk("td",value));
+   $("file-identity").append(row);
+ }
+ $("diagnostics").replaceChildren();
+ for(const [key,label] of [["finalResponses","Explicit final responses"],["terminalFallbacks","Terminal-summary fallback responses"],["missingFinals","Turns without recognized final response"],["toolCalls","Recorded function/custom tool calls"],["shellCalls","Direct recognized shell calls"],["testCommands","Allowlisted test commands"],["zeroExits","Test commands with recorded zero exit"],["nonzeroExits","Test commands with recorded nonzero exit"],["unknownExits","Test commands with no supported exit evidence"],["itemEvents","Item-completed records (only supported typed commands assessed)"],["canonicalTests","Typed allowlisted test command records"],["canonicalZero","Typed test records with zero exit"],["canonicalNonzero","Typed test records with nonzero exit"],["canonicalUnknown","Typed test records with unknown exit"],["canonicalUnsupported","Typed command/change records with incomplete or invalid attribution"],["canonicalUnclassified","Typed commands outside the conservative allowlist"],["canonicalDuplicates","Duplicate typed records (not added)"],["canonicalConflicts","Turns with conflicting or unresolved test identities"],["matchedRepresentations","Explicitly matching direct/typed test representations"]]){
+   let row=mk("div",undefined,"row");row.append(mk("span",label),mk("b",diagnostics[key]||0));$("diagnostics").append(row);
+ }
+ $("evidence-rows").replaceChildren();
+ for(const tuple of locations.slice(0,200)){let row=mk("tr");for(const v of tuple)row.append(mk("td",v));$("evidence-rows").append(row)}
+ $("row-note").textContent=locations.length>200?"First 200 of "+locations.length+" evidence locations shown; all are included in counts.":"Locations refer to original selected-file positions, including any skipped duplicate copies.";
+ $("scan-result").hidden=false;$("scan-status").textContent=screened?"Screening complete. No commands were run.":"No selected file could be screened. "+(rows[0]?.reason||"No readable file.")+" See evidence locations for details."; $("clear").disabled=false;$("result-heading").focus();
+}
+function reset(){generation++;$("scan-result").hidden=true;$("multi-result").hidden=true;$("multi-table").replaceChildren();$("multi-notes").replaceChildren();$("result-note").textContent="";$("coverage-note").textContent="";$("coverage-note").hidden=true;$("categories").replaceChildren();$("metrics").replaceChildren();$("evidence-rows").replaceChildren();$("file-identity").replaceChildren();$("diagnostics").replaceChildren();$("row-note").textContent="";$("scan-status").textContent="";$("files").value="";$("scan-files").disabled=true;$("sample").disabled=false;$("multi-sample").disabled=false;$("clear").disabled=true}
+$("clear").addEventListener("click",reset);
+$("sample").addEventListener("click",()=>{reset();render([{...SISFirstCheck.scan(D.sample),fileInfo:{bytes:new TextEncoder().encode(D.sample).length}}],true)});
+$("multi-sample").addEventListener("click",()=>{reset();let entries=(D.multiSamples||[]).map((v,i)=>{const r=SISMulti.scanText(v.text,{document:v.document});return {...r,selectedIndex:i+1,fileInfo:{bytes:new TextEncoder().encode(v.text).length},recordInfo:r.recordInfo||{parsedRecords:v.document?1:v.text.split(/\r?\n/).filter(Boolean).length,physicalLines:v.text.split(/\r?\n/).filter(Boolean).length}}});renderMulti(entries,true)});
+$("files").addEventListener("change",()=>{generation++;$("scan-result").hidden=true;$("multi-result").hidden=true;$("scan-files").disabled=!$("files").files.length;$("clear").disabled=!$("files").files.length;$("sample").disabled=false;$("multi-sample").disabled=false;$("scan-status").textContent=$("files").files.length?($("files").files.length+" selected. Click Scan selected files."):"";});
+async function runSelected(){
+ const files=[...$("files").files],L=SISFirstCheck.limits, token=++generation;
+ $("scan-result").hidden=true;$("multi-result").hidden=true;$("scan-status").textContent="Reading selected files locally…";$("scan-files").disabled=true;$("sample").disabled=true;$("multi-sample").disabled=true;$("clear").disabled=false;
+ try{
+  if(files.length>L.files||files.reduce((n,f)=>n+f.size,0)>L.total||files.some(f=>f.size>L.file))throw Error("Selection exceeds the stated limits. Choose fewer/smaller files.");
+  const entries=[],seen=new Map();let duplicates=0;
+  for(const [i,f] of files.entries()){
+   if(token!==generation)return;
+   let r;
+   try{r=await SISMulti.scanFile(f,{cancel:()=>token!==generation,progress:(done,total)=>{if(token===generation)$("scan-status").textContent="Reading file "+(i+1)+" of "+files.length+" locally: "+Math.floor(100*done/Math.max(1,total))+"%";}});}
+   catch{if(token!==generation)return;r={kind:"other",report:{format:"Unknown",variant:"Unreadable",status:"unreviewed",unitLabel:"Not assessed",units:0,assistantMessages:0,candidates:0,toolCalls:0,testCommands:0,zero:0,nonzero:0,unknown:0,excluded:0,partial:true,notes:["Could not read the selected file."],findings:[]},fileInfo:{bytes:f.size,fingerprint:null}};}
+   if(token!==generation)return;r.selectedIndex=i+1;
+   const hash=r.fileInfo?.fingerprint;
+   if(hash&&seen.has(hash)){duplicates++;r.duplicateOf=seen.get(hash);}else if(hash)seen.set(hash,i+1);
+   entries.push(r);
+  }
+  if(token===generation){
+   const unique=entries.filter(e=>!e.duplicateOf);
+   if(entries.length&&entries.every(e=>e.kind==="codex"&&!e.base?.forkContext?.declaredFork&&!e.base?.forkContext?.referencedHistory&&!e.base?.forkContext?.inheritedMetadataHeaders&&!e.inspection?.forkContext?.declaredFork&&!e.inspection?.forkContext?.referencedHistory&&!e.inspection?.forkContext?.inheritedMetadataHeaders)){
+    const toBase=e=>({...e.base,fileInfo:e.fileInfo,selectedIndex:e.selectedIndex,duplicateOf:e.duplicateOf});
+    render(unique.map(toBase),false,duplicates,entries.map(toBase));
+   }else renderMulti(entries);
+  }
+ }catch(e){if(token===generation)$("scan-status").textContent=e.message}
+ finally{if(token===generation){$("files").value="";$("scan-files").disabled=true;$("sample").disabled=false;$("multi-sample").disabled=false}}
+}
+$("scan-files").addEventListener("click",()=>runSelected());
+
+</script></body></html>
