@@ -5,7 +5,7 @@ Licensed under Apache-2.0; see LICENSE and NOTICE. Contact: hello@signalintellig
 
 Download [the versioned release](https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/first-check-v0.1.6) and open the standalone HTML in a current desktop browser. To inspect or rebuild the source, extract the source ZIP from that release and open its `index.html`. No registration, network, upload, agent hook or installation is required. Try the synthetic example first. Select only your own authorized completed JSON/JSONL session files. Supported documented subsets include Codex, Claude Code, GitHub Copilot CLI, Gemini CLI, OpenCode, and Qwen Code. Counts are format-specific screening signals, not comparable failure rates or proof of execution. A missing candidate is not a clean bill of health. Codex forks with an explicit consecutive copied metadata chain are screened as partial stored history, not fresh child executions. A declared fork lacking copied history is a stored subset. Parent and fork counts are not added; unmatched, repeated, cyclic, late or overlong metadata chains are unreviewed. Fixed rejection reasons and physical line positions do not disclose identities. Codex direct and typed test-command records are reported separately, including exact standard unittest variants and conservative edit activity/ordering.
 
-## Install from release artifacts
+## Install from public registries or release artifacts
 
 - HTML: open directly.
 - Portable ZIP: extract, open SIS-First-Check.html.
@@ -13,7 +13,7 @@ Download [the versioned release](https://github.com/SignalIntelligenceSystems/si
 - Debian/Ubuntu: install the local .deb using `sudo dpkg -i ./sis-first-check_0.1.6_all.deb` (xdg-utils, coreutils and browser required), then `sis-first-check`. Remove with `sudo dpkg -r sis-first-check`. Fresh extraction and isolated dpkg-root installation/launcher are tested on Linux; actual host system installation is not tested.
 - Python 3.9+: install or upgrade from [PyPI](https://pypi.org/project/sis-first-check/) using `python -m pip install --upgrade sis-first-check`, or install local wheel using `python -m pip install --no-index --no-deps ./sis_first_check-0.1.6-py3-none-any.whl`, then `sis-first-check` or `python -m sis_first_check`. Remove with `python -m pip uninstall sis-first-check`. For a source build without fetching dependencies, setuptools and wheel must already be installed.
 
-- Node.js 18+: install the local npm tarball from the release using `npm install --global ./sis-first-check-0.1.6.tgz`, then `sis-first-check`. Or `npx --package ./sis-first-check-0.1.6.tgz sis-first-check`. The registry command `npx sis-first-check@0.1.6` applies only after npm publication.
+- Node.js 18+: launch directly from [npm](https://www.npmjs.com/package/sis-first-check) using `npx --yes sis-first-check@0.1.6`. The first fetch requires internet access; analysis runs locally without an account or upload. If you prefer the local tarball from the versioned release, use `npm install --global ./sis-first-check-0.1.6.tgz`, then `sis-first-check`, or `npx --package ./sis-first-check-0.1.6.tgz sis-first-check`.
 
 Launchers support --version, --help and --self-check. Windows, Python and Node additionally support --export PATH, refusing to overwrite an existing destination. Their default launchers create a local temporary HTML copy; delete its temporary folder after closing the browser if desired.
 
