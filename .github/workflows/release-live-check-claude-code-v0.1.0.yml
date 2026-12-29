@@ -1,0 +1,31 @@
+name: Publish SIS Live Check for Claude Code beta
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-live-check-claude-code-v0.1.0.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'SignalIntelligenceSystems/sis-developer-toolkit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Publish reviewed beta once
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view live-check-claude-code-v0.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release exists; no modification.'
+            exit 0
+          fi
+          git clone --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" toolkit
+          git -C toolkit checkout --detach "$GITHUB_SHA"
+          cd toolkit/live-check/claude-code/v0.1.0
+          printf '%s\n' '3bc2dd53a3a3ba01f9cf9797d05ccb2bc4c1ce7adca6f4f093d16e5402bf71ae  SIS-Live-Check-Claude-Code-v0.1.0-Linux-Beta.zip' | sha256sum --check -
+          sha256sum --check SHA256SUMS
+          (cd source && sha256sum --check SHA256SUMS)
+          unzip -t SIS-Live-Check-Claude-Code-v0.1.0-Linux-Beta.zip
+          gh release create live-check-claude-code-v0.1.0 SIS-Live-Check-Claude-Code-v0.1.0-Linux-Beta.zip SHA256SUMS --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --title 'SIS Live Check for Claude Code v0.1.0 (Linux beta)' --notes-file RELEASE-NOTES.md --latest=false --prerelease

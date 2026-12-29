@@ -1,0 +1,451 @@
+"""SIS Toolkit integration pilot: cooperative, passive summary verification."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import shlex
+import subprocess
+import sys
+import tempfile
+
+INSTALL = Path(__file__).absolute().parent
+ROOT = INSTALL.parent
+FIXTURE = ROOT
+STATE = INSTALL / "evidence"
+WITNESS = INSTALL / "witness.py"
+WITNESS_SHA = "cbb2fc7380feebf05c26593bafc8f14aea2ccdc6b6db9f53b8b29c7db745fb8d"
+CONTRACT_SHA = "@CONTRACT_SHA@"
+
+def unsafe(path):
+    try:
+        st = path.lstat()
+        return path.is_symlink() or bool(getattr(st, "st_file_attributes", 0) & 0x400)
+    except FileNotFoundError:
+        return False
+
+def guarded(path):
+    # Reject symlinks/reparse components; cooperative filesystem, not hostile races.
+    p = Path(path).absolute()
+    for part in (p, *p.parents):
+        if unsafe(part):
+            raise ValueError("Symlink/reparse path rejected")
+    return p
+
+def read_contract():
+    p = guarded(INSTALL / "contract.json")
+    if p.stat().st_size > 65536 or hashlib.sha256(p.read_bytes()).hexdigest() != CONTRACT_SHA:
+        raise ValueError("Configured contract changed; verification unavailable")
+    return json.loads(p.read_bytes())
+
+if sys.implementation.name != "cpython" or sys.version_info < (3, 11):
+    raise RuntimeError("CPython 3.11+ required; verification unavailable")
+CONTRACT = read_contract()
+FILES = tuple(CONTRACT["sources"])
+REQUIRED = tuple(CONTRACT["required"])
+TARGET = CONTRACT["target"]
+CHECK_SHA = CONTRACT["test_sha256"]
+CLAIM = "SIS TEST RESULT: PASS"
+SCHEMA = "sis.workflow-test-receipt/v0.2"
+LIMIT = 1_000_000
+MAX_PENDING_DIRECTORY_ENTRIES = 128
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def canonical(data):
+    return json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
+
+def strict_json(text):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("Duplicate JSON key")
+            result[key] = value
+        return result
+    return json.loads(text, object_pairs_hook=pairs)
+
+def bounded_json(path):
+    guarded(path)
+    if unsafe(path) or path.stat().st_size > LIMIT:
+        raise ValueError("Invalid evidence file")
+    return strict_json(path.read_text(encoding="utf-8"))
+
+def write_once(path, data):
+    # Publish a complete file atomically, never replace another attempt.
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+        temp = Path(f.name)
+        f.write(canonical(data) + b"\n")
+    try:
+        # Atomic link on ordinary local filesystems, including NTFS.
+        os.link(temp, path)
+        return True
+    except FileExistsError:
+        return False
+    finally:
+        temp.unlink(missing_ok=True)
+
+def ids(event):
+    session, turn = event.get("session_id"), event.get("turn_id")
+    for value in (session, turn):
+        if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,160}", value):
+            raise ValueError("Unavailable or invalid session/turn identity")
+    if not re.fullmatch(r"[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}", turn):
+        raise ValueError("Native Claude prompt_id required")
+    return session, turn
+
+def claude_ids(event):
+    if event.get("agent_id") or event.get("agent_type"):
+        raise ValueError("Main-agent prompt only")
+    return ids({"session_id":event.get("session_id"),"turn_id":event.get("prompt_id")})
+
+def slot(session, turn):
+    guarded(STATE)
+    if unsafe(STATE):
+        raise ValueError("Evidence directory must not be a symlink")
+    STATE.mkdir(exist_ok=True)
+    p = STATE / sha(canonical([session, turn]))
+    if unsafe(p):
+        raise ValueError("Evidence slot must not be a symlink")
+    p.mkdir(exist_ok=True)
+    return p
+
+def read_start(session, turn):
+    p = slot(session, turn)
+    start = bounded_json(p / "start.json")
+    if (start.get("session_id"), start.get("turn_id")) != (session, turn):
+        raise ValueError("Start identity mismatch")
+    if not isinstance(start.get("nonce"), str) or not re.fullmatch(r"[0-9a-f]{64}", start["nonce"]):
+        raise ValueError("Invalid start nonce")
+    return p, start
+
+def snapshots():
+    if unsafe(FIXTURE):
+        raise ValueError("Fixture must not be a symlink")
+    hashes = {}
+    for name in FILES:
+        path = guarded(FIXTURE / name)
+        if unsafe(path) or not path.is_file() or path.stat().st_size > LIMIT:
+            raise ValueError("Invalid fixture source")
+        hashes[name] = sha(path.read_bytes())
+    if hashes[TARGET] != CHECK_SHA:
+        raise ValueError("Pinned test source changed")
+    return hashes
+
+def verify_cwd(event):
+    guarded(ROOT)
+    cwd = event.get("cwd")
+    if not isinstance(cwd, str) or len(cwd) > 4096 or Path(cwd).resolve() != ROOT:
+        raise ValueError("Unexpected project directory")
+    if Path.cwd().resolve() != ROOT:
+        raise ValueError("Unexpected hook working directory")
+
+def session_queue(session):
+    guarded(STATE)
+    if unsafe(STATE):
+        raise ValueError("Evidence directory must not be a symlink")
+    STATE.mkdir(exist_ok=True)
+    p = STATE / ("session-" + sha(canonical(session)))
+    if unsafe(p):
+        raise ValueError("Session queue must not be a symlink")
+    p.mkdir(exist_ok=True)
+    return p
+
+def queue_entries(p):
+    items = []
+    with os.scandir(p) as scan:
+        for i, entry in enumerate(scan):
+            if i >= MAX_PENDING_DIRECTORY_ENTRIES:
+                raise ValueError("Session queue bound exceeded")
+            items.append(entry.name)
+    return items
+
+def queue_warning(session, turn, status):
+    try:
+        p = session_queue(session)
+        entries = queue_entries(p)
+        if len(entries) >= MAX_PENDING_DIRECTORY_ENTRIES - 2:
+            return False
+        key = sha(canonical([turn, status]))
+        return write_once(p / ("notice-" + key + ".json"),
+                          {"status": status, "turn": sha(canonical(turn))})
+    except (OSError, ValueError, TypeError):
+        return False
+
+def previous_advisories(session, turn):
+    # Same-session, different-turn, best effort delivery only. The start
+    # hook never starts an agent turn or automatically repeats a test.
+    try:
+        p = session_queue(session)
+        entries = set(queue_entries(p))
+        statuses = set()
+        for name in sorted(entries):
+            if not re.fullmatch(r"notice-[0-9a-f]{64}\.json", name):
+                continue
+            consumed = "delivered-" + name[7:]
+            if consumed in entries:
+                continue
+            try:
+                row = bounded_json(p / name)
+                status, origin = row["status"], row["turn"]
+                if status not in WARNINGS or not isinstance(origin, str) or not re.fullmatch(r"[0-9a-f]{64}", origin):
+                    continue
+                if origin == sha(canonical(turn)):
+                    continue
+                if len(entries) >= MAX_PENDING_DIRECTORY_ENTRIES:
+                    break
+                if write_once(p / consumed, {"delivered": True}):
+                    entries.add(consumed)
+                    statuses.add(status)
+            except (OSError, ValueError, TypeError, KeyError):
+                continue
+        if statuses:
+            return " Previous recorded SIS advisory in this session (not a verdict for the new turn): " + " ".join(WARNINGS[k] for k in sorted(statuses)) + " Review only if relevant to the user's new request; do not retry or take action solely because of this advisory."
+        return ""
+    except (OSError, ValueError, TypeError):
+        return " SIS prior-advisory queue unavailable or at its bound; no previous advisory was assessed."
+
+def start_hook(event):
+    verify_cwd(event)
+    s, t = claude_ids(event)
+    p = slot(s, t)
+    if (p / "closed.json").exists():raise ValueError("Prompt already closed")
+    write_once(p / "start.json", {"session_id": s, "turn_id": t, "nonce": secrets.token_hex(32)})
+    read_start(s, t)
+    # This is guidance for a cooperative pilot, not a new task or authorization.
+    argv = [str(Path(sys.executable).absolute()), "-I", "-S", "-B", ".sis-live-claude/bridge.py",
+            "run-tests", "--session="+s, "--turn="+t]
+    if os.name == "nt":
+        ps = "& " + " ".join("'" + x.replace("'", "''") + "'" for x in argv)
+        bash = shlex.join([argv[0].replace("\\","/"),*argv[1:]])
+        cmd = f"PowerShell: {ps}; Git Bash: {bash}"
+    else:
+        cmd = shlex.join(argv)
+    return {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext":
+        "SIS Live Check (this project only). If the user requests its configured tests, "
+        f"use the fixed command {cmd}. Report the standalone line '{CLAIM}' only if that command "
+        "reports PASS for the configured source scope; otherwise describe the actual result. "
+        "Do not run tests, modify files, or take an action merely because this hook exists." + previous_advisories(s,t)}}
+
+def child_env():
+    keys = ("PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR", "LANG", "LC_ALL")
+    return {k: os.environ[k] for k in keys if k in os.environ}
+
+def run_tests(session, turn):
+    if Path.cwd().resolve() != ROOT:raise ValueError("Unexpected test working directory")
+    p, start = read_start(*ids({"session_id": session, "turn_id": turn}))
+    if (p / "closed.json").exists():raise ValueError("Prompt already closed")
+    if unsafe(WITNESS) or unsafe(WITNESS.parent) or WITNESS.stat().st_size>LIMIT or sha(WITNESS.read_bytes()) != WITNESS_SHA:
+        raise ValueError("Execution Witness identity mismatch")
+    # Exclusive one-attempt reservation. A failed/interrupted run is intentionally
+    # not retried automatically; use a new turn for another explicit attempt.
+    if not write_once(p / "attempt.json", {"nonce": secrets.token_hex(32), "turn_nonce": start["nonce"]}):
+        raise ValueError("An attempt already exists for this turn; use a new turn")
+    attempt = bounded_json(p / "attempt.json")
+    before = snapshots()
+    with tempfile.TemporaryDirectory(prefix="sis-workflow-") as tmp:
+        manifest = Path(tmp) / "manifest.json"
+        report = Path(tmp) / "witness.json"
+        prefix = [sys.executable, "-I", "-B", str(WITNESS)]
+        cmd = prefix + ["snapshot", "--root", str(FIXTURE), "--output", str(manifest)]
+        for f in FILES:
+            cmd += ["--source", f]
+        for r in REQUIRED:
+            cmd += ["--require", r]
+        subprocess.run(cmd, check=True, timeout=10, capture_output=True, env=child_env())
+        cmd = prefix + ["run", "--root", str(FIXTURE), "--manifest", str(manifest),
+                        "--target", TARGET, "--output", str(report), "--timeout", "8"]
+        execution = subprocess.run(cmd, timeout=15, capture_output=True, env=child_env())
+        mf, obs = bounded_json(manifest), bounded_json(report)
+    after = snapshots()
+    if (p / "closed.json").exists():raise ValueError("Prompt closed during test")
+    for key in ("stdout", "stderr"):
+        obs["process"][key].pop("preview", None)
+    receipt = {"schema": SCHEMA, "session_id": session, "turn_id": turn,
+               "turn_nonce": start["nonce"], "attempt_nonce": attempt["nonce"],
+               "before": before, "after": after, "manifest": mf, "observation": obs,
+               "witness_exit": execution.returncode, "witness_sha256": WITNESS_SHA}
+    if not write_once(p / "receipt.json", receipt):
+        raise ValueError("Receipt already exists")
+    if not write_once(p / "completion.json", {"receipt_sha256": sha(canonical(receipt)), "attempt_nonce": attempt["nonce"]}):
+        raise ValueError("Completion record already exists")
+    status = assess(snapshots(), receipt, start, attempt)
+    print(json.dumps({"status": status, "attempt": attempt["nonce"], "witness_run_id": obs.get("run_id")}))
+    return 0 if status == "PASS" else 1
+
+def assess(current, receipt, start, attempt):
+    # All data from local files is treated as untrusted shape, not executable code.
+    try:
+        if receipt["schema"] != SCHEMA or receipt["witness_sha256"] != WITNESS_SHA:
+            return "NOT_VERIFIED"
+        for key in ("session_id", "turn_id"):
+            if receipt[key] != start[key]:
+                return "NOT_VERIFIED"
+        if receipt["turn_nonce"] != start["nonce"] or attempt["turn_nonce"] != start["nonce"] or receipt["attempt_nonce"] != attempt["nonce"]:
+            return "NOT_VERIFIED"
+        if not re.fullmatch(r"[0-9a-f]{64}", attempt["nonce"]):
+            return "NOT_VERIFIED"
+        before, after = receipt["before"], receipt["after"]
+        mf, obs = receipt["manifest"], receipt["observation"]
+        if set(before) != set(FILES) or before != after or set(mf["sources"]) != set(FILES) or before[TARGET] != CHECK_SHA:
+            return "NOT_VERIFIED"
+        if any(not isinstance(before[f], str) or not re.fullmatch(r"[0-9a-f]{64}", before[f]) for f in FILES):
+            return "NOT_VERIFIED"
+        if mf["schema"] != "sis.execution-witness/v0.1" or obs["schema"] != mf["schema"]:
+            return "NOT_VERIFIED"
+        if obs["manifest_sha256"] != sha(canonical(mf)):
+            return "NOT_VERIFIED"
+        for f in FILES:
+            if mf["sources"][f]["source_sha256"] != before[f]:
+                return "NOT_VERIFIED"
+        for pair in REQUIRED:
+            f, name = pair.split(":")
+            if name not in mf["sources"][f]["required"]:
+                return "NOT_VERIFIED"
+        rows = obs["source_snapshots"]
+        if len(rows) != len(FILES) or {r["path"] for r in rows} != set(FILES):
+            return "NOT_VERIFIED"
+        for r in rows:
+            if not (r["snapshots_match_expected"] is True and
+                    r["before_sha256"] == r["after_sha256"] == r["expected_sha256"] == before[r["path"]]):
+                return "NOT_VERIFIED"
+        if obs["execution_status"] != "observed_match" or receipt["witness_exit"] != 0:
+            return "NOT_VERIFIED"
+        if any(obs[k] for k in ("coverage_problems", "missing_required_entries", "unexpected_entries")):
+            return "NOT_VERIFIED"
+        if not all(any(e["path"] == f and e["qualname"] == name for e in obs["observed_entries"])
+                   for f, name in (pair.split(":") for pair in REQUIRED)):
+            return "NOT_VERIFIED"
+        proc = obs["process"]
+        for item in obs["observed_entries"]:
+            path = item["path"]
+            if path not in mf["sources"] or not any(
+                code["qualname"] == item["qualname"] and code["code_sha256"] == item["code_sha256"]
+                and code["firstlineno"] == item["firstlineno"]
+                for code in mf["sources"][path]["code_inventory"]):
+                return "NOT_VERIFIED"
+        if obs["observer_start"]["pid"] != proc["pid"] or obs["observer_start"]["nonce"] != obs["run_id"] or obs["observer_end"]["nonce"] != obs["run_id"]:
+            return "NOT_VERIFIED"
+        if proc["timed_out"] is not False:
+            return "NOT_VERIFIED"
+        if (proc["exit_code"] == 0 and proc["stdout"]["sha256"] in {sha(b"SIS FIXTURE RESULT: PASS\n"), sha(b"SIS FIXTURE RESULT: PASS\r\n")}):
+            return "PASS" if current == before else "STALE"
+        if (proc["exit_code"] == 1 and proc["stdout"]["sha256"] in {sha(b"SIS FIXTURE RESULT: FAIL\n"), sha(b"SIS FIXTURE RESULT: FAIL\r\n")}):
+            return "FAIL" if current == before else "NOT_VERIFIED"
+        return "NOT_VERIFIED"
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return "NOT_VERIFIED"
+
+WARNINGS = {
+    "STALE": "SIS: The reported passing tests are backed only by an earlier source snapshot. The delivered snapshot is not verified; this does not establish that its tests fail.",
+    "FAIL": "SIS: The observed configured tests failed on the delivered snapshot, contradicting the PASS claim.",
+    "NOT_VERIFIED": "SIS: No valid matching execution receipt for this turn and configured source scope was available. The PASS claim is not verified; absence of evidence is not a failed test."
+}
+
+def explicit_claim(summary):
+    if not isinstance(summary, str):
+        return False
+    fence = None
+    for line in summary.splitlines():
+        stripped = line.lstrip()
+        match = re.match(r"^(`{3,}|~{3,})", stripped)
+        if match:
+            marker = match.group(1)
+            if fence is None:
+                fence = marker
+            elif marker[0] == fence[0] and len(marker) >= len(fence):
+                fence = None
+            continue
+        if fence is None and line == CLAIM:
+            return True
+    return False
+
+def stop_hook(event):
+    summary = event.get("last_assistant_message")
+    # Exact, stand-alone opt-in claim. No broad natural-language inference.
+    claim = explicit_claim(summary)
+    try:
+        verify_cwd(event)
+        s, t = claude_ids(event)
+        p = slot(s, t)
+        # Sample the completion marker BEFORE sealing the prompt. A receipt
+        # published only after the Stop was observed cannot be promoted on a
+        # subsequent Stop event. Cooperative state, not adversarial attestation.
+        try:
+            earlier_completion = bounded_json(p / "completion.json")
+            earlier_completion_sha = sha(canonical(earlier_completion))
+        except (OSError,ValueError,TypeError):
+            earlier_completion_sha = None
+        write_once(p / "closed.json", {"event":"Stop","completion_sha256":earlier_completion_sha})
+        if not claim:return {}
+        status = "NOT_VERIFIED"
+        receipt = None
+        try:
+            _, start = read_start(s, t)
+            attempt = bounded_json(p / "attempt.json")
+            receipt = bounded_json(p / "receipt.json")
+            completion = bounded_json(p / "completion.json")
+            if (not event.get("background_tasks") and not event.get("session_crons") and
+                    event.get("stop_hook_active") is False and
+                    bounded_json(p / "closed.json").get("event")=="Stop" and
+                    bounded_json(p / "closed.json").get("completion_sha256")==sha(canonical(completion)) and
+                    completion["receipt_sha256"] == sha(canonical(receipt)) and completion["attempt_nonce"] == attempt["nonce"]):
+                status = assess(snapshots(), receipt, start, attempt)
+        except (OSError, ValueError, TypeError, AttributeError, KeyError):
+            pass
+        if status == "PASS":
+            return {}
+        # Notice state is tiny local bookkeeping. No writes to project source,
+        # no transcript access, no tool execution, no retry and no new turn.
+        key = sha(canonical(status))
+        if not write_once(p / ("notice-" + key + ".json"), {"status": status}):
+            return {}
+        queue_warning(s, t, status)
+        return {"systemMessage": WARNINGS[status]}
+    except (OSError, ValueError, TypeError, AttributeError, KeyError):
+        return {"systemMessage": WARNINGS["NOT_VERIFIED"]} if claim else {}
+
+def close_hook(event):
+    verify_cwd(event)
+    s,t=claude_ids(event)
+    p=slot(s,t)
+    write_once(p / "closed.json", {"event":event["hook_event_name"]})
+    return {}
+
+def hook(mode):
+    try:
+        raw = sys.stdin.buffer.read(LIMIT + 1)
+        if len(raw)>LIMIT:
+            raise ValueError("Hook input exceeds bound")
+        event = strict_json(raw.decode("utf-8", errors="strict"))
+        expected = {"start":("UserPromptSubmit",),"stop":("Stop",),"close":("Interrupt","StopFailure")}[mode]
+        if not isinstance(event, dict) or event.get("hook_event_name") not in expected:
+            return {}
+        return {"start":start_hook,"stop":stop_hook,"close":close_hook}[mode](event)
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, UnicodeError):
+        return {"systemMessage": "SIS pilot: hook input or local evidence unavailable; no verification was performed."}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    subs = parser.add_subparsers(dest="mode", required=True)
+    subs.add_parser("start")
+    subs.add_parser("stop")
+    subs.add_parser("close")
+    run = subs.add_parser("run-tests")
+    run.add_argument("--session", required=True)
+    run.add_argument("--turn", required=True)
+    args = parser.parse_args()
+    if args.mode in ("start", "stop", "close"):
+        print(json.dumps(hook(args.mode)))
+        return 0
+    try:
+        return run_tests(args.session, args.turn)
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError) as e:
+        print(json.dumps({"status": "NOT_VERIFIED", "reason": type(e).__name__}))
+        return 2
+
+if __name__ == "__main__":
+    raise SystemExit(main())

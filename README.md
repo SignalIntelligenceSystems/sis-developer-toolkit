@@ -12,6 +12,8 @@ Did your coding agent really test your code? First Check is a free local browser
 
 Check selected Python test claims against matching current-code evidence during a configured agent workflow. [Download the free beta](https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/live-check-beta-v0.2.0) or see the [Live Check guide](live-check/beta/README.md). Linux/WSL v0.2.0 live beta; native Windows x64 v0.2.2 source-only offline preview (official Python runtime obtained separately, native live integration not qualified). Apache-2.0; no account or model calls needed for the offline demo.
 
+**Claude Code:** [SIS Live Check for Claude Code v0.1.0 Linux beta](https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/live-check-claude-code-v0.1.0) is a separate source-only adapter. Qualified with the actual Linux CLI 2.1.358 and an isolated scripted provider, not genuine model calls. Windows Python adapter controls passed offline; native Windows Claude Code integration is not qualified. See the [quick start](live-check/claude-code/v0.1.0/source/README.md) and [acceptance scope](live-check/claude-code/v0.1.0/source/ACCEPTANCE.md).
+
 ## Download and start
 
 Unzip the release into a directory you control. Install Python 3.12 if needed. Node.js 22+ is required only for the JavaScript reproduction checks; Git is optional for evidence packs that describe a checkout. Double-click `START.cmd` on Windows with Python on PATH, or run:

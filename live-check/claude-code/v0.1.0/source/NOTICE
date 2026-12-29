@@ -1,0 +1,6 @@
+SIS Live Check for Claude Code v0.1.0 beta
+Copyright 2026 Signal Intelligence Systems Ltd.
+
+This Apache-2.0 adapter derives from prior SIS Live Check source. The installer and bridge have been modified for Claude Code project-local hook semantics, scoped prompt identity and offline qualification. The Execution Witness source is unchanged from the prior SIS Windows preview; component-specific source and modified-file notices are retained.
+
+No Anthropic Claude Code executables, Python runtimes or Microsoft binaries are included. Claude Code is referenced solely for interoperability; no endorsement is implied. This license does not extend to SIS trademarks, private products or private research.
