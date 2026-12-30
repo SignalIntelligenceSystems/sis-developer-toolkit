@@ -8,6 +8,8 @@ Did your agent test the code it actually delivered? A small local, project-speci
 
 Free Apache-2.0 source. The offline demo requires no account, email, model request, session upload or SIS registration. No automatic test execution, agent restart, retry or hook trust. Silence is not a pass. Evidence is cooperative, scoped and not tamper-proof; it does not prove general task completion or every line, dependency or language. Only run trusted local code.
 
+The [PyPI package v0.2.0](https://pypi.org/project/sis-live-check/0.2.0/) offers Linux/WSL CPython 3.11+ installation: `python -m pip install sis-live-check==0.2.0`. Run `sis-live-check --help` for Codex or `sis-live-check-claude --help` for the separate Claude Code v0.1.0 beta adapter. Package qualification is offline; the original live beta evidence above remains scoped to its qualified clients. Installing the package does not configure or trust hooks. Review the project-local plan and hook definitions first, and disable/uninstall owned hooks before removing the Python package. Native Windows live is not qualified; the Windows offline preview remains separate.
+
 See the platform-specific GET-STARTED.md and FAQ.md inside each ZIP. Verify the download against SHA256SUMS. Source is included in each ZIP.
 
 Signal Intelligence Systems Ltd.

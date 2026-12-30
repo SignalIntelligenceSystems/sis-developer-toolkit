@@ -10,6 +10,10 @@ This pilot uses standard CPython profiling, code-object inspection, SHA-256, pro
 
 Requires **CPython 3.11 or later**, including code-object attributes used by the fingerprint; tested specifically on Linux CPython 3.12.16. Verify on the intended Python release/platform before relying on it. Use the same interpreter for snapshot and run.
 
+Execution Witness is also available as the [PyPI package v0.1.0](https://pypi.org/project/sis-execution-witness/0.1.0/) for Linux CPython 3.11+: `python -m pip install sis-execution-witness==0.1.0`, then `sis-execution-witness --help`. Cooperative Alpha; Windows is not qualified. Only run trusted local Python targets; execution is not sandboxed.
+
+The original no-install ZIP path remains available:
+
 1. Unzip the archive.
 2. In the directory containing `witness.py`, use the sample:
 
