@@ -8,7 +8,24 @@ Did your agent test the code it actually delivered? A small local, project-speci
 
 Free Apache-2.0 source. The offline demo requires no account, email, model request, session upload or SIS registration. No automatic test execution, agent restart, retry or hook trust. Silence is not a pass. Evidence is cooperative, scoped and not tamper-proof; it does not prove general task completion or every line, dependency or language. Only run trusted local code.
 
-The [PyPI package v0.2.0](https://pypi.org/project/sis-live-check/0.2.0/) offers Linux/WSL CPython 3.11+ installation: `python -m pip install sis-live-check==0.2.0`. Run `sis-live-check --help` for Codex or `sis-live-check-claude --help` for the separate Claude Code v0.1.0 beta adapter. Package qualification is offline; the original live beta evidence above remains scoped to its qualified clients. Installing the package does not configure or trust hooks. Review the project-local plan and hook definitions first, and disable/uninstall owned hooks before removing the Python package. Native Windows live is not qualified; the Windows offline preview remains separate.
+The [PyPI package v0.3.0](https://pypi.org/project/sis-live-check/0.3.0/) offers Linux/WSL CPython 3.11+ installation: `python -m pip install sis-live-check==0.3.0`. Run `sis-live-check --help` for the retained Codex v0.2.0 beta or `sis-live-check-claude --help` for the retained Claude Code v0.1.0 beta. The package adds explicit local evidence assembly (`collect`) and review (`observe`) to both entrypoints. Package qualification is offline; the original live beta evidence above remains scoped to its qualified clients. Installing the package does not configure or trust hooks. Review the project-local plan and hook definitions first, and disable/uninstall owned hooks before removing the Python package. Native Windows live is not qualified; the Windows offline preview remains separate. The [previous PyPI v0.2.0 package](https://pypi.org/project/sis-live-check/0.2.0/) and original versioned ZIP downloads remain available.
+
+## Local evidence workflow
+
+Use an isolated local directory and the installed v0.3.0 package. Both command entrypoints expose the same optional workflow; no hook configuration, background monitoring, model call or telemetry is needed.
+
+```sh
+python -c "from importlib.resources import files; from pathlib import Path; Path('demo-manifest.json').write_bytes(files('sis_live_check').joinpath('evidence_example/manifest.json').read_bytes())"
+sis-live-check collect --manifest demo-manifest.json --output evidence.json --receipt assembly-receipt.json
+sis-live-check observe --evidence evidence.json
+```
+
+The bundled synthetic example deliberately supplies no available evidence channels. Expect `trace_coverage=unknown`, `effect_outcome=unknown`, `retry_authorized=false`. Use new output paths for repeat runs. Substitute `sis-live-check-claude` for the same workflow with the other CLI. The optional receipt is local.
+
+For actual local evidence, supply a typed `sis-local-signal-manifest/v1` with run identity and the five explicit channel entries (expected and observed trace, expected and observed receiver, metrics). Each channel is unavailable (null) or refers to a local bounded input with its declared hash, freshness, provenance and independence. The assembler reads supported typed source files and closed SQLite snapshots, not arbitrary agent logs; it does not automatically acquire or monitor anything. Review the packaged QUICKSTART.md and OBSERVER.md for the exact contract.
+
+Trace coverage and scoped receiver outcome are separate; an incomplete trace can coexist with matching scoped receiver effects, and complete trace coverage need not mean a receiver effect is verified. Supplied hash/provenance declarations do not authenticate the producer, establish external authority or prove effects outside the scope. Unknown is not absence. The return status indicates receipt creation, not success of the original task. No automatic retries or hook trust. Existing ZIP/native beta setup remains separate.
+
 
 See the platform-specific GET-STARTED.md and FAQ.md inside each ZIP. Verify the download against SHA256SUMS. Source is included in each ZIP.
 
