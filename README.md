@@ -14,6 +14,8 @@ Check selected Python test claims against matching current-code evidence during 
 
 **Claude Code:** [SIS Live Check for Claude Code v0.1.0 Linux beta](https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/live-check-claude-code-v0.1.0) is a separate source-only adapter. Qualified with the actual Linux CLI 2.1.358 and an isolated scripted provider, not genuine model calls. Windows Python adapter controls passed offline; native Windows Claude Code integration is not qualified. See the [quick start](live-check/claude-code/v0.1.0/source/README.md) and [acceptance scope](live-check/claude-code/v0.1.0/source/ACCEPTANCE.md).
 
+The [PyPI package v0.2.0](https://pypi.org/project/sis-live-check/0.2.0/) offers Linux/WSL CPython 3.11+ installation: `python -m pip install sis-live-check==0.2.0`. Run `sis-live-check --help` for Codex or `sis-live-check-claude --help` for the separate Claude Code v0.1.0 beta adapter. Package qualification is offline; the original live beta evidence above remains scoped to its qualified clients. Installing the package does not configure or trust hooks. Review the project-local plan and hook definitions first, and disable/uninstall owned hooks before removing the Python package. Native Windows live is not qualified; the Windows offline preview remains separate.
+
 ## Download and start
 
 Unzip the release into a directory you control. Install Python 3.12 if needed. Node.js 22+ is required only for the JavaScript reproduction checks; Git is optional for evidence packs that describe a checkout. Double-click `START.cmd` on Windows with Python on PATH, or run:
@@ -35,6 +37,8 @@ On Linux/macOS, substitute `python3` if required. The demo uses an invented loca
 | [Research Reproduction Hub](reproduction-hub/index.html) | Browse 18 public findings/examples and replay six documented local checks | Open `reproduction-hub/index.html`; run `python reproduction-hub/replay.py all --out replay-01` |
 
 For actual trace analysis without the private SIS implementations, see [Free Agent Reliability Analysis](https://analysis.signalintelligencesystems.com/products/agent-reliability/) as a separate optional online service. It is not invoked by this toolkit. Review its privacy and data handling before choosing to upload anything.
+
+Execution Witness is also available as the [PyPI package v0.1.0](https://pypi.org/project/sis-execution-witness/0.1.0/) for Linux CPython 3.11+: `python -m pip install sis-execution-witness==0.1.0`, then `sis-execution-witness --help`. Cooperative Alpha; Windows is not qualified. Only run trusted local Python targets; execution is not sandboxed.
 
 ## Evidence boundaries
 
