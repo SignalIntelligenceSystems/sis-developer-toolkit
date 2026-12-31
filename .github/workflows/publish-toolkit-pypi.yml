@@ -14,6 +14,7 @@ on:
           - sis-live-check-0.3.0
           - sis-live-check-0.4.0
           - sis-live-check-0.4.1
+          - sis-live-check-0.4.2
       approved_sha:
         description: Exact reviewed main commit SHA
         required: true
@@ -38,7 +39,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Verify the twelve immutable reviewed distribution inputs
+      - name: Verify the fourteen immutable reviewed distribution inputs
         shell: bash
         run: |
           set -euo pipefail
@@ -56,6 +57,8 @@ jobs:
           b2a845f26ac5f14028c44b85a75f548062439b7fa91bf44d613ff5f0cda0eb9d  sis-execution-witness-0.2.0/sis_execution_witness-0.2.0.tar.gz
           f7b594a8d6ecadc5da084eebf84a9ee3d64de414ce9f89fd4e828272066b255f  sis-live-check-0.4.1/sis_live_check-0.4.1-py3-none-any.whl
           90a5f5499f5f5be4e1bb367aeb08879ea904c0571f7c0277155addbcd0064a7e  sis-live-check-0.4.1/sis_live_check-0.4.1.tar.gz
+          b393d7dee375ea6e3d26b59d4e25558e840ccc3cafec37692bef746d37bac57d  sis-live-check-0.4.2/sis_live_check-0.4.2-py3-none-any.whl
+          a6c2fe59ce76c3450c39f7f7dffcf97dcda89e10dfdba2da01d2d1689cb600cb  sis-live-check-0.4.2/sis_live_check-0.4.2.tar.gz
           HASHES
   publish:
     needs: verify
@@ -119,6 +122,13 @@ jobs:
           90a5f5499f5f5be4e1bb367aeb08879ea904c0571f7c0277155addbcd0064a7e  sis-live-check-0.4.1/sis_live_check-0.4.1.tar.gz
           HASHES
               cp sis-live-check-0.4.1/sis_live_check-0.4.1-py3-none-any.whl sis-live-check-0.4.1/sis_live_check-0.4.1.tar.gz "$GITHUB_WORKSPACE/reviewed-toolkit-pypi-upload/"
+              ;;
+            sis-live-check-0.4.2)
+              sha256sum -c <<'HASHES'
+          b393d7dee375ea6e3d26b59d4e25558e840ccc3cafec37692bef746d37bac57d  sis-live-check-0.4.2/sis_live_check-0.4.2-py3-none-any.whl
+          a6c2fe59ce76c3450c39f7f7dffcf97dcda89e10dfdba2da01d2d1689cb600cb  sis-live-check-0.4.2/sis_live_check-0.4.2.tar.gz
+          HASHES
+              cp sis-live-check-0.4.2/sis_live_check-0.4.2-py3-none-any.whl sis-live-check-0.4.2/sis_live_check-0.4.2.tar.gz "$GITHUB_WORKSPACE/reviewed-toolkit-pypi-upload/"
               ;;
             *) exit 2 ;;
           esac
