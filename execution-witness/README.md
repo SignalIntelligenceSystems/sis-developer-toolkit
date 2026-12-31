@@ -10,7 +10,7 @@ This pilot uses standard CPython profiling, code-object inspection, SHA-256, pro
 
 Requires **CPython 3.11 or later**, including code-object attributes used by the fingerprint; tested specifically on Linux CPython 3.12.16. Verify on the intended Python release/platform before relying on it. Use the same interpreter for snapshot and run.
 
-Execution Witness is also available as the [PyPI package v0.1.0](https://pypi.org/project/sis-execution-witness/0.1.0/) for Linux CPython 3.11+: `python -m pip install sis-execution-witness==0.1.0`, then `sis-execution-witness --help`. Cooperative Alpha; Windows is not qualified. Only run trusted local Python targets; execution is not sandboxed.
+Execution Witness is also available as the [PyPI package v0.2.0](https://pypi.org/project/sis-execution-witness/0.2.0/) for Linux CPython 3.11+: `python -m pip install sis-execution-witness==0.2.0`, then `sis-execution-witness --help`. Cooperative Alpha; Windows is not qualified. Only run trusted local Python targets; execution is not sandboxed. The [previous PyPI v0.1.0 package](https://pypi.org/project/sis-execution-witness/0.1.0/) and original Toolkit v0.1.0 ZIP remain available. The source script in the original ZIP still provides the original v0.1 workflow; the new commands below are in the installed PyPI package.
 
 The original no-install ZIP path remains available:
 
@@ -28,6 +28,22 @@ PowerShell supports the same one-line commands. The Windows runtime was not test
 The first command must run over **trusted expected source**, before any experimental changes. The manifest is portable across directories, but binds to the interpreter version and the expected source's resolved path relative to the selected root. A snapshot of substituted code is not an independent reference. Preserve the manifest separately under owner control.
 
 Use repeated `--source` arguments for project-local imported modules, and repeated `--require path.py:qualname` for explicitly required functions. Each declared module's top-level entry is automatically required. Choose a root that encloses the monitored application but not the witness itself. The wrapper runs a trusted Python script, not a shell command or pytest executable. It uses isolated child flags `-I -S -B`, inserts the script directory into `sys.path`, sets its arguments, and invokes `runpy.run_path`; projects requiring site packages, startup hooks, or different invocation semantics may need adapters. Remaining script arguments can be passed after witness options. The target runs with the caller's local permissions; this is **not a sandbox for untrusted scripts**.
+
+## Optional local diagnostics in 0.2.0
+
+The package retains the original snapshot and run workflow. The top-level help lists the original commands; request `sis-execution-witness relation --help` or `sis-execution-witness result-use --help` directly for the new commands. Their legacy help description says "Private cooperative diagnostic"; both commands are included in the published, Apache-2.0 v0.2.0 distribution. The new `relation` and `result-use` commands are explicit, local and dependency-free (qualified on Linux CPython 3.12.16; cooperative synchronous main thread only). Try the fictional supplied fixture in a new empty directory after installing v0.2.0:
+
+```sh
+python -c 'from pathlib import Path; import shutil,sis_execution_witness; src=Path(sis_execution_witness.__file__).parent/"examples"/"result_use"; dst=Path("fixture"); dst.mkdir(); [shutil.copy2(p,dst/p.name) for p in src.glob("*.py")]'
+sis-execution-witness snapshot --root fixture --source check.py --source service.py --source boundary.py --require check.py:test_expected --require service.py:calculate --require boundary.py:deliver --output expected.json
+sis-execution-witness relation --execute-trusted-main-thread --root fixture --manifest expected.json --target check.py --caller check.py:test_expected --callee service.py:calculate --output relation.json ignored
+sis-execution-witness result-use --execute-trusted-main-thread --root fixture --manifest expected.json --mode exact --assert-line 7 --expected 7 --replacement 8 --output contrast.json
+sis-execution-witness result-use --execute-trusted-main-thread --root fixture --manifest expected.json --mode ignored --assert-line 9 --expected 7 --replacement 8 --output ignored.json
+```
+
+The relation reports `observed_relation` (exit 0) even in the ignored-result fixture: a matching function entry inside a test does not show that the return value is used. The result-use diagnostic supplies an explicit integer contrast, 7 to 8, through the reviewed boundary. The exact assertion reports `reviewed_assertion_rejected_replacement` (exit 0); the ignored-result example reports `replacement_not_rejected` (exit 2, expected for this example). Survival of one replacement does not establish that the result was ignored; a legitimate weaker assertion might accept it. Caught assertions, unrelated exceptions and unqualified observations are `unknown` (exit 3); an optimized child that can omit plain assertions is refused.
+
+Preserve the expected-source manifest separately. Use fresh output paths and only trusted, bounded, owned fixtures; there is no sandbox, automatic mutation or hook installation. This is not a general pytest, async, subprocess or native instruction observer, data-dependency proof, universal mutation score, independent effect verification or semantic correctness assurance. Native Windows is not qualified. Review reports before sharing.
 
 ## Evidence contract
 
