@@ -8,6 +8,8 @@ The [published Live Check package v0.3.0](https://pypi.org/project/sis-live-chec
 
 The [published Live Check package v0.4.0](https://pypi.org/project/sis-live-check/0.4.0/) retains v0.3.0 local evidence assembly/review and the original beta commands, with a dependency-free base and optional pinned OpenAI Agents SDK addon: `python -m pip install "sis-live-check[agents-sdk]==0.4.0"`, `sis-live-check-agents --help`. The addon is scoped to explicit application instrumentation on Linux CPython 3.12 GIL-enabled, qualified with actual SDK Runner invocations and scripted local models, no real provider calls. Native hook end does not prove body entry or receiver effect; no automatic acquisition or retry. See the [optional addon guide](../../live-check/beta/README.md#optional-agents-sdk-addon). Prior 0.3.0 and 0.2.0 distributions remain unchanged.
 
+The [published Execution Witness package v0.2.0](https://pypi.org/project/sis-execution-witness/0.2.0/) retains v0.1.0 snapshot/run and adds optional dependency-free Apache-2.0 `relation` and `result-use` diagnostics for cooperative synchronous main-thread CPython. Linux CPython 3.12.16 qualification; no native Windows qualification or general test/effect assurance. See the [optional diagnostics guide](../../execution-witness/README.md#optional-local-diagnostics-in-020). The [previous PyPI v0.1.0 distribution](https://pypi.org/project/sis-execution-witness/0.1.0/) and original Toolkit release remain unchanged.
+
 Original public releases:
 - https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/v0.1.0
 - https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/live-check-beta-v0.2.0
