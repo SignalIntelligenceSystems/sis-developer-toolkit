@@ -10,6 +10,8 @@ The [published Live Check package v0.4.0](https://pypi.org/project/sis-live-chec
 
 The [published Execution Witness package v0.2.0](https://pypi.org/project/sis-execution-witness/0.2.0/) retains v0.1.0 snapshot/run and adds optional dependency-free Apache-2.0 `relation` and `result-use` diagnostics for cooperative synchronous main-thread CPython. Linux CPython 3.12.16 qualification; no native Windows qualification or general test/effect assurance. See the [optional diagnostics guide](../../execution-witness/README.md#optional-local-diagnostics-in-020). The [previous PyPI v0.1.0 distribution](https://pypi.org/project/sis-execution-witness/0.1.0/) and original Toolkit release remain unchanged.
 
+Live Check v0.4.6 adds an optional local `review-conversion` command. It compares a supplied source-field manifest with a selected converted output, reports missing or conflicting mappings separately, and retains the existing review and observation workflows. The exact reviewed Apache-2.0 distributions are included here; publication status is verified separately on PyPI.
+
 Original public releases:
 - https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/v0.1.0
 - https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/live-check-beta-v0.2.0
