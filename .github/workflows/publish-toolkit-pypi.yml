@@ -15,6 +15,7 @@ on:
           - sis-live-check-0.4.0
           - sis-live-check-0.4.1
           - sis-live-check-0.4.2
+          - sis-live-check-0.4.4
       approved_sha:
         description: Exact reviewed main commit SHA
         required: true
@@ -59,6 +60,8 @@ jobs:
           90a5f5499f5f5be4e1bb367aeb08879ea904c0571f7c0277155addbcd0064a7e  sis-live-check-0.4.1/sis_live_check-0.4.1.tar.gz
           b393d7dee375ea6e3d26b59d4e25558e840ccc3cafec37692bef746d37bac57d  sis-live-check-0.4.2/sis_live_check-0.4.2-py3-none-any.whl
           a6c2fe59ce76c3450c39f7f7dffcf97dcda89e10dfdba2da01d2d1689cb600cb  sis-live-check-0.4.2/sis_live_check-0.4.2.tar.gz
+          ed596d825ffca3400d801e28c069c2c243f17e73ac9dd40b663c38c8c2c14929  sis-live-check-0.4.4/sis_live_check-0.4.4-py3-none-any.whl
+          3a67100fe5b095c683ba5afa5e5dac2ba302e3bbe7b6742b4faa1865626a4b85  sis-live-check-0.4.4/sis_live_check-0.4.4.tar.gz
           HASHES
   publish:
     needs: verify
@@ -129,6 +132,13 @@ jobs:
           a6c2fe59ce76c3450c39f7f7dffcf97dcda89e10dfdba2da01d2d1689cb600cb  sis-live-check-0.4.2/sis_live_check-0.4.2.tar.gz
           HASHES
               cp sis-live-check-0.4.2/sis_live_check-0.4.2-py3-none-any.whl sis-live-check-0.4.2/sis_live_check-0.4.2.tar.gz "$GITHUB_WORKSPACE/reviewed-toolkit-pypi-upload/"
+              ;;
+            sis-live-check-0.4.4)
+              sha256sum -c <<'HASHES'
+          ed596d825ffca3400d801e28c069c2c243f17e73ac9dd40b663c38c8c2c14929  sis-live-check-0.4.4/sis_live_check-0.4.4-py3-none-any.whl
+          3a67100fe5b095c683ba5afa5e5dac2ba302e3bbe7b6742b4faa1865626a4b85  sis-live-check-0.4.4/sis_live_check-0.4.4.tar.gz
+          HASHES
+              cp sis-live-check-0.4.4/sis_live_check-0.4.4-py3-none-any.whl sis-live-check-0.4.4/sis_live_check-0.4.4.tar.gz "$GITHUB_WORKSPACE/reviewed-toolkit-pypi-upload/"
               ;;
             *) exit 2 ;;
           esac
