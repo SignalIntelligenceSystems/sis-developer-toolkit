@@ -1,0 +1,73 @@
+# Signal Intelligence Systems Ltd - reviewed, immutable public First Check package.
+name: Publish reviewed First Check npm artifact
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the exact reviewed artifact (false = dry run only)
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: sis-first-check-npm-publication
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    if: github.repository == 'SignalIntelligenceSystems/sis-developer-toolkit' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Verify the exact immutable release asset and CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          tgz="$PWD/first-check/v0.1.7/sis-first-check-0.1.7.tgz"
+          printf '%s  %s\n' e0eb042166aa1b6c0aaaea473a7f3ef351ab256b15793c0b42f880ac077b38e9 "$tgz" | sha256sum --check
+          tar -xOf "$tgz" package/package.json | node -e 'const p=JSON.parse(require("fs").readFileSync(0,"utf8")); if(p.name!=="sis-first-check" || p.version!=="0.1.7" || p.license!=="Apache-2.0" || p.repository.url!=="git+https://github.com/SignalIntelligenceSystems/sis-developer-toolkit.git" || p.scripts || p.dependencies) process.exit(1)'
+          npm install --prefix "$RUNNER_TEMP/first-check-smoke" --ignore-scripts --no-audit --no-fund --package-lock=false "$tgz"
+          bin="$RUNNER_TEMP/first-check-smoke/node_modules/.bin/sis-first-check"
+          test "$("$bin" --version)" = 0.1.7
+          test "$("$bin" --self-check)" = 'OK SHA-256 fd1fc6671be13677ebc9892502caddc9bcb0fa145760260ed8299453fd95ca7b'
+          "$bin" --export "$RUNNER_TEMP/first-check-export.html"
+          printf '%s  %s\n' fd1fc6671be13677ebc9892502caddc9bcb0fa145760260ed8299453fd95ca7b "$RUNNER_TEMP/first-check-export.html" | sha256sum --check
+          npm publish --dry-run --ignore-scripts --access public "$tgz"
+
+  publish:
+    needs: qualify
+    if: github.repository == 'SignalIntelligenceSystems/sis-developer-toolkit' && github.ref == 'refs/heads/main' && inputs.publish == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Verify the exact package and existing registry version before OIDC publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(npm --version | cut -d. -f1)" -ge 11
+          tgz="$PWD/first-check/v0.1.7/sis-first-check-0.1.7.tgz"
+          printf '%s  %s\n' e0eb042166aa1b6c0aaaea473a7f3ef351ab256b15793c0b42f880ac077b38e9 "$tgz" | sha256sum --check
+          curl --silent --show-error --fail https://registry.npmjs.org/sis-first-check/0.1.6 | node -e 'const p=JSON.parse(require("fs").readFileSync(0,"utf8")); if(p.version!=="0.1.6" || p.dist.shasum!=="b4bca68e2d6a83a47d8cabbf8f838494a59247f1" || p.dist.integrity!=="sha512-hrE0VqS6N/gmu/Yk9aAmnKBb6Y/DNNQciXVfucyXDD/xS5emdxailatd3zeALv1GXsAS7NLH4+LJKT37sWYXcg==") process.exit(1)'
+          code="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' https://registry.npmjs.org/sis-first-check/0.1.7)"
+          test "$code" = 404
+          npm publish --ignore-scripts --access public "$tgz"
