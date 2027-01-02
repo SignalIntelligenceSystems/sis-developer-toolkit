@@ -20,6 +20,7 @@ on:
           - sis-live-check-0.4.6
           - sis-live-check-0.4.7
           - sis-live-check-0.4.8
+          - sis-live-check-0.4.9
       approved_sha:
         description: Exact reviewed main commit SHA
         required: true
@@ -44,7 +45,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Verify the twenty-four immutable reviewed distribution inputs
+      - name: Verify the twenty-six immutable reviewed distribution inputs
         shell: bash
         run: |
           set -euo pipefail
@@ -74,6 +75,8 @@ jobs:
           1ad59ad4b06b41ff0ffe9ef6f5b9053cec524a335f3966a8f3b15de85e7ce96b  sis-live-check-0.4.7/sis_live_check-0.4.7.tar.gz
           74ebbdf16731e698af2f86146e18832de701ad43418ef4791e4b5a9f6d812299  sis-live-check-0.4.8/sis_live_check-0.4.8-py3-none-any.whl
           8697e2902e34ba426c86218b3308e4160b1d5a88417f70b9c96482a6004d5d40  sis-live-check-0.4.8/sis_live_check-0.4.8.tar.gz
+          b85e1cc1db78d36e4b0ed3df9e4765d34454aeae7f35f2c331d31abba76c177d  sis-live-check-0.4.9/sis_live_check-0.4.9-py3-none-any.whl
+          6e810cf83328c73197fac940c17a999234f87a6521b50b1b7788a56865c0add8  sis-live-check-0.4.9/sis_live_check-0.4.9.tar.gz
           HASHES
       # Immutable legacy releases are retained; every new Live Check release choice must
       # verify its selected product identity and actual qualified installed optional SDK.
@@ -212,6 +215,13 @@ jobs:
           8697e2902e34ba426c86218b3308e4160b1d5a88417f70b9c96482a6004d5d40  sis-live-check-0.4.8/sis_live_check-0.4.8.tar.gz
           HASHES
               cp sis-live-check-0.4.8/sis_live_check-0.4.8-py3-none-any.whl sis-live-check-0.4.8/sis_live_check-0.4.8.tar.gz "$GITHUB_WORKSPACE/reviewed-toolkit-pypi-upload/"
+              ;;
+            sis-live-check-0.4.9)
+              sha256sum -c <<'HASHES'
+          b85e1cc1db78d36e4b0ed3df9e4765d34454aeae7f35f2c331d31abba76c177d  sis-live-check-0.4.9/sis_live_check-0.4.9-py3-none-any.whl
+          6e810cf83328c73197fac940c17a999234f87a6521b50b1b7788a56865c0add8  sis-live-check-0.4.9/sis_live_check-0.4.9.tar.gz
+          HASHES
+              cp sis-live-check-0.4.9/sis_live_check-0.4.9-py3-none-any.whl sis-live-check-0.4.9/sis_live_check-0.4.9.tar.gz "$GITHUB_WORKSPACE/reviewed-toolkit-pypi-upload/"
               ;;
             *) exit 2 ;;
           esac
