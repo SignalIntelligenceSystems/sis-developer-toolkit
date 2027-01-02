@@ -12,6 +12,8 @@ The [published Execution Witness package v0.2.0](https://pypi.org/project/sis-ex
 
 Live Check v0.4.6 adds an optional local `review-conversion` command. It compares a supplied source-field manifest with a selected converted output, reports missing or conflicting mappings separately, and retains the existing review and observation workflows. The exact reviewed Apache-2.0 distributions are included here; publication status is verified separately on PyPI.
 
+Live Check v0.4.7 adds opt-in local `review-correction` on both Codex and Claude front doors. The supplied correction obligation is reviewed through distinct authority, checkpoint selection, consumed payload, attempts and committed receiver lanes. Unknown evidence stays unknown; existing count/identity settlement remains independent. No automatic hook, acquisition, producer authentication or retry is added. These exact reviewed distribution bytes are prospective release inputs; check PyPI separately for publication status.
+
 Original public releases:
 - https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/v0.1.0
 - https://github.com/SignalIntelligenceSystems/sis-developer-toolkit/releases/tag/live-check-beta-v0.2.0
